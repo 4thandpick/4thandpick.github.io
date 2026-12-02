@@ -302,6 +302,7 @@ td a:hover{color:var(--gold)}
 .tdk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tdk>div{background:var(--p2);border-radius:14px;padding:8px 6px;text-align:center;border-top:4px solid color-mix(in srgb,var(--blue) 60%,var(--line))}.tdk small{display:block;font:700 10px Manrope,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.tdk b{font:800 22px/1.1 var(--cond)}.tdk b.mn{font:700 19px var(--mono)}.tdk .hi{color:var(--green)}.tdk .gr{margin-top:4px}
 .td2{margin:0;font-size:13px;color:var(--mut)}.td2 b{color:var(--ink)}
 .tdl .ar>div:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tdl .fc{width:30px;height:30px}
+.ver{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}.ver summary{cursor:pointer;font-weight:700}.ver.vok summary{color:#3ddc84}.ver.vwarn summary{color:#ffc542}.ver.vbad summary{color:#ff8a5a}.ver h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}.ver ul{margin:0;padding-left:18px}.ver li{margin:3px 0}.vchk{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,138,90,.12);border:1px solid rgba(255,138,90,.5);color:#ffb08a;font-size:14px}
 .fbf{display:grid;gap:10px;margin-top:14px}.fbr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}.fbf select,.fbf input,.fbf textarea{background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font:500 15px Manrope,system-ui,sans-serif;width:100%;box-sizing:border-box}.fbf textarea{min-height:96px;resize:vertical}.fbf #fbBtn{justify-self:start}.fbok{color:#3ddc84;font-weight:700}body.pub .op{display:inline-flex}
 .rz{margin:0;font-size:14px;color:#c6cfdc;line-height:1.45}
 .src{color:var(--mut);font-size:12px}
@@ -558,6 +559,11 @@ function tdList(){if(TDL)return TDL;const out=[];const R=(D.td&&D.td.pl)||{};
     if(st)why.unshift(`<b>Estado:</b> ${esc(estado(st))}. Confirmar inactivos.`);
     out.push({p,op,prob,odds,src:nv?srcOf(nv):null,pide,edge:pide!=null?prob-pide:null,sh,impl,n5,dr,why,st,two:D.nvp&&D.nvp[p.id]&&D.nvp[p.id].td2?D.nvp[p.id].td2[1]:null});}
   return TDL=out}
+function verBox(){const V=D.ver;if(!V)return '';const nb=V.bloqueos.length,na=V.avisos.length;const est=nb?'vbad':na?'vwarn':'vok';
+  return `<details class="ver ${est}"><summary>${nb?'⚠':'✓'} Verificación de datos · ${esc(lt(V.at,1))} · ${V.ok.length} chequeos bien${nb?`, ${nb} por revisar`:''}${na?`, ${na} avisos`:''}</summary>
+  <div class="vin"><h4>De dónde sale cada dato</h4><ul>${V.fuentes.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>
+  ${nb?`<h4>Por revisar</h4><ul>${V.bloqueos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${na?`<h4>Avisos</h4><ul>${V.avisos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <h4>Lo que se comprobó</h4><ul>${V.ok.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="opacity:.75;margin-top:10px">Se revisa solo en cada actualización contra fuentes independientes (DraftKings y boxscores de ESPN, roster y lesiones de ESPN). Si una línea no cuadra, el partido dice "Línea por confirmar".</p></div></details>`}
 const srcOf=nv=>nv&&nv[3]?nv[3]:'Novibet';
 const tdConf=r=>r.pide==null?null:conf(r.prob,r.pide);
 function tdCard(r,i){const c=tdConf(r);const rv=r.edge!=null&&r.edge>.12;return `<article class="cd tdc" data-td="${esc(r.p.id)}" style="--tc:${esc(tcol(r.p.t))}">
@@ -670,7 +676,7 @@ function viewInicio(){
   const top=topProps(6,'o',10);
   const streaks=findStreaks();
   const wk=sortBets(D.games.flatMap(g=>{const G=gpC(g.id);return G&&G.picks?G.picks.filter(b=>!b.pid&&b.dflt&&conf(b.sim,1/b.dflt)!=='C').map(b=>Object.assign(b,{gid:g.id,gg:g})):[]})).slice(0,6);
-  app.innerHTML=hero(`${D.games.length} partidos · ${weekRange()}`,'Encuentra la ventaja antes de apostar',`Props, rachas, rivales y lesiones de cada partido de la semana. Estadísticas hasta la ${esc(D.updated.toLowerCase())}. Actualizado ${esc(lt(D.built,1))}${D.nvAt?` · momios Novibet ${esc(lt(D.nvAt))}`:''}. Horario: ${esc(TZL)}.`,searchBox+`<div class="quick" id="qk">${(()=>{const nx=D.games.slice().sort((a,b)=>kick(a).dt-kick(b).dt).find(g=>kick(g).dt>Date.now())||D.games[0];return [
+  app.innerHTML=hero(`${D.games.length} partidos · ${weekRange()}`,'Encuentra la ventaja antes de apostar',`Props, rachas, rivales y lesiones de cada partido de la semana. Estadísticas hasta la ${esc(D.updated.toLowerCase())}. Actualizado ${esc(lt(D.built,1))}${D.nvAt?` · momios Novibet ${esc(lt(D.nvAt))}`:''}. Horario: ${esc(TZL)}.`,searchBox+verBox()+`<div class="quick" id="qk">${(()=>{const nx=D.games.slice().sort((a,b)=>kick(a).dt-kick(b).dt).find(g=>kick(g).dt>Date.now())||D.games[0];return [
  ['go','s-best','★ Mejores picks'],['hash','td','Anotadores de TD'],['hash','partido-'+nx.id,`Próximo: ${nx.a} @ ${nx.ht}`],['m','td|o','Anota TD'],['m','py|o','Yardas de pase'],['m','ry|o','Yardas por tierra'],['m','rec|o','Recepciones'],['m','ryd|u','Unders de recepción'],['go','s-rachas','Rachas'],['go','s-lideres','Líderes']]
  .map(([t,v,l])=>`<a href="#" data-t="${t}" data-v="${esc(v)}">${esc(l)}</a>`).join('')})()}</div>`,D.week,snapPanel())+
   `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs></svg>
@@ -823,7 +829,7 @@ function betBox(b){
   const o=oget(b.k)||b.dflt;const pide=o?1/o:null;const c=conf(b.sim,pide);
   return `<article class="pick" data-pk="${esc(b.k||'')}" style="--tc:${esc(b.tc||'#2f7bff')}">
   <div class="bet"><div>${b.face?`<a class="bf2" href="#jugador-${esc(b.pid)}">${b.face}</a>`:''}${b.pid?`<div class="lab"><a class="pl2" href="#jugador-${esc(b.pid)}">${esc(b.pname)} ›</a></div>`:''}<div class="mkt2">${esc(b.mkt||b.mk)}</div><div class="sd">${esc(b.side)}</div><div class="ln">${esc(b.line)}</div></div>
-   <label class="nv"><span>${esc((b.src||(!b.dflt?'Novibet':'Consenso')).toUpperCase())}</span><b class="nvv">${b.dflt?b.dflt.toFixed(2):'—'}</b><small>${b.dflt?(b.src?(b.mk==='Combinada del partido'||b.mk==='Diversión'?esc(b.src)+' × 2 selecciones':b.src==='Novibet'?'Novibet '+esc(lt(D.nvAt)):esc(b.src)+' · Odds API'):'consenso, cambia'):'pon el momio'}</small></label></div>
+   <label class="nv"><span>${esc((b.src||(!b.dflt?'Novibet':'Consenso')).toUpperCase())}</span><b class="nvv">${b.dflt?b.dflt.toFixed(2):'—'}</b><small>${b.dflt?(b.src?(b.mk==='Combinada del partido'||b.mk==='Diversión'?'estimado: '+esc(b.src)+' × 2 selecciones':b.src==='Novibet'?'Novibet '+esc(lt(D.nvAt)):esc(b.src)+' · Odds API'):'consenso, cambia'):'pon el momio'}</small></label></div>
   ${pide!=null&&b.sim-pide>.12?'<span class="rv" style="align-self:flex-start">REVISAR · ventaja de '+Math.round((b.sim-pide)*100)+' pts</span>':''}<div class="kpis"><div><small>Simulación</small><b class="${pide!=null&&b.sim>pide?'hi':''}">${pct(b.sim)}</b></div><div><small>Pide</small><b>${pide!=null?pct(pide):'—'}</b></div><div><small>Confianza</small>${gauge(c)}</div></div>
   ${b.vals?mini(b.vals,b.lineN,b.sideK):''}${b.extra||''}
   <details class="mas"><summary>Más info</summary>${b.ctx&&b.ctx.length?`<ul class="ctx">${b.ctx.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="rz">${b.why}</p></details><button type="button" class="op" data-op>Opinar de este pick</button></article>`;
@@ -921,7 +927,7 @@ function viewPartido(id){
     <div class="mn c">${esc(g.stad)}${g.roof==='outdoors'?' · aire libre':' · techado'}</div>
     <div class="score"><small>Marcador proyectado</small><div><span>${A}</span><b>${Math.round(proj[0])}</b><i>–</i><b>${Math.round(proj[1])}</b><span>${H}</span></div><small class="mn">${H} gana ${pct(sm.winH)} · total ${f1(proj[0]+proj[1])}</small></div>
    </div></div></section>
-  ${alSec(id)}${anSec(id)}<section class="sec g" id="s-picks"><div class="wrap"><div class="sh">${IC.pick}<h2>Mis picks</h2></div><p class="thesis">${esc(thesis)}</p><p class="note">Borrador automático con datos de hoy. Se confirma el día del juego con inactivos, clima y las líneas de Novibet.</p>
+  ${alSec(id)}${anSec(id)}<section class="sec g" id="s-picks"><div class="wrap"><div class="sh">${IC.pick}<h2>Mis picks</h2></div><p class="thesis">${esc(thesis)}</p><p class="note">Borrador automático con datos de hoy. Se confirma el día del juego con inactivos, clima y las líneas de Novibet.</p>${g.chk?`<div class="vchk">⚠ <b>Línea por confirmar:</b> ${esc(g.chk)}. Revisa la línea en Novibet antes de apostar.</div>`:''}
    <div class="sh2"><h3>Líneas principales</h3><span>Hándicap y total, del mejor al peor</span></div>
    <div class="pk">${sortBets([sideB,totB]).map(betBox).join('')}</div>
    ${pick2.length?`<div class="sh2"><h3>Props del partido</h3><span>Jugadores que van con la tesis</span></div><div class="pk">${sortBets(pick2.map(propBet)).map(betBox).join('')}</div>`:''}
