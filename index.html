@@ -280,6 +280,8 @@ td a:hover{color:var(--gold)}
 .fbx{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--p1);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:24px;padding:18px 20px}.fbx h3{margin:0 0 6px;font:800 22px/1.05 var(--cond);text-transform:uppercase}.fbx p{margin:0;font-size:14px;color:#c6cfdc;line-height:1.45;max-width:640px}
 #fbBtn{font:800 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:13px 22px;cursor:pointer}#fb{padding-bottom:120px}.fbh{margin:10px 4px 0;font-size:13px;color:var(--mut)}
 .op{display:none;align-self:flex-start;background:#1e2735;color:#c9d3e2;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:700 12px Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}body.cm .op{display:inline-flex}.op:hover,#fbBtn:hover{filter:brightness(1.15)}
+.nota-a{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:4px solid #f5b83d;border-radius:14px;background:var(--p1);font-size:14px;line-height:1.45;color:#c9d3e2}.nota-a b{color:var(--ink)}
+.est-ctx{margin:14px 0 6px}.est2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px}.est{background:var(--p1);border:1px solid var(--line);border-radius:24px;padding:14px 14px 8px}.est h3{margin:0 0 8px;font:800 20px/1 var(--cond);text-transform:uppercase}.est table{width:100%;border-collapse:collapse}.est th{font:700 12px Manrope,system-ui,sans-serif;color:var(--mut);text-align:right;padding:6px 4px;white-space:nowrap}.est th:first-child{text-align:left}.est th img{vertical-align:middle;margin-right:4px}.est td{padding:8px 4px;border-top:1px solid var(--line);font:500 14px var(--mono);text-align:right;white-space:nowrap}.est td:first-child{font:500 13px Manrope,system-ui,sans-serif;text-align:left;white-space:normal;color:#c9d3e2}.rk{display:inline-block;min-width:30px;margin-left:4px;padding:2px 5px;border-radius:999px;background:#1e2735;color:var(--mut);font:700 11px Manrope,system-ui,sans-serif;text-align:center}.rk.t{background:rgba(61,220,132,.16);color:#3ddc84}.rk.b{background:rgba(255,90,106,.16);color:#ff6b78}
 .fbf{display:grid;gap:10px;margin-top:14px}.fbr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}.fbf select,.fbf input,.fbf textarea{background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font:500 15px Manrope,system-ui,sans-serif;width:100%;box-sizing:border-box}.fbf textarea{min-height:96px;resize:vertical}.fbf #fbBtn{justify-self:start}.fbok{color:#3ddc84;font-weight:700}body.pub .op{display:inline-flex}
 .rz{margin:0;font-size:14px;color:#c6cfdc;line-height:1.45}
 .src{color:var(--mut);font-size:12px}
@@ -323,10 +325,10 @@ td a:hover{color:var(--gold)}
 .met{background:var(--p1);border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-size:14px;color:#c6cfdc}
 .met summary{font:800 20px var(--cond);text-transform:uppercase;cursor:pointer;color:var(--ink)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:22px}
-.bnav.secs{grid-template-columns:repeat(6,minmax(0,1fr))}
-.bnav.secs a{font-size:12px;padding:12px 0}
+.bnav.secs{grid-template-columns:repeat(7,minmax(0,1fr))}
+.bnav.secs a{font-size:11px;padding:12px 0;letter-spacing:.02em!important}
 body:has(.bnav.secs){padding-bottom:96px}
-@media(min-width:761px){.bnav.secs{display:grid;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(720px,92vw);border:1px solid var(--line);border-radius:999px;background:rgba(18,24,35,.95);padding:6px;z-index:20}.bnav.secs a{display:flex;justify-content:center;border-radius:999px;font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-decoration:none}.bnav.secs a.on{background:var(--blue);color:#fff}}
+@media(min-width:761px){.bnav.secs{display:grid;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(800px,94vw);border:1px solid var(--line);border-radius:999px;background:rgba(18,24,35,.95);padding:6px;z-index:20}.bnav.secs a{display:flex;justify-content:center;border-radius:999px;font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-decoration:none}.bnav.secs a.on{background:var(--blue);color:#fff}}
 @media(max-width:760px){.bnav.secs a.on{background:var(--blue);color:#fff}}
 
 .lg{object-fit:contain;display:inline-block;vertical-align:middle}
@@ -542,12 +544,12 @@ function snapPanel(){
 function viewInicio(){
   const top=topProps(6,'o',10);
   const streaks=findStreaks();
-  const wk=sortBets(D.games.flatMap(g=>{const G=gamePicks(g.id);return G&&G.picks?G.picks.filter(b=>!b.pid).map(b=>Object.assign(b,{gid:g.id,gg:g})):[]})).slice(0,6);
+  const wk=sortBets(D.games.flatMap(g=>{const G=gamePicks(g.id);return G&&G.picks?G.picks.filter(b=>!b.pid&&b.dflt&&conf(b.sim,1/b.dflt)!=='C').map(b=>Object.assign(b,{gid:g.id,gg:g})):[]})).slice(0,6);
   app.innerHTML=hero(`Jornada ${D.week} · ${D.games.length} partidos`,'Encuentra la ventaja antes de apostar',`Props, rachas, rivales y lesiones de cada partido de la semana. Estadísticas hasta la ${esc(D.updated.toLowerCase())}. Actualizado ${esc(D.built)}${D.nvAt?` · momios Novibet ${esc(D.nvAt.slice(11))}`:''} (Mexicali).`,searchBox+`<div class="quick" id="qk">${(()=>{const nx=D.games.slice().sort((a,b)=>kick(a).dt-kick(b).dt).find(g=>kick(g).dt>Date.now())||D.games[0];return [
  ['go','s-best','★ Mejores picks'],['hash','partido-'+nx.id,`Próximo: ${nx.a} @ ${nx.ht}`],['m','td|o','Anota TD'],['m','py|o','Yardas de pase'],['m','ry|o','Yardas por tierra'],['m','rec|o','Recepciones'],['m','ryd|u','Unders de recepción'],['go','s-rachas','Rachas'],['go','s-lideres','Líderes']]
  .map(([t,v,l])=>`<a href="#" data-t="${t}" data-v="${esc(v)}">${esc(l)}</a>`).join('')})()}</div>`,D.week,snapPanel())+
   `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs></svg>
-  <section class="sec g" id="s-best"><div class="wrap"><div class="shead"><h2>Mejores picks de la semana</h2><a class="more" href="#partidos">Ver partidos →</a></div><p class="sub">Solo líneas principales (hándicap y total) de todos los partidos, del mejor al peor: confianza, luego ventaja sobre el momio de Novibet. Las props van abajo, en Props más sólidas. Toca el partido para ver el análisis completo.</p>
+  <section class="sec g" id="s-best"><div class="wrap"><div class="shead"><h2>Mejores picks de la semana</h2><a class="more" href="#partidos">Ver partidos →</a></div><p class="sub">Solo líneas principales (hándicap y total) con confianza Media o Alta, de la mejor a la peor. Las de confianza Baja no salen aquí (siguen dentro de cada partido). Las props van abajo, en Props más sólidas.</p>${wk.some(b=>conf(b.sim,1/b.dflt)==='A')?'':`<p class="nota-a"><b>Esta semana ninguna línea llega a confianza Alta.</b> Alta pide que la simulación supere en 6 puntos o más lo que pide el momio, y las líneas principales casi nunca están tan mal puestas. Las de abajo tienen ventaja real pero chica: mejor pocas y con montos moderados.</p>`}
    <div class="pk">${wk.map((b,i)=>{const t=mexi(b.gg);return `<div class="wb"><a class="gl" href="#partido-${esc(b.gid)}"><b class="rkn">#${i+1}</b>${logo(b.gg.a,'lg xs')}${b.gg.a} @ ${logo(b.gg.ht,'lg xs')}${b.gg.ht}<span class="mn">${t.day} · ${t.hr}</span><em>Ver →</em></a>${betBox(b)}</div>`}).join('')}</div></div></section>
   <section class="sec g"><div class="wrap"><div class="shead"><h2>Props más sólidas</h2><a class="more" href="#props">Ver todas →</a></div><p class="sub">Las que más veces superaron su línea base en los últimos 10 juegos, ya con el rival de esta semana.</p><div class="grid">${top.map((x,i)=>propCard(x,i)).join('')}</div></div></section>
   <section class="sec g"><div class="wrap"><div class="shead"><h2>Partidos de la jornada</h2><a class="more" href="#partidos">Ver todos →</a></div><div class="grid">${D.games.slice(0,6).map(gameCard).join('')}</div></div></section>
@@ -701,6 +703,26 @@ function betBox(b){
   ${b.vals?mini(b.vals,b.lineN,b.sideK):''}${b.extra||''}
   ${b.ctx&&b.ctx.length?`<ul class="ctx">${b.ctx.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="rz">${b.why}</p><button type="button" class="op" data-op>Opinar de este pick</button></article>`;
 }
+const ESM={of:[['ppg','Jugadas por partido',1,v=>v.toFixed(1)],['spp','Segundos entre jugadas',-1,v=>v.toFixed(1)],['neup','% pase en jugadas neutrales',1,v=>Math.round(v*100)+'%'],['proe','Pase sobre lo esperado',1,v=>(v>0?'+':'')+v.toFixed(1)+'%'],['adot','Yardas aire por pase',1,v=>v.toFixed(1)],['deep','% pases de 20+ yardas aire',1,v=>Math.round(v*100)+'%'],['expl','% jugadas explosivas',1,v=>(v*100).toFixed(1)+'%'],['sr','% jugadas exitosas',1,v=>Math.round(v*100)+'%'],['epap','EPA por pase',1,v=>v.toFixed(2)],['epar','EPA por carrera',1,v=>v.toFixed(2)]],
+ de:[['epap','EPA por pase permitido',-1,v=>v.toFixed(2)],['epar','EPA por carrera permitido',-1,v=>v.toFixed(2)],['expl','% explosivas permitidas',-1,v=>(v*100).toFixed(1)+'%'],['sr','% jugadas exitosas permitidas',-1,v=>Math.round(v*100)+'%'],['hit','Golpes al QB por pase',1,v=>Math.round(v*100)+'%'],['sk','Capturas por pase',1,v=>(v*100).toFixed(1)+'%']]};
+function erk(side,k,t,dir){const E=D.estilos[side];const v=E[t]&&E[t][k];if(v==null)return null;return 1+Object.values(E).filter(o=>o[k]!=null&&(dir>0?o[k]>v:o[k]<v)).length}
+const rkp=r=>r==null?'':`<span class="rk ${r<=10?'t':r>=23?'b':''}">${r}º</span>`;
+function estilosSec(A,H){const E=D.estilos;if(!E||!E.of[A]||!E.of[H])return '';
+  const tbl=(side,title)=>`<div class="est"><h3>${title}</h3><table><thead><tr><th></th><th>${logo(A,'lg xs')}${A}</th><th>${logo(H,'lg xs')}${H}</th></tr></thead><tbody>${ESM[side].map(([k,l,dir,f])=>`<tr><td>${l}</td>${[A,H].map(t=>{const v=E[side][t][k];return `<td>${v==null?'—':f(v)} ${rkp(erk(side,k,t,dir))}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const L=[],R=(s,k,t,d)=>erk(s,k,t,d);
+  const pa=R('of','ppg',A,1),ph=R('of','ppg',H,1),sa=R('of','spp',A,-1),sh=R('of','spp',H,-1);
+  const fast=t=>(R('of','ppg',t,1)+R('of','spp',t,-1))/2;const fa=fast(A),fh=fast(H);
+  L.push(`<b>Ritmo:</b> ${A} corre ${pa}º en jugadas por partido y ${sa}º en rapidez; ${H} ${ph}º y ${sh}º. ${fa<=12&&fh<=12?'Los dos juegan rápido: más posesiones, empuja al Más.':fa>=21&&fh>=21?'Los dos juegan lento y gastan reloj: menos posesiones, empuja al Menos.':fa<=12||fh<=12?`${fa<fh?A:H} quiere acelerar y ${fa<fh?H:A} no tanto: el que imponga el ritmo mueve el total.`:'Ritmo normal, no mueve mucho el total.'}`);
+  [[A,H],[H,A]].forEach(([o,d])=>{const O=E.of[o],np=R('of','neup',o,1),dp=R('de','epap',d,-1),dr=R('de','epar',d,-1);
+    const id=np<=10?`es de pase (${Math.round(O.neup*100)}% en jugadas neutrales, ${np}º)`:np>=23?`es de carrera (solo ${Math.round(O.neup*100)}% de pase en neutrales, ${np}º)`:`es balanceado (${Math.round(O.neup*100)}% de pase en neutrales)`;
+    let m='';if(np<=10)m=dp<=8?` y enfrenta a la ${dp}ª mejor defensa contra el pase: fuerza contra fuerza.`:dp>=23?` y enfrenta a la ${dp}ª defensa contra el pase: ventaja clara por aire.`:` contra una defensa de pase ${dp}ª.`;else if(np>=23)m=dr<=8?` y enfrenta a la ${dr}ª mejor defensa contra la carrera: le van a cerrar su plan.`:dr>=23?` y enfrenta a la ${dr}ª defensa contra la carrera: debería poder correr.`:` contra una defensa de carrera ${dr}ª.`;else m=dp>=23&&dr<=10?` ${d} defiende bien la carrera (${dr}º) y mal el pase (${dp}º): le conviene lanzar.`:dr>=23&&dp<=10?` ${d} defiende bien el pase (${dp}º) y mal la carrera (${dr}º): le conviene correr.`:'';
+    L.push(`<b>${o} ataca:</b> ${id}${m||'.'}`);
+    const ex=R('of','expl',o,1),dx=R('de','expl',d,-1);if(ex<=10&&dx>=20)L.push(`<b>Jugadas grandes:</b> ${o} genera explosivas (${(O.expl*100).toFixed(1)}%, ${ex}º) y ${d} las permite (${dx}º): ojo con jugadas largas, suma al Más y a props de yardas.`);
+    const hi=R('de','hit',d,1),ha=R('of','hit',o,-1);if(hi<=8&&ha>=22)L.push(`<b>Presión:</b> ${d} golpea mucho al QB (${hi}º) y la línea de ${o} lo deja expuesto (${ha}º en golpes permitidos): riesgo de capturas y pérdidas, pesa contra yardas de pase.`);
+    const l4=E.l4[o];if(l4&&O.neup!=null&&Math.abs(l4.neup-O.neup)>=.05)L.push(`<b>Tendencia:</b> en sus últimos 4, ${o} ${l4.neup>O.neup?'pasa más':'corre más'} (${Math.round(l4.neup*100)}% de pase en neutrales contra ${Math.round(O.neup*100)}% en el año).`);
+  });
+  return `<section class="sec g" id="s-estilos"><div class="wrap"><div class="sh">${IC.chart}<h2>Estilos de juego</h2></div><p class="sub">Cómo juega cada equipo en 2026 y cómo choca con el rival. Lugar entre los 32: verde = top 10, rojo = 23º o peor. "Neutrales" = 1º y 2º down, 3 primeros cuartos, partido parejo.</p>
+   <ul class="ctx est-ctx">${L.map(x=>`<li>${x}</li>`).join('')}</ul><div class="est2">${tbl('of','Ataque')}${tbl('de','Defensa')}</div></div></section>`}
 function thermoSim(labels,probs,hl,title){const m=Math.max(...probs,.01);return `<div class="ts"><h3>${title}</h3><div class="tsb">${labels.map((l,i)=>`<div class="${hl(i)?'k':''}"><em>${Math.round(probs[i]*100)}%</em><span style="height:${Math.max(3,probs[i]/m*100)}%"></span><b>${esc(l)}</b></div>`).join('')}</div></div>`}
 
 // mejores primero: confianza A>B>C, luego ventaja (sim − pide), luego simulación
@@ -763,7 +785,7 @@ function viewPartido(id){
   const marg=thermoSim(sm.mL,sm.mC,i=>{const lo=sm.mE[i],c=i===0?-31:i===sm.mL.length-1?31:lo+1.5;return sideTeam===H?c>sp:c<sp},`Margen de ${H} (local)`);
   const tlo=[20,...Array.from({length:10},(_,i)=>27+i*5),72];
   const totT=thermoSim(sm.tL,sm.tC,i=>isOver?tlo[i]>tot:tlo[i]<tot,'Total de puntos');
-  const SECS=[['picks','Picks'],['mercado','Mercado'],['sim','Simulación'],['props','Props'],['cruce','Cruce'],['apuestas','Apuestas']];
+  const SECS=[['picks','Picks'],['mercado','Mercado'],['sim','Sims'],['props','Props'],['estilos','Estilos'],['cruce','Cruce'],['apuestas','Apuestas']];
   app.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs></svg>
   <section class="g gh"><div class="wrap">
    <a class="back" href="#partidos">← Partidos</a>
@@ -787,7 +809,7 @@ function viewPartido(id){
    <div class="chips" id="ppf">${[['all','Todas'],[A,A],[H,H]].map(([k,l])=>`<button class="chip ${pf===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div>
    <div class="pl">${prows.map(r=>{const k=`${id}|p|${r.x.p.id}|${r.x.m}|${r.x.base}|o`;const nvo=nvO(r.x,r.x.base,'o');const o=oget(k)||nvo;const pide=o?1/o:null;return `<div class="pr"><div class="who">${face(r.x.p)}<div><a href="#jugador-${esc(r.x.p.id)}">${esc(r.x.p.n)}</a><small>${MK[r.x.m].n} · más de <b class="mn">${fmtLine(r.x.base)}</b></small></div><span class="gr sm g${conf(r.e.prob,pide)}">${CONFW[conf(r.e.prob,pide)]}</span></div>
      <div class="pv"><div class="oi"><small>Momio</small><b>${nvo?nvo.toFixed(2):'—'}</b></div><div><small>Pide</small><b>${pide?pct(pide):'—'}</b></div><div><small>Sim.</small><b class="${pide&&r.e.prob>pide?'hi':''}">${pct(r.e.prob)}</b></div>${mini(r.x.vals,r.x.base,'o')}</div></div>`}).join('')}</div></div></section>
-  <section class="sec g" id="s-cruce"><div class="wrap"><div class="sh">${IC.shield}<h2>Cruce</h2></div><p class="sub">Ataque de cada equipo contra la defensa que enfrenta. Más azul = más alto entre los 32.</p>
+  ${estilosSec(A,H)}<section class="sec g" id="s-cruce"><div class="wrap"><div class="sh">${IC.shield}<h2>Cruce</h2></div><p class="sub">Ataque de cada equipo contra la defensa que enfrenta. Más azul = más alto entre los 32.</p>
    <div class="scroll"><table class="heat"><thead><tr><th>Unidad</th>${CK.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>
    <tr class="avg"><td>Media de la liga</td>${CK.map(([k,,d])=>`<td>${fmtC(k,cr.lg[k],d)}</td>`).join('')}</tr>
    ${crow('Ataque',"of",A)}${crow('Defensa',"de",H)}${crow('Ataque',"of",H)}${crow('Defensa',"de",A)}</tbody></table></div></div></section>
@@ -805,7 +827,7 @@ function viewPartido(id){
   $('bnav').innerHTML=SECS.map(([k,l],i)=>`<a href="javascript:void 0" data-s="${k}" class="${i?'':'on'}">${l}</a>`).join('');$('bnav').classList.add('secs');
   $('bnav').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('s-'+a.dataset.s).scrollIntoView({behavior:'smooth'})};
   const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const k=en.target.id.slice(2);$('bnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===k))}})},{rootMargin:'-40% 0px -55% 0px'});
-  SECS.forEach(([k])=>io.observe($('s-'+k)));
+  SECS.forEach(([k])=>{const e=$('s-'+k);if(e)io.observe(e)});
   $('ppf').onclick=e=>{const b=e.target.closest('button');if(b){S['pp_'+id]=b.dataset.t;route(true)}};
   app.querySelectorAll('input[data-ok]').forEach(inp=>inp.onchange=()=>{const v=parseFloat(inp.value);const k='g|'+inp.dataset.ok;if(v>1)odds[k]=v;else delete odds[k];store.set('odds',odds);route(true)});
 }
