@@ -191,7 +191,7 @@ function bodyShell(A,H){$('evBody').innerHTML=`<div class="evtrk"><div>
 async function tick(){
  if(!APP||!document.body.contains(APP)||!location.hash.startsWith('#envivo')){stop();return}
  try{
-  if(!SB)await loadSB();
+  if(!SB){try{await loadSB()}catch(e){SB=[]}}
   if(!SEL)SEL=(location.hash.split('-')[1])||pickDefault();
   $('evGames').innerHTML=gamesHTML();
   if(!SEL){$('evBody').innerHTML='<div class="evempty">ESPN no tiene partidos para esta semana todavía.</div>';throw 0}
