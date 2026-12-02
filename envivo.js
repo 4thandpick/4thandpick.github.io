@@ -79,6 +79,19 @@ const css=`
 .evm b{color:var(--ink)}
 .evup{color:var(--ok,#4ade80)}.evdn{color:#ff6b6b}
 .evmore{margin-top:10px;background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:10px 14px}.evmore summary{cursor:pointer;font:700 17px var(--cond);text-transform:uppercase;letter-spacing:.03em}.evmore .evc{margin-top:10px}
+.evpick .kpis b{font-size:34px}
+.evpick .kpis small.evch{font:500 12px "DM Mono",ui-monospace,monospace}
+.evlv{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--p2);border-radius:16px;padding:8px 12px;font:600 14px Manrope,sans-serif;color:var(--mut)}
+.evlv label{display:flex;align-items:center;gap:8px}
+.evlv input{width:92px;font:500 20px "DM Mono",ui-monospace,monospace;color:var(--ink);background:transparent;border:0;border-bottom:1px dashed #3a4a63;padding:2px 0;text-align:right}
+.evlv input:focus{outline:none;border-bottom-color:var(--blue)}
+.evlv b{font:500 16px "DM Mono",ui-monospace,monospace;color:var(--ink)}
+.evpick.evok{box-shadow:0 0 0 2px var(--ok,#4ade80)}
+.evpick.evok .evlv{background:rgba(74,222,128,.14)}
+.evpick.evdead{opacity:.5}
+.evs{margin:0;font-size:13px;color:var(--mut)}
+.ev .sh2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:26px}.ev .sh2 h3{font-size:26px}.ev .sh2 span{color:var(--mut);font-size:14px}
+.evmore .pk{margin-top:10px}
 .evnote{font-size:14px;color:var(--mut);margin:16px 0 0;max-width:78ch}
 .evempty{background:var(--p1);border:1px solid var(--line);border-radius:20px;padding:16px;color:var(--mut)}
 @media(max-width:600px){.evtm .lg{display:none}.evtm .sc{font-size:30px}.evtm .ab{font-size:15px;padding:1px 6px}.evmid b{font-size:15px}.evmid{font-size:11px}.evboard{padding:8px 10px;gap:6px}.evtm{gap:6px}}
@@ -133,38 +146,49 @@ function model(pre){const g=pre?{...G,sa:0,sh:0,secs:3600,state:'pre'}:(G||{sa:0
  const pr=prior(g.g),h0=(pr.T+pr.M)/2,a0=(pr.T-pr.M)/2;let rH=(h0/3600*K+g.sh)/(K+e)*left,rA=(a0/3600*K+g.sa)/(K+e)*left;
  if(g.state==='in'&&g.pos&&g.yte!=null&&g.yte>0&&g.yte<100&&!g.lastScore&&left>0){const b=(EP(g.yte)-.85)*Math.min(1,left/60+.3);if(g.pos===g.h)rH+=b;else rA+=b}
  const sq=Math.sqrt(f);return {left,f,e,sq,h:g.sh+rH,a:g.sa+rA,m:g.sh-g.sa+rH-rA,t:g.sh+g.sa+rH+rA,sdM:13.2*sq,sdT:13*sq,sdTeam:9.5*sq,pr}}
-function card(id,name,prob,odds,src,sub,dead,p0){if(!prev[id])prev[id]={};const last=prev[id].last;prev[id].last=prob;if(p0==null)p0=prob;const d=last==null?0:prob-last;
- const ev=odds?(prob*odds-1)*100:null;
- return `<div class="evp${!dead&&ev!=null&&ev>5&&G?.state==='in'?' hot':''}${dead?' dead':''}"><div class="evr"><span class="evn">${esc(name)}</span><span class="evch ${d>.004?'evup':d<-.004?'evdn':''}">${Math.abs(d)>.004?(d>0?'▲ ':'▼ ')+Math.round(Math.abs(d)*100)+' pts':''}</span></div>
- <div class="evr"><span class="evpr">${pct(prob)}</span><span class="evch">antes ${pct(p0)}</span></div><div class="evs">${sub}</div>
- <div class="evm"><span>Momio justo <b>${prob<.02?'–':prob>.995?'cobrado':(1/prob).toFixed(2)}</b></span><span>${odds?`${esc(src)} previo <b>${odds.toFixed(2)}</b>`:''}</span></div></div>`}
+// tarjeta con el mismo formato de los picks de la página (caja de apuesta + 3 KPIs) y casilla de momio en vivo
+let LO={};try{LO=JSON.parse(localStorage.getItem('ev_momios')||'{}')}catch(e){}
+const loKey=id=>(SEL||'')+'|'+id;
+const toDec=v=>{v=parseFloat(v);if(!isFinite(v))return null;if(v>=100)return 1+v/100;if(v<=-100)return 1+100/-v;return v>1&&v<100?v:null};
+function card(o){const {id,prob,p0,odds,dead}=o;if(!prev[id])prev[id]={};const last=prev[id].last;prev[id].last=prob;const d=last==null?0:prob-last;
+ const pide=odds?1/odds:null,lr=LO[loKey(id)],lv=toDec(lr),ev=lv?(prob*lv-1)*100:null,ok=!dead&&ev!=null&&ev>5;
+ return `<article class="pick evpick${ok?' evok':''}${dead?' evdead':''}" style="--tc:${esc(o.tc||'#2f7bff')}">
+ <div class="bet"><div>${o.pid?`<div class="lab"><a class="pl2" href="#jugador-${esc(o.pid)}">${esc(o.pname)} ›</a></div>`:''}<div class="mkt2">${esc(o.mkt)}</div><div class="sd">${esc(o.side)}</div><div class="ln">${esc(o.line)}</div></div>
+ <label class="nv"><span>NOVIBET</span><b class="nvv">${odds?odds.toFixed(2):'—'}</b><small>momio antes del juego</small></label></div>
+ <div class="kpis"><div><small>En vivo</small><b class="${pide!=null&&prob>pide?'hi':''}">${pct(prob)}</b><small class="evch ${d>.004?'evup':d<-.004?'evdn':''}">${Math.abs(d)>.004?(d>0?'▲ ':'▼ ')+Math.round(Math.abs(d)*100)+' pts':'&nbsp;'}</small></div><div><small>Pide</small><b>${pide!=null?pct(pide):'—'}</b></div><div><small>Antes</small><b>${pct(p0??prob)}</b></div></div>
+ <div class="evlv"><label>Momio en vivo <input type="text" inputmode="decimal" placeholder="${prob>.02&&prob<.995?(1/prob).toFixed(2):'—'}" data-lo="${esc(id)}" value="${lv?esc(lr):''}"></label><span>${ev!=null?`<b class="${ev>5?'evup':ev<-5?'evdn':''}">VE ${ev>0?'+':''}${Math.round(ev)}%</b>`:`justo <b>${prob<.02?'–':prob>.995?'cobrado':(1/prob).toFixed(2)}</b>`}</span></div>
+ <p class="evs">${o.sub}</p></article>`}
 function picksHTML(){const P=model(),P0=model(true),g=G?.g,A=G?.a,H=G?.h,post=G?.state==='post';if(!G)return '';
  let out='';
- if(g&&g.sp!=null){const sp=g.sp,tot=g.tot,src=g.nv?'Novibet':(g.oa||'línea');
+ if(g&&g.sp!=null){const sp=g.sp,tot=g.tot;
   const homeL=sp>0?'−'+fl(sp):'+'+fl(-sp),awayL=sp>0?'+'+fl(sp):'−'+fl(-sp);
-  const mg=`Margen proyectado ${P.m>=0?H:A} por ${Math.abs(P.m).toFixed(1)}`;
-  out+=`<h3 class="evh">Líneas principales</h3><div class="evc">`+[
-   card('spA',`${A} ${awayL}`,1-pOver(P.m,P.sdM,sp),dec(g.so?.[0]),src,mg,post,1-pOver(P0.m,P0.sdM,sp)),
-   card('spH',`${H} ${homeL}`,pOver(P.m,P.sdM,sp),dec(g.so?.[1]),src,mg,post,pOver(P0.m,P0.sdM,sp)),
-   card('mlA',`${A} gana`,1-pOver(P.m,P.sdM,0),dec(g.ml?.[0]),src,mg,post,1-pOver(P0.m,P0.sdM,0)),
-   card('mlH',`${H} gana`,pOver(P.m,P.sdM,0),dec(g.ml?.[1]),src,mg,post,pOver(P0.m,P0.sdM,0)),
-   card('ov',`Más de ${fl(tot)}`,pOver(P.t,P.sdT,tot),dec(g.to?.[0]),src,`Llevan ${G.sa+G.sh}, proyectado ${P.t.toFixed(1)}`,post,pOver(P0.t,P0.sdT,tot)),
-   card('un',`Menos de ${fl(tot)}`,1-pOver(P.t,P.sdT,tot),dec(g.to?.[1]),src,`Llevan ${G.sa+G.sh}, proyectado ${P.t.toFixed(1)}`,post,1-pOver(P0.t,P0.sdT,tot))].join('')+'</div>'}
- // props de Novibet de los dos equipos
+  const mg=`Margen proyectado: ${P.m>=0?H:A} por ${Math.abs(P.m).toFixed(1)}`,tt=`Llevan ${G.sa+G.sh} puntos, proyectado ${P.t.toFixed(1)}`;
+  const C=(id,mkt,side,line,pr,p0,od,tc,sub)=>({id,mkt,side,line,prob:pr,p0,odds:dec(od),tc,sub,dead:post});
+  const L=[C('spA','Hándicap',A,awayL,1-pOver(P.m,P.sdM,sp),1-pOver(P0.m,P0.sdM,sp),g.so?.[0],col(A),mg),
+   C('spH','Hándicap',H,homeL,pOver(P.m,P.sdM,sp),pOver(P0.m,P0.sdM,sp),g.so?.[1],col(H),mg),
+   C('mlA','Ganador',A,'Gana',1-pOver(P.m,P.sdM,0),1-pOver(P0.m,P0.sdM,0),g.ml?.[0],col(A),mg),
+   C('mlH','Ganador',H,'Gana',pOver(P.m,P.sdM,0),pOver(P0.m,P0.sdM,0),g.ml?.[1],col(H),mg),
+   C('ov','Total de puntos','Más de',fl(tot),pOver(P.t,P.sdT,tot),pOver(P0.t,P0.sdT,tot),g.to?.[0],'#2f7bff',tt),
+   C('un','Total de puntos','Menos de',fl(tot),1-pOver(P.t,P.sdT,tot),1-pOver(P0.t,P0.sdT,tot),g.to?.[1],'#2f7bff',tt)];
+  out+=`<div class="sh2"><h3>Líneas principales</h3><span>Se recalculan con cada jugada</span></div><div class="pk">${L.map(card).join('')}</div>`}
  const pl=(D?.players||[]).filter(p=>(p.t===A||p.t===H)&&D?.nvp?.[p.id]);const st=G.stats||[];const props=[],tds=[];
  pl.forEach(p=>{const nv=D.nvp[p.id],s=statOf(st,p);Object.keys(PK).forEach(k=>{const v=nv[k];if(!v||v[0]==null||!v[1])return;const [lab,sk,isY]=PK[k];const L=v[0],oO=v[1],oU=v[2];
    const pO=oU?(1/oO)/((1/oO)+(1/oU)):.5;const sdF=k==='py'?.3*L:isY?.55*L:Math.sqrt(Math.max(L,1))*1.15;const pre=Math.max(.5,L+iphi(pO)*sdF);
    const cur=s?s[sk]||0:0,KP=5400,fin=cur+(pre/3600*KP+cur)/(KP+P.e)*P.left,sd=sdF*P.sq,pr=cur>L?1:pOver(fin,sd,L);
-   const p0=pOver(pre,sdF,L);const done=cur>L,ev=(pr*oO-1)*100;
-   props.push({pr,done,ev,html:card('p'+p.id+k,`${p.n} · ${lab} Más ${fl(L)}`,pr,oO,'Novibet',`${cur>L?'✓ Ya superó la línea · ':''}${p.t} · lleva <b>${cur}</b>, proyectado ${fin.toFixed(isY?0:1)}`,post||cur>L,p0)})});
+   const p0=pOver(pre,sdF,L),done=cur>L,ev=(pr*oO-1)*100;
+   props.push({pr,done,ev,c:{id:'p'+p.id+k,pid:p.id,pname:p.n,mkt:lab,side:'Más de',line:fl(L),prob:pr,p0,odds:oO,tc:col(p.t),sub:`${done?'✓ Ya superó la línea · ':''}Lleva <b>${cur}</b>, proyectado ${fin.toFixed(isY?0:1)}`,dead:post||done}})});
   const td=nv.td;if(td&&td[1]){const p0=Math.min(.95,(1/td[1])*.93),sc=s?s.td:0,pr=sc>0?1:1-Math.pow(1-p0,P.f);
-   tds.push({pr,html:card('t'+p.id,`${p.n} anota TD`,pr,td[1],'Novibet',sc>0?`Ya anotó ${sc}`:`${p.t} · queda ${pct(P.f)} del juego`,post||sc>0,p0)})}});
+   tds.push({pr,c:{id:'t'+p.id,pid:p.id,pname:p.n,mkt:'Touchdown',side:'En cualquier momento',line:'Anota',prob:pr,p0,odds:td[1],tc:col(p.t),sub:sc>0?`Ya anotó ${sc}`:`Queda ${pct(P.f)} del juego`,dead:post||sc>0}})}});
  tds.sort((x,y)=>y.pr-x.pr);
- const act=props.filter(x=>!x.done&&x.pr>.04&&x.pr<.96).sort((x,y)=>(y.ev>5)-(x.ev>5)||y.pr-x.pr),done=props.filter(x=>x.done),rest=props.filter(x=>!x.done&&!(x.pr>.04&&x.pr<.96));
- if(props.length){out+=`<h3 class="evh">Props en juego</h3>`+(act.length?`<div class="evc">${act.slice(0,12).map(x=>x.html).join('')}</div>`:'<div class="evempty">Ninguna prop sigue en duda.</div>');
-  const more=[...act.slice(12),...rest];if(more.length)out+=`<details class="evmore"><summary>Ver ${more.length} props más (casi seguras o casi perdidas)</summary><div class="evc">${more.map(x=>x.html).join('')}</div></details>`;
-  if(done.length)out+=`<details class="evmore"><summary>Ya cobradas (${done.length})</summary><div class="evc">${done.map(x=>x.html).join('')}</div></details>`}
- if(tds.length)out+=`<h3 class="evh">Anotar touchdown</h3><div class="evc">${tds.slice(0,12).map(x=>x.html).join('')}</div>`;
+ const act=props.filter(x=>!x.done&&x.pr>.04&&x.pr<.96).sort((x,y)=>y.pr-x.pr),done=props.filter(x=>x.done),rest=props.filter(x=>!x.done&&!(x.pr>.04&&x.pr<.96));
+ const grid=a=>`<div class="pk">${a.map(x=>card(x.c)).join('')}</div>`;
+ if(props.length){out+=`<div class="sh2"><h3>Props en juego</h3><span>Las que siguen en duda, de más a menos probable</span></div>`+(act.length?grid(act.slice(0,8)):'<div class="evempty">Ninguna prop sigue en duda.</div>');
+  const more=[...act.slice(8),...rest];if(more.length)out+=`<details class="evmore"><summary>Ver ${more.length} props más</summary>${grid(more)}</details>`;
+  if(done.length)out+=`<details class="evmore"><summary>Ya cobradas (${done.length})</summary>${grid(done)}</details>`}
+ const tA=tds.filter(x=>x.pr<.999),tY=tds.filter(x=>x.pr>=.999);
+ if(tds.length){out+=`<div class="sh2"><h3>Anotar touchdown</h3><span>Momio de Novibet antes del juego</span></div>`+(tA.length?grid(tA.slice(0,6)):'<div class="evempty">No quedan anotadores pendientes.</div>');
+  if(tA.length>6)out+=`<details class="evmore"><summary>Ver ${tA.length-6} más</summary>${grid(tA.slice(6))}</details>`;
+  if(tY.length)out+=`<details class="evmore"><summary>Ya anotaron (${tY.length})</summary>${grid(tY)}</details>`}
  if(!g)out+=`<p class="evnote">Este partido no está en las líneas de la semana, así que solo se ve el juego.</p>`;
  return out}
 function kpisHTML(){if(!G)return '';const P=model();return [['Marcador proyectado',`${G.a} ${P.a.toFixed(1)} · ${G.h} ${P.h.toFixed(1)}`],['Margen proyectado',`${P.m>=0?G.h:G.a} por ${Math.abs(P.m).toFixed(1)}`],['Total proyectado',P.t.toFixed(1)],
@@ -215,7 +239,7 @@ async function tick(){
    fMove({tm:G.pos,home:isH,yte:G.yte,dist:G.dist,trail:tr});$('evF2').textContent=`${G.pos} a ${G.yte} yardas de anotar`}
   else{fMove(null);$('evF2').textContent=state==='post'?'Juego terminado':''}
   $('evFeed').innerHTML=pl.length?pl.slice(-40).reverse().map(p=>{const t=idAb[p.start?.team?.id]||'';const big=p.scoringPlay||p.isTurnover;return `<li class="${big?'big':''}${p.isTurnover?' to':''}"><i>${esc(p.period?.number)}º ${esc(p.clock?.displayValue)} · ${esc(t)}${p.start?.downDistanceText?' · '+esc(p.start.downDistanceText):''}</i><b>${esc(tipo(p.type?.text))}</b>${p.scoringPlay?` (${esc(A)} ${esc(p.awayScore)}-${esc(p.homeScore)} ${esc(H)})`:''}<br>${esc(p.text)}</li>`}).join(''):'<li><i>Previa</i>Aún no hay jugadas.</li>';
-  $('evK').innerHTML=kpisHTML();$('evPicks').innerHTML=picksHTML();
+  $('evK').innerHTML=kpisHTML();if(!$('evPicks').contains(document.activeElement))$('evPicks').innerHTML=picksHTML();
   $('evDot').className='evdot'+(state==='in'?' on':'');$('evEst').textContent=(state==='in'?'En vivo':state==='post'?'Final':'Previa')+' · '+new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit',second:'2-digit'});
  }catch(err){fails++;if(err){$('evEst').textContent=G?'Sin respuesta de ESPN, reintentando':'No se pudo conectar con ESPN, reintentando'}}
  schedule(G?.state==='post'?120:G?.state==='pre'?60:(fails>=2?30:15));
@@ -224,6 +248,7 @@ function schedule(s){clearTimeout(timer);nextAt=Date.now()+s*1000;timer=setTimeo
 function stop(){clearTimeout(timer);timer=null;nextAt=0}
 setInterval(()=>{const el=$('evNext');if(el&&nextAt)el.textContent='· próxima en '+Math.max(0,Math.round((nextAt-Date.now())/1000))+' s'},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timer&&nextAt&&Date.now()>nextAt-3000)tick()});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.lo)return;const v=t.value.trim().replace(',','.');if(toDec(v))LO[loKey(t.dataset.lo)]=v;else delete LO[loKey(t.dataset.lo)];try{localStorage.setItem('ev_momios',JSON.stringify(LO))}catch(err){}if($('evPicks'))$('evPicks').innerHTML=picksHTML()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;SEL=b.dataset.ev;lastSel=null;G=null;history.replaceState(null,'','#envivo-'+SEL);tick()});
 
 /* ---------- pastilla "EN VIVO" en las demás pestañas ---------- */
