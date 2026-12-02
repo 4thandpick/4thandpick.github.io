@@ -540,12 +540,13 @@ function tdList(){if(TDL)return TDL;const out=[];const R=(D.td&&D.td.pl)||{};
       `<b>Guion:</b> ${p.t} proyectado a ${f1(impl)} puntos (${impl>pf+1.5?'más':impl<pf-1.5?'menos':'parecido a'} de lo que promedia, ${f1(pf)}).`,
       `<b>Rival:</b> ${op.o} permite ${f1(dr.val)} TD por juego a ${POSP[p.p]} (${dr.rank}º de 32 en permitir).`];
     if(st)why.unshift(`<b>Estado:</b> ${esc(estado(st))}. Confirmar inactivos.`);
-    out.push({p,op,prob,odds,pide,edge:pide!=null?prob-pide:null,sh,impl,n5,dr,why,st,two:D.nvp&&D.nvp[p.id]&&D.nvp[p.id].td2?D.nvp[p.id].td2[1]:null});}
+    out.push({p,op,prob,odds,src:nv?srcOf(nv):null,pide,edge:pide!=null?prob-pide:null,sh,impl,n5,dr,why,st,two:D.nvp&&D.nvp[p.id]&&D.nvp[p.id].td2?D.nvp[p.id].td2[1]:null});}
   return TDL=out}
+const srcOf=nv=>nv&&nv[3]?nv[3]:'Novibet';
 const tdConf=r=>r.pide==null?null:conf(r.prob,r.pide);
 function tdCard(r,i){const c=tdConf(r);const rv=r.edge!=null&&r.edge>.12;return `<article class="cd tdc" style="--tc:${esc(tcol(r.p.t))}">
  <div class="tdh">${face(r.p,'fc md')}<div><a href="#jugador-${esc(r.p.id)}">${esc(r.p.n)} ›</a><small>${r.p.p} · ${logo(r.p.t,'lg xs')}${r.p.t} ${r.op.home?'vs':'@'} ${r.op.o}</small></div>${i!=null?`<b class="rkn">#${i+1}</b>`:''}</div>
- <div class="tdk"><div><small>Momio</small><b class="mn">${r.odds?r.odds.toFixed(2):'—'}</b></div><div><small>Pide</small><b>${r.pide!=null?pct(r.pide):'—'}</b></div><div><small>Modelo</small><b class="${r.pide!=null&&r.prob>r.pide?'hi':''}">${pct(r.prob)}</b></div><div><small>Confianza</small>${c?`<span class="gr sm g${c}">${CONFW[c]}</span>`:'<b>—</b>'}</div></div>
+ <div class="tdk"><div><small>${r.src&&r.src!=='Novibet'?esc(r.src):'Momio'}</small><b class="mn">${r.odds?r.odds.toFixed(2):'—'}</b></div><div><small>Pide</small><b>${r.pide!=null?pct(r.pide):'—'}</b></div><div><small>Modelo</small><b class="${r.pide!=null&&r.prob>r.pide?'hi':''}">${pct(r.prob)}</b></div><div><small>Confianza</small>${c?`<span class="gr sm g${c}">${CONFW[c]}</span>`:'<b>—</b>'}</div></div>
  ${rv?'<span class="rv">REVISAR · ventaja de '+Math.round(r.edge*100)+' pts</span>':''}${r.two?`<p class="td2">2+ TD en Novibet: <b class="mn">${r.two.toFixed(2)}</b></p>`:''}
  <ul class="ctx sm">${r.why.map(x=>`<li>${x}</li>`).join('')}</ul></article>`}
 function tdSort(l,by){return [...l].sort(by==='edge'?(a,b)=>{const ra=a.edge>.12?1:0,rb=b.edge>.12?1:0;if(ra!==rb)return ra-rb;return (b.edge??-9)-(a.edge??-9)}:(a,b)=>b.prob-a.prob)}
@@ -679,7 +680,7 @@ function propCard(r,i){
   <div class="hits" title="Últimos juegos: verde = la superó">${e.sl.slice(-10).map(v=>`<i class="${(side==='o'?v>line:v<line)?'y':''}">${v}</i>`).join('')}</div>
   ${(()=>{const c=ctxProp(x,side).filter(t=>!t.startsWith('<b>Guion'));return c.length?`<ul class="ctx sm">${c.slice(0,3).map(t=>`<li>${t}</li>`).join('')}</ul>`:''})()}
   <p class="why"><b>${x.op.o}</b> permite ${f1(e.dr.val)} a ${POSP[x.p.p]} por juego: ${e.dr.rank}º de 32 (liga ${f1(e.dr.lg)}).</p>
-  <div class="odds"><label>Momio Novibet</label><b class="ov ${edge>0?'good':''}">${nvo?nvo.toFixed(2):'—'}</b>${imp!=null?`<span>casa ${pct(imp)}</span><span class="e ${edge>0?'hi':'lo'}">${edge>0?'+':''}${Math.round(edge*100)} pts</span>`:`<span>${x.nv?'Novibet da '+fmtLine(x.nv[0])+', no esta línea':'Novibet no tiene esta prop'}</span>`}</div>
+  <div class="odds"><label>Momio ${esc(srcOf(x.nv))}</label><b class="ov ${edge>0?'good':''}">${nvo?nvo.toFixed(2):'—'}</b>${imp!=null?`<span>casa ${pct(imp)}</span><span class="e ${edge>0?'hi':'lo'}">${edge>0?'+':''}${Math.round(edge*100)} pts</span>`:`<span>${x.nv?esc(srcOf(x.nv))+' da '+fmtLine(x.nv[0])+', no esta línea':'Novibet no tiene esta prop'}</span>`}</div>
   </article>`;
 }
 function wireProps(){
@@ -784,7 +785,7 @@ function betBox(b){
   const o=oget(b.k)||b.dflt;const pide=o?1/o:null;const c=conf(b.sim,pide);
   return `<article class="pick" style="--tc:${esc(b.tc||'#2f7bff')}">
   <div class="bet"><div>${b.face?`<a class="bf2" href="#jugador-${esc(b.pid)}">${b.face}</a>`:''}${b.pid?`<div class="lab"><a class="pl2" href="#jugador-${esc(b.pid)}">${esc(b.pname)} ›</a></div>`:''}<div class="mkt2">${esc(b.mkt||b.mk)}</div><div class="sd">${esc(b.side)}</div><div class="ln">${esc(b.line)}</div></div>
-   <label class="nv"><span>${b.src||!b.dflt?'NOVIBET':'CONSENSO'}</span><b class="nvv">${b.dflt?b.dflt.toFixed(2):'—'}</b><small>${b.dflt?(b.src?(b.mk==='Combinada del partido'||b.mk==='Diversión'?'Novibet × 2 patas':'Novibet '+esc(lt(D.nvAt))):'consenso, cambia'):'pon el momio'}</small></label></div>
+   <label class="nv"><span>${esc((b.src||(!b.dflt?'Novibet':'Consenso')).toUpperCase())}</span><b class="nvv">${b.dflt?b.dflt.toFixed(2):'—'}</b><small>${b.dflt?(b.src?(b.mk==='Combinada del partido'||b.mk==='Diversión'?esc(b.src)+' × 2 patas':b.src==='Novibet'?'Novibet '+esc(lt(D.nvAt)):esc(b.src)+' · Odds API'):'consenso, cambia'):'pon el momio'}</small></label></div>
   ${pide!=null&&b.sim-pide>.12?'<span class="rv" style="align-self:flex-start">REVISAR · ventaja de '+Math.round((b.sim-pide)*100)+' pts</span>':''}<div class="kpis"><div><small>Simulación</small><b class="${pide!=null&&b.sim>pide?'hi':''}">${pct(b.sim)}</b></div><div><small>Pide</small><b>${pide!=null?pct(pide):'—'}</b></div><div><small>Confianza</small>${gauge(c)}</div></div>
   ${b.vals?mini(b.vals,b.lineN,b.sideK):''}${b.extra||''}
   ${b.ctx&&b.ctx.length?`<ul class="ctx">${b.ctx.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="rz">${b.why}</p><button type="button" class="op" data-op>Opinar de este pick</button></article>`;
@@ -830,20 +831,20 @@ function gamePicks(id){
    spH:{mk:'Hándicap',side:H,line:homeSp,k:id+'|spH',dflt:dec(g.so[1]),sim:P(m=>m>sp?1:m===sp?.5:0)},
    ov:{mk:'Total de puntos',side:'Más de',line:fmtLine(tot),k:id+'|ov',dflt:dec(g.to[0]),sim:P((m,x)=>x>tot?1:x===tot?.5:0)},
    un:{mk:'Total de puntos',side:'Menos de',line:fmtLine(tot),k:id+'|un',dflt:dec(g.to[1]),sim:P((m,x)=>x<tot?1:x===tot?.5:0)}};
-  if(g.nv)Object.values(mk).forEach(b=>b.src='Novibet');
+  if(g.nv||g.oa)Object.values(mk).forEach(b=>b.src=g.nv?'Novibet':g.oa);
   const ed=b=>{const o=oget(b.k)||b.dflt;return o?b.sim-1/o:-1};
   const sideB=mk.spH.sim>=mk.spA.sim?mk.spH:mk.spA, totB=mk.ov.sim>=mk.un.sim?mk.ov:mk.un;
   const sideTeam=sideB===mk.spH?H:A, other=sideTeam===H?A:H, isOver=totB===mk.ov;
   const comboSim=P((m,x)=>{const s=sideTeam===H?(m>sp?1:0):(m<sp?1:0);const tt=isOver?(x>tot?1:0):(x<tot?1:0);return s&&tt?1:0});
   const oS=oget(sideB.k)||sideB.dflt,oT=oget(totB.k)||totB.dflt;
-  const combo={src:g.nv?'Novibet':null,mk:'Combinada del partido',side:`${sideTeam} ${sideB.line} + ${totB.side.toLowerCase()} ${totB.line}`,line:'2 patas',k:id+'|combo',dflt:oS&&oT?+(oS*oT).toFixed(2):null,sim:comboSim};
+  const combo={src:g.nv?'Novibet':(g.oa||null),mk:'Combinada del partido',side:`${sideTeam} ${sideB.line} + ${totB.side.toLowerCase()} ${totB.line}`,line:'2 patas',k:id+'|combo',dflt:oS&&oT?+(oS*oT).toFixed(2):null,sim:comboSim};
   const proj=sm.proj;const pm=proj[1]-proj[0];
   const thesis=`La simulación (70% mercado, 30% modelo) deja ${pm>=0?H:A} arriba por ${f1(Math.abs(pm))} con ${f1(proj[0]+proj[1])} puntos: el valor está en ${sideTeam} ${sideB.line} y el ${isOver?'Más':'Menos'} de ${fmtLine(tot)}.`;
   // props del partido alineados con la tesis
   const pside=isOver?'o':'u';
   const pr=PROPS.filter(x=>x.op.g.id===id&&x.m!=='ptd'&&x.m!=='td'&&!['Out','Doubtful'].includes(injOf(x.p))).map(x=>({x,e:evalProp(x,x.base,10,pside)})).filter(r=>r.e.n>=5).sort((a,b)=>(b.e.prob+b.e.hr)-(a.e.prob+a.e.hr));
   const pick2=[];for(const r of pr){if(pick2.length>=2)break;if(pick2.some(q=>q.x.p.id===r.x.p.id))continue;if(r.x.p.t===sideTeam||isOver)pick2.push(r)}
-  const propBet=r=>({tc:tcol(r.x.p.t),pid:r.x.p.id,pname:r.x.p.n,mkt:MK[r.x.m].n,ctx:ctxProp(r.x,pside),face:face(r.x.p,'fc md'),mk:`${r.x.p.n} · ${MK[r.x.m].n}`,side:pside==='o'?'Más de':'Menos de',line:fmtLine(r.x.base),lineN:r.x.base,sideK:pside,k:`${id}|p|${r.x.p.id}|${r.x.m}|${r.x.base}|${pside}`,dflt:nvO(r.x,r.x.base,pside),src:nvO(r.x,r.x.base,pside)?'Novibet':null,sim:r.e.prob,vals:r.x.vals,
+  const propBet=r=>({tc:tcol(r.x.p.t),pid:r.x.p.id,pname:r.x.p.n,mkt:MK[r.x.m].n,ctx:ctxProp(r.x,pside),face:face(r.x.p,'fc md'),mk:`${r.x.p.n} · ${MK[r.x.m].n}`,side:pside==='o'?'Más de':'Menos de',line:fmtLine(r.x.base),lineN:r.x.base,sideK:pside,k:`${id}|p|${r.x.p.id}|${r.x.m}|${r.x.base}|${pside}`,dflt:nvO(r.x,r.x.base,pside),src:nvO(r.x,r.x.base,pside)?srcOf(r.x.nv):null,sim:r.e.prob,vals:r.x.vals,
     why:`${r.e.hit} de ${r.e.n} en sus últimos juegos ${pside==='o'?'arriba':'abajo'} de ${fmtLine(r.x.base)}; promedia ${f1(r.e.avg)} y la proyección contra ${r.x.op.o} es ${f1(r.e.proj)} (${r.x.op.o} permite ${f1(r.e.dr.val)} a ${POSP[r.x.p.p]}, ${r.e.dr.rank}º). <span class="src">Fuente: nflverse, semanas 1-${D.updated.replace(/\D/g,'')}.</span>`});
   sideB.why=`${sideTeam} cubre en ${pct(sideB.sim)} de ${n.toLocaleString('es-MX')} partidos simulados. Modelo propio: ${A} ${f1(sm.mod.a)} - ${H} ${f1(sm.mod.h)}; línea ${g.nv?'Novibet':'consenso'} ${H} ${homeSp}. <span class="src">Fuente: modelo_nfl + líneas ${g.nv?'Novibet '+esc(D.nvAt):'nflverse'}, ${esc(D.built)}.</span>`;
   totB.why=`${isOver?'Más':'Menos'} de ${fmtLine(tot)} pega en ${pct(totB.sim)} de las simulaciones; el modelo solo ve ${f1(sm.mod.t)} puntos. ${g.roof==='outdoors'?'Al aire libre: revisar clima y movimiento del total el día del juego.':'Estadio techado, sin clima.'} <span class="src">Fuente: modelo_nfl, ${esc(D.built)}.</span>`;
