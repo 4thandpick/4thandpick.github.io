@@ -71,13 +71,34 @@ function simular(legs,N){
   return{gi,kind:'p',c,e,home:I[j].home,ti:teams.indexOf(I[j].team),pi:players.indexOf(L.pid),over,thr:over?qinv(1-p):qinv(p)}});
  const order=games;const gEnd=games.map(id=>legs.map((L,j)=>L.gid===id?j:-1).filter(j=>j>=0));
  let all=0;const pre=new Array(games.length).fill(0);const marg=new Array(legs.length).fill(0);
+ const pairs=[];for(let a=0;a<legs.length;a++)for(let b=a+1;b<legs.length;b++)if(legs[a].gid===legs[b].gid)pairs.push([a,b,0]);
  const idx=new Array(games.length),zp=new Array(games.length*2),zm=new Array(games.length),fp=new Array(teams.length),pp=new Array(players.length),hit=new Array(legs.length);
  for(let it=0;it<N;it++){
   for(let k=0;k<games.length;k++){const g=G[games[k]];const i=(Math.random()*g.n)|0;idx[k]=i;zp[2*k]=(g.hp[i]-g.mh)/g.sh;zp[2*k+1]=(g.ap[i]-g.ma)/g.sa;zm[k]=(g.sm.ms[i]-g.mm)/g.smg}
   for(let k=0;k<teams.length;k++)fp[k]=gn();for(let k=0;k<players.length;k++)pp[k]=gn();
   for(let j=0;j<legs.length;j++){const E=ev[j];const k=E.gi;if(E.kind==='g'){const g=G[games[k]];const r=E.f(g.sm.ms[idx[k]],g.sm.ts[idx[k]]);hit[j]=r>0}else{const zt=E.c.z==='pts'?(E.home?zp[2*k]:zp[2*k+1]):(E.home?zm[k]:-zm[k]);const u=E.c.r*zt+E.c.f*fp[E.ti]+B_PL*pp[E.pi]+E.e*gn();hit[j]=E.over?u>E.thr:u<E.thr}if(hit[j])marg[j]++}
+  for(const q of pairs)if(hit[q[0]]&&hit[q[1]])q[2]++;
   let ok=true;for(let k=0;k<games.length;k++){for(const j of gEnd[k])if(!hit[j]){ok=false;break}if(!ok)break;pre[k]++}if(ok)all++}
- R.ok=true;R.p=all/N;R.pre=pre.map(c=>c/N);R.games=order;R.marg=marg.map(c=>c/N);R.ind=I.reduce((a,x)=>a*x.p,1);R.I=I;R.N=N;return R}
+ R.ok=true;R.p=all/N;R.pre=pre.map(c=>c/N);R.games=order;R.marg=marg.map(c=>c/N);R.ind=I.reduce((a,x)=>a*x.p,1);
+ R.pairs=pairs.map(([a,b,c])=>{const pa=marg[a]/N,pb=marg[b]/N,pab=c/N;return{a,b,pa,pb,pab,lift:pa&&pb?pab/(pa*pb):1,bGa:pa?pab/pa:0,aGb:pb?pab/pb:0}});R.I=I;R.N=N;return R}
+// ---------- ayuda / estorba (correlación de selecciones del mismo partido) ----------
+const PTSM=['py','pc','pa','ptd','rec','ryd','rr','td'];
+function porque(La,Lb,Ia,Ib,g){const ord=[[La,Ia],[Lb,Ib]].sort((x,y)=>(x[0].t==='g'?0:1)-(y[0].t==='g'?0:1));const [[A,IA],[B,IB]]=ord;
+ if(A.t==='g'&&B.t!=='g'){const m=B.t==='td'?'td':B.m,over=B.t==='td'||B.side==='o';
+  if(A.mk==='un'&&PTSM.includes(m))return over?'Menos puntos en el partido suele venir con menos yardas, recepciones y TD.':'Partido bajo y Menos de la prop empujan hacia el mismo lado.';
+  if(A.mk==='ov'&&PTSM.includes(m))return over?'Partido alto = más jugadas, yardas y TD.':'Si el partido se va alto, al jugador le toca más volumen: el Menos sufre.';
+  const tA=A.mk.endsWith('A')?g.a:g.ht;const fav=(A.mk.startsWith('ml'))||(A.mk==='spH'?g.sp>0:A.mk==='spA'?g.sp<0:false);
+  if(['ry','ra'].includes(m))return IB.team===tA?(fav?'Si su equipo va arriba, corre más para gastar reloj.':'Si su equipo va abajo, corre menos y lanza más.'):(fav?'Si el rival de su equipo va arriba, su equipo corre menos.':'');
+  if(['pa','pc','py'].includes(m))return IB.team===tA?(fav?'Si su equipo va arriba, lanza menos en el último cuarto.':'Si su equipo va abajo, lanza más para remontar.'):'Si su equipo va abajo, lanza más para remontar.';
+  return ''}
+ if(A.t!=='g'&&B.t!=='g'){if(IA.team&&IA.team===IB.team)return 'Mismo equipo: dependen del mismo ataque (si anota mucho, ganan los dos).';return 'Equipos contrarios: un partido de ida y vuelta les ayuda a los dos.'}
+ if(A.t==='g'&&B.t==='g')return 'Hándicap y total del mismo partido según la simulación conjunta.';return ''}
+function corrHTML(R,legs){if(!R.ok||!R.pairs||!R.pairs.length)return '';const I=R.I;
+ const rel=R.pairs.filter(x=>Math.abs(x.bGa-x.pb)>=.04||Math.abs(x.aGb-x.pa)>=.04).sort((x,y)=>Math.abs(y.lift-1)-Math.abs(x.lift-1));
+ const rows=rel.map(x=>{const up=x.lift>1;const g=I[x.a].g;const w=porque(legs[x.a],legs[x.b],I[x.a],I[x.b],g);
+  return `<div class="pq-cr ${up?'up':'dn'}"><b>${up?'Se ayudan':'Se estorban'}</b><span>Si pega <i>${esc(I[x.a].label)}</i>, <i>${esc(I[x.b].label)}</i> ${up?'sube':'baja'} de ${pct(x.pb)} a <b>${pct(x.bGa)}</b>.${w?' '+esc(w):''}</span></div>`}).join('');
+ const neg=rel.some(x=>x.lift<1),pos=rel.some(x=>x.lift>1);
+ return `<h3>Ayuda / estorba</h3>${rows||'<p class="pq-note">Las selecciones del mismo partido casi no se afectan entre sí.</p>'}${neg?'<p class="pq-note">⚠ Hay selecciones que se pelean: pagas por dos cosas que difícilmente pegan juntas. Considera quitar una.</p>':''}${pos?'<p class="pq-note">Las que se ayudan suben la probabilidad del boleto, pero Novibet suele bloquear o bajar la cuota de combinadas así.</p>':''}`}
 // ---------- UI ----------
 const css=`
 #pq-fab{position:fixed;right:16px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--blue,#2f7bff);color:#fff;border:0;border-radius:999px;padding:11px 16px 11px 13px;font:800 15px var(--cond,"Barlow Condensed",sans-serif);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer}
@@ -126,6 +147,7 @@ const css=`
 .pq-mk button{display:flex;justify-content:space-between;gap:8px;background:#121823;color:#eef2f8;border:1px solid #253043;border-radius:12px;padding:9px 10px;font:600 13.5px Manrope,system-ui,sans-serif;cursor:pointer;text-align:left}
 .pq-mk button span{color:#8b97a8;font:500 12.5px var(--mono,monospace);white-space:nowrap}
 .pq-mk button.on{border-color:#2f7bff;background:#0f1f3d}
+.pq-cr{display:grid;gap:3px;background:#121823;border:1px solid #253043;border-left:4px solid #4ade80;border-radius:12px;padding:9px 12px;font:500 13px/1.45 Manrope,system-ui,sans-serif;color:#c9d3e2}.pq-cr.dn{border-left-color:#e53935}.pq-cr>b{font:800 13px Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#4ade80}.pq-cr.dn>b{color:#ff6b6b}.pq-cr i{font-style:normal;color:#eef2f8;font-weight:700}
 .pq-note{color:#8b97a8;font:500 12px/1.45 Manrope,system-ui,sans-serif;margin:0}
 #pq-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:50;background:#eef2f8;color:#0a0e15;border-radius:999px;padding:9px 16px;font:700 13px Manrope,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
 `;
@@ -166,12 +188,13 @@ function paint(){if(!D())return;fab();marks();let bg=document.getElementById('pq
  el.innerHTML=`<header><div><h2>Constructor de parlays</h2><small>Momios de Novibet · probabilidad con el simulador (partidos del mismo juego van juntos)</small></div><button class="x" data-close aria-label="Cerrar">×</button></header><div class="bd">
  <h3>Selecciones del boleto${legs.length?' · '+legs.length:''}</h3>${legs.length?lh:`<div class="pq-empty">Toca <b>+ Parlay</b> en cualquier pick, prop o anotador de TD, o agrega líneas principales aquí abajo. También puedes pedir un boleto automático.</div>`}
  ${sum}
+ ${corrHTML(R,legs)}
  ${sgProps?`<p class="pq-note">⚠ Novibet normalmente no deja combinar props con otras selecciones del mismo partido (no las marca para crear apuesta). Si no te deja, cambia esa selección o haz el boleto sin ella. La correlación de las props es aproximada.</p>`:sgp?`<p class="pq-note">Revisa en Novibet que te deje combinar las selecciones del mismo partido; si sí, el momio puede ser distinto al multiplicado.</p>`:''}
  <h3>Agregar línea principal</h3><div class="pq-pick"><select id="pq-g">${gl.map(g=>`<option value="${esc(g.id)}" ${g.id===st.gsel?'selected':''}>${esc(gName(g))} · ${esc(kTxt(g))}</option>`).join('')}</select><div class="pq-mk">${mk}</div></div>
  <h3>Boleto automático estilo prime</h3><p class="pq-note">Una selección por partido: la más probable entre hándicap, total o ganador favorito, prefiriendo las que la simulación ve por arriba de lo que pide el momio de Novibet. Suma de la más segura a la menos segura hasta llegar a la cuota que pidas. Reemplaza tus selecciones.</p>
  <div class="pq-row" style="align-items:center"><span class="pq-st">Cuota objetivo <input id="pq-tg" inputmode="decimal" value="${st.target}" style="width:80px"></span><button class="pq-btn pri" data-auto>Armar boleto</button></div>
  ${legs.length?`<div class="pq-row"><button class="pq-btn pri" data-copy>Copiar boleto</button><button class="pq-btn" data-clear>Vaciar</button></div>`:''}
- <p class="pq-note">La simulación usa 4,000 partidos por juego (70% línea de Novibet, 30% modelo propio). Las props usan la proyección de la página y se amarran a los puntos y al margen de su equipo. Referencia para decidir, no garantía. +18 · Juega con responsabilidad.</p></div>`;
+ <p class="pq-note">La simulación usa 4,000 partidos por juego (85% línea de Novibet, 15% modelo propio). Las props usan la probabilidad final de la página (modelo recalibrado 40% + Novibet sin margen 60%) y se amarran a los puntos y al margen de su equipo. Referencia para decidir, no garantía. +18 · Juega con responsabilidad.</p></div>`;
  const bd=el.querySelector('.bd');if(bd)bd.scrollTop=sc}
 function onPanel(e){const t=e.target;
  if(t.closest('[data-close]')){st.open=false;paint();return}
