@@ -385,6 +385,19 @@ input::placeholder{color:var(--mut);opacity:.55}
 .ctx.sm{margin:8px 14px 0}.ctx.sm li{font-size:13px}
 a.pl2{color:inherit;text-decoration:none}a.pl2:hover{color:var(--cyan)}a.bf2{display:inline-block}
 .mkt2{font:800 24px/1.05 var(--cond);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin:4px 0 2px}
+.alk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.alc{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}.alc.fu{border-color:color-mix(in srgb,var(--blue) 55%,var(--line))}
+.alc .gl{display:flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font:700 15px var(--cond);text-transform:uppercase}.alc .gl .mn{margin-left:auto;color:var(--mut);font-size:12px}.alc .gl em{color:var(--cyan);font-style:normal;font-size:13px}
+.alh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.alh b{font:800 20px/1 var(--cond);text-transform:uppercase}
+.alb{font:700 11px var(--mono);text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--pill);color:var(--mut)}.alb.fu{background:var(--blue);color:#fff}.alb.nw{background:var(--gold);color:#1a1200}
+.alm{flex-basis:100%;color:var(--mut);font-size:13px}
+.alp{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}.alp span{background:var(--p2);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column}.alp span.now{background:var(--box);outline:1px solid var(--blue)}
+.alp small{font-size:11px;color:var(--mut)}.alp b{font:800 19px/1.1 var(--cond)}.alp i{align-self:center;color:var(--mut);font-style:normal}
+.alq p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#c9d3e2}.alq p b{color:var(--ink)}
+.ale{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.03em}.ale.ok{color:var(--green)}.ale.cy{color:var(--cyan)}.ale.pe{color:var(--gold)}
+.alc .ctx.sm{margin:0}.alf{display:flex;flex-wrap:wrap;gap:8px}.alf a{font-size:12px;color:var(--cyan)}
+.alx{margin-top:12px}.alx summary{cursor:pointer;color:var(--cyan);font-weight:700;margin-bottom:12px}
+.pill.alp2{background:color-mix(in srgb,var(--gold) 22%,var(--pill));color:var(--gold)}
 </style>
 
 <script src="envivo.js"></script><header class="top g"><div class="wrap">
@@ -547,7 +560,7 @@ function tdList(){if(TDL)return TDL;const out=[];const R=(D.td&&D.td.pl)||{};
   return TDL=out}
 const srcOf=nv=>nv&&nv[3]?nv[3]:'Novibet';
 const tdConf=r=>r.pide==null?null:conf(r.prob,r.pide);
-function tdCard(r,i){const c=tdConf(r);const rv=r.edge!=null&&r.edge>.12;return `<article class="cd tdc" style="--tc:${esc(tcol(r.p.t))}">
+function tdCard(r,i){const c=tdConf(r);const rv=r.edge!=null&&r.edge>.12;return `<article class="cd tdc" data-td="${esc(r.p.id)}" style="--tc:${esc(tcol(r.p.t))}">
  <div class="tdh">${face(r.p,'fc md')}<div><a href="#jugador-${esc(r.p.id)}">${esc(r.p.n)} ›</a><small>${r.p.p} · ${logo(r.p.t,'lg xs')}${r.p.t} ${r.op.home?'vs':'@'} ${r.op.o}</small></div>${i!=null?`<b class="rkn">#${i+1}</b>`:''}</div>
  <div class="tdk"><div><small>${r.src&&r.src!=='Novibet'?esc(r.src):'Momio'}</small><b class="mn">${r.odds?r.odds.toFixed(2):'—'}</b></div><div><small>Pide</small><b>${r.pide!=null?pct(r.pide):'—'}</b></div><div><small>Modelo</small><b class="${r.pide!=null&&r.prob>r.pide?'hi':''}">${pct(r.prob)}</b></div><div><small>Confianza</small>${c?`<span class="gr sm g${c}">${CONFW[c]}</span>`:'<b>—</b>'}</div></div>
  ${rv?'<span class="rv">REVISAR · ventaja de '+Math.round(r.edge*100)+' pts</span>':''}
@@ -555,7 +568,7 @@ function tdCard(r,i){const c=tdConf(r);const rv=r.edge!=null&&r.edge>.12;return 
 function tdSort(l,by){return [...l].sort(by==='edge'?(a,b)=>{const ra=a.edge>.12?1:0,rb=b.edge>.12?1:0;if(ra!==rb)return ra-rb;return (b.edge??-9)-(a.edge??-9)}:(a,b)=>b.prob-a.prob)}
 function viewTD(){const L=tdList();const gf=S.tdg||'all';const F=L.filter(r=>gf==='all'||r.op.g.id===gf);
   const val=tdSort(F.filter(r=>r.odds&&!r.st),'edge').slice(0,gf==='all'?12:8),pro=tdSort(F,'prob').slice(0,gf==='all'?12:10);
-  app.innerHTML=hero(weekRange(),'Anotadores de TD',`Probabilidad de que cada jugador anote (corriendo o recibiendo), comparada con el momio de Novibet. Mezcla su historial, su parte de las oportunidades en zona roja, los puntos que el mercado le proyecta a su equipo y lo que permite el rival. Horario: ${esc(TZL)}.`,'','TD')+
+  app.innerHTML=hero(weekRange(),'Anotadores de TD',`Probabilidad de que cada jugador anote (corriendo o recibiendo), comparada con el momio de Novibet. Mezcla su historial, su parte de las oportunidades en zona roja, los puntos que el mercado le proyecta a su equipo y lo que permite el rival.${D.ntAt?` Momios de Novibet leídos ${esc(lt(D.ntAt,1))}.`:''} Horario: ${esc(TZL)}.`,'','TD')+
   `<section class="sec g" id="s-tdv"><div class="wrap"><div class="chips" id="tdg">${[['all','Todos'],...D.games.map(g=>[g.id,g.a+' @ '+g.ht])].map(([k,l])=>`<button class="chip ${gf===k?'on':''}" data-g="${esc(k)}">${esc(l)}</button>`).join('')}</div>
    <div class="shead" style="margin-top:18px"><h2>Mejor valor</h2></div><p class="sub">Donde el modelo ve más probabilidad que la que pide el momio. Ojo: los momios de TD traen mucho margen de la casa, así que una ventaja chica casi no es ventaja.</p>
    <div class="grid">${val.map((r,i)=>tdCard(r,i)).join('')||'<div class="empty">Sin momios de TD de Novibet para este filtro todavía.</div>'}</div></div></section>
@@ -608,6 +621,25 @@ function wireSearch(){
 
 const md=t=>esc(t||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const confCls=c=>c==='Alta'?'gA':c==='Media'?'gB':'gC';
+const ALS=()=>D.al&&D.al.items?D.al.items:[];
+const alG=id=>ALS().filter(x=>x.g===id);
+const ALT={spread:'Hándicap',total:'Total','desfase spread':'Novibet vs mercado · hándicap','desfase total':'Novibet vs mercado · total'};
+const ALE={investigada:['Causa investigada','ok'],automatica:['Causa detectada (ESPN)','cy'],pendiente:['En investigación','pe'],info:['Diferencia de casas','cy']};
+function alCard(x,showG){const g=D.games.find(y=>y.id===x.g);const e=ALE[x.estado]||['',''];const sg=v=>v>0?'+'+v:''+v;
+  const path=x.tipo.startsWith('desfase')?`<div class="alp"><span><small>DraftKings</small><b>${esc(x.dk)}</b></span><i>vs</i><span class="now"><small>Novibet</small><b>${esc(x.ahora)}</b></span></div>`
+   :`<div class="alp">${x.adl?`<span><small>Línea adelantada</small><b>${esc(x.adl)}</b></span><i>→</i>`:''}${x.sem&&x.sem!==x.adl&&x.sem!==x.ahora?`<span><small>Novibet ${esc(lt(x.semT))}</small><b>${esc(x.sem)}</b></span><i>→</i>`:''}<span class="now"><small>${esc(x.casa)} hoy</small><b>${esc(x.ahora)}</b></span></div>`;
+  const mv=x.tipo==='total'?`Total ${x.hacia==='alta'?'sube':'baja'} ${Math.abs(x.d)} pts`:x.tipo==='spread'?`${Math.abs(x.d)} pts hacia ${esc(x.hacia)}${x.flip?' · cambió el favorito':x.clave?' · cruzó número clave':''}`:`${Math.abs(x.d)} pts de diferencia`;
+  return `<div class="alc ${x.nivel==='fuerte'?'fu':''}">${showG&&g?`<a class="gl" href="#partido-${esc(x.g)}">${logo(g.a,'lg xs')}${g.a} @ ${logo(g.ht,'lg xs')}${g.ht}<span class="mn">${mexi(g).day} · ${mexi(g).hr}</span><em>Ver →</em></a>`:''}
+   <div class="alh"><b>${esc(ALT[x.tipo]||x.tipo)}</b>${x.nivel==='fuerte'?'<span class="alb fu">Fuerte</span>':'<span class="alb">Moderado</span>'}${x.nuevo?'<span class="alb nw">Nuevo</span>':''}<span class="alm">${mv}${x.d24!=null&&x.d24!==0?` · ${sg(x.d24)} en 24 h`:''}</span></div>
+   ${path}
+   <div class="alq"><span class="ale ${e[1]}">${e[0]}</span>${x.estado==='pendiente'?`<p>Todavía no hay una causa confirmada. Se está investigando (lesiones, inactivos, clima y dinero) y aquí aparece en cuanto se confirme.</p>`:`<p>${md(x.causa)}</p>`}</div>
+   ${x.ev&&x.ev.length?`<ul class="ctx sm">${x.ev.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+   ${x.fuentes&&x.fuentes.length?`<div class="alf">${x.fuentes.map(f=>`<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>`).join('')}</div>`:''}</div>`}
+function alSec(id){const L=alG(id);if(!L.length)return '';
+  return `<section class="sec g" id="s-alertas"><div class="wrap"><div class="sh">${IC.list}<h2>Alertas de línea</h2></div><p class="sub">Movimientos fuertes de la línea de este partido y su causa. Revisado ${esc(lt(D.al.at,1))}.</p><div class="alk">${L.map(x=>alCard(x,0)).join('')}</div></div></section>`}
+function alHome(){const L=ALS().filter(x=>x.nivel==='fuerte'||x.nuevo);if(!L.length)return '';const top=L.slice(0,4),rest=L.slice(4);
+  return `<section class="sec g" id="s-al"><div class="wrap"><div class="shead"><h2>Alertas de línea</h2><span class="mn">${L.length} movimientos fuertes</span></div><p class="sub">Cuando un hándicap o un total se mueve fuerte, aquí sale con la causa: lesión, inactivo, clima o dinero. Umbral: ${esc(D.al.umbral)}. Revisado ${esc(lt(D.al.at,1))}.</p>
+   <div class="alk">${top.map(x=>alCard(x,1)).join('')}</div>${rest.length?`<details class="alx"><summary>Ver las otras ${rest.length} alertas</summary><div class="alk">${rest.map(x=>alCard(x,1)).join('')}</div></details>`:''}</div></section>`}
 function anSec(id){const a=D.an&&D.an[id];if(!a)return '';
   return `<section class="sec g" id="s-analisis"><div class="wrap"><div class="sh">${IC.list}<h2>Análisis a fondo</h2></div>
    <div class="anh"><span class="pill">${esc(a.estado||'')}</span><span class="mn">Escrito ${esc(lt(a.at,1))}</span></div>
@@ -622,7 +654,7 @@ function gameCard(g){
   const G=gpC(g.id);const pkS=G&&G.sideB&&okPick(G.sideB)?G.sideTeam:null;const pkT=G&&G.totB&&okPick(G.totB)?(G.isOver?'o':'u'):null;
   const roof=g.roof==='dome'||g.roof==='closed'?'Techado':g.roof==='outdoors'?'Aire libre':'Techo retráctil';
   const row=(t,isH)=>{const tr=D.teams[t]||{};return `<div class="trow"><div class="ab" style="background:${esc(tcol(t))}">${logo(t,'abl')||t}</div><div class="nm"><b>${esc(tname(t))}</b><small>${tr.rec||''} · ${f1(tr.pf||0)} pts por juego</small></div><div class="ln ${pkS===t?'pk':''}"><small>Hánd.</small><b>${fav===t?'−':'+'}${fmtLine(sp)}</b></div><div class="ln ${pkT===(isH?'u':'o')?'pk':''}"><small>${isH?'Menos':'Más'}</small><b>${g.tot??'–'}</b></div></div>`};
-  return `<article class="cd bug" style="--ca:${esc(tcol(g.a))};--ch:${esc(tcol(g.ht))}"><div class="bh"><span class="when">${esc(k.day)} <span>${esc(k.hr)}</span></span><span class="pill">${roof}${g.div?' · División':''}</span>${D.an&&D.an[g.id]?'<span class="pill an">Análisis ✓</span>':''}</div>${row(g.a,0)}${row(g.ht,1)}
+  return `<article class="cd bug" style="--ca:${esc(tcol(g.a))};--ch:${esc(tcol(g.ht))}"><div class="bh"><span class="when">${esc(k.day)} <span>${esc(k.hr)}</span></span><span class="pill">${roof}${g.div?' · División':''}</span>${D.an&&D.an[g.id]?'<span class="pill an">Análisis ✓</span>':''}${alG(g.id).some(x=>x.nivel==='fuerte'||x.nuevo)?'<span class="pill alp2">Línea en movimiento</span>':''}</div>${row(g.a,0)}${row(g.ht,1)}
   <div class="bf"><span class="tag">${esc(g.stad)}</span><a class="more" href="#partido-${esc(g.id)}">Ver partido →</a></div></article>`;
 }
 function ring(hr,label){const r=42,c=2*Math.PI*r;const col=hr>=.7?'var(--ok)':hr>=.5?'var(--gold)':'var(--bad)';
@@ -642,7 +674,7 @@ function viewInicio(){
  ['go','s-best','★ Mejores picks'],['hash','td','Anotadores de TD'],['hash','partido-'+nx.id,`Próximo: ${nx.a} @ ${nx.ht}`],['m','td|o','Anota TD'],['m','py|o','Yardas de pase'],['m','ry|o','Yardas por tierra'],['m','rec|o','Recepciones'],['m','ryd|u','Unders de recepción'],['go','s-rachas','Rachas'],['go','s-lideres','Líderes']]
  .map(([t,v,l])=>`<a href="#" data-t="${t}" data-v="${esc(v)}">${esc(l)}</a>`).join('')})()}</div>`,D.week,snapPanel())+
   `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs></svg>
-  ${D.an&&Object.keys(D.an).length?`<section class="sec g" id="s-an"><div class="wrap"><div class="shead"><h2>Análisis a fondo</h2></div><p class="sub">Partidos ya analizados a mano: por qué se movió la línea, bajas, estilos y el pick que más me gusta. Se agregan los demás antes de cada juego.</p><div class="pk">${Object.entries(D.an).map(([id,a])=>{const g=D.games.find(x=>x.id===id);if(!g)return '';const t=mexi(g);const v=(a.veredicto||[])[0]||{};return `<a class="anc" href="#partido-${esc(id)}"><div class="gl">${logo(g.a,'lg xs')}${g.a} @ ${logo(g.ht,'lg xs')}${g.ht}<span class="mn">${t.day} · ${t.hr}</span></div><b class="ant">${esc(a.titular)}</b>${v.pick?`<div class="anvt"><span>Mejor pick:</span><b>${esc(v.pick)}</b>${v.momio?`<span class="mn">${(+v.momio).toFixed(2)}</span>`:''}<span class="gr sm ${confCls(v.conf)}">${esc(v.conf)}</span></div>`:''}<em>Leer análisis →</em></a>`}).join('')}</div></div></section>`:''}<section class="sec g" id="s-best"><div class="wrap"><div class="shead"><h2>Mejores picks de la semana</h2><a class="more" href="#partidos">Ver partidos →</a></div><p class="sub">Hándicap y total con confianza Media o Alta, de mejor a peor.</p>${wk.some(b=>conf(b.sim,1/b.dflt)==='A')?'':`<p class="nota-a"><b>Ninguna llega a confianza Alta esta semana.</b> La ventaja es real pero chica: mejor pocas y con montos moderados.</p>`}
+  ${alHome()}${D.an&&Object.keys(D.an).length?`<section class="sec g" id="s-an"><div class="wrap"><div class="shead"><h2>Análisis a fondo</h2></div><p class="sub">Partidos ya analizados a mano: por qué se movió la línea, bajas, estilos y el pick que más me gusta. Se agregan los demás antes de cada juego.</p><div class="pk">${Object.entries(D.an).map(([id,a])=>{const g=D.games.find(x=>x.id===id);if(!g)return '';const t=mexi(g);const v=(a.veredicto||[])[0]||{};return `<a class="anc" href="#partido-${esc(id)}"><div class="gl">${logo(g.a,'lg xs')}${g.a} @ ${logo(g.ht,'lg xs')}${g.ht}<span class="mn">${t.day} · ${t.hr}</span></div><b class="ant">${esc(a.titular)}</b>${v.pick?`<div class="anvt"><span>Mejor pick:</span><b>${esc(v.pick)}</b>${v.momio?`<span class="mn">${(+v.momio).toFixed(2)}</span>`:''}<span class="gr sm ${confCls(v.conf)}">${esc(v.conf)}</span></div>`:''}<em>Leer análisis →</em></a>`}).join('')}</div></div></section>`:''}<section class="sec g" id="s-best"><div class="wrap"><div class="shead"><h2>Mejores picks de la semana</h2><a class="more" href="#partidos">Ver partidos →</a></div><p class="sub">Hándicap y total con confianza Media o Alta, de mejor a peor.</p>${wk.some(b=>conf(b.sim,1/b.dflt)==='A')?'':`<p class="nota-a"><b>Ninguna llega a confianza Alta esta semana.</b> La ventaja es real pero chica: mejor pocas y con montos moderados.</p>`}
    <div class="pk">${wk.map((b,i)=>{const t=mexi(b.gg);return `<div class="wb"><a class="gl" href="#partido-${esc(b.gid)}"><b class="rkn">#${i+1}</b>${logo(b.gg.a,'lg xs')}${b.gg.a} @ ${logo(b.gg.ht,'lg xs')}${b.gg.ht}<span class="mn">${t.day} · ${t.hr}</span><em>Ver →</em></a>${betBox(b)}</div>`}).join('')}</div></div></section>
   ${(()=>{const l=tdSort(tdList().filter(r=>r.odds&&!r.st),'edge').slice(0,6);return l.length?`<section class="sec g" id="s-tdi"><div class="wrap"><div class="shead"><h2>Anotadores de TD</h2><a class="more" href="#td">Ver todos →</a></div><p class="sub">Mejor valor de la semana contra el momio de Novibet.</p><div class="grid">${l.map((r,i)=>tdCard(r,i)).join('')}</div></div></section>`:''})()}<section class="sec g"><div class="wrap"><div class="shead"><h2>Props más sólidas</h2><a class="more" href="#props">Ver todas →</a></div><p class="sub">Las que más veces superaron su línea base en los últimos 10 juegos,</p><div class="grid">${top.map((x,i)=>propCard(x,i)).join('')}</div></div></section>
   <section class="sec g"><div class="wrap"><div class="shead"><h2>Partidos de la jornada</h2><a class="more" href="#partidos">Ver todos →</a></div><div class="grid">${D.games.slice(0,6).map(gameCard).join('')}</div></div></section>
@@ -718,7 +750,7 @@ function viewProps(){
   const teams=[...new Set(PROPS.filter(x=>S.game==='all'||x.op.g.id===S.game).map(x=>x.p.t))].sort();
   const body=S.layout==='cards'?`<div class="grid">${rows.slice(0,60).map((r,i)=>propCard(r,i)).join('')}</div>`:
    `<div class="scroll"><table><thead><tr><th>Jugador</th><th>Línea</th><th>% acierto</th><th>Prom.</th><th>Proy.</th><th>Modelo</th><th>Cruce</th><th>Ventaja</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${face(r.x.p,'fc xs')}<a href="#jugador-${esc(r.x.p.id)}">${esc(r.x.p.n)}</a> <span class="tag">${r.x.p.t} ${r.x.op.home?'vs':'@'} ${r.x.op.o}</span></td><td class="num">${S.m==='td'?(S.side==='o'?'Sí':'No'):fmtLine(r.line)}</td><td class="num ${r.e.hr>=.7?'hi':''}">${pct(r.e.hr)} <span class="tag">${r.e.hit}/${r.e.n}</span></td><td class="num">${f1(r.e.avg)}</td><td class="num">${f1(r.e.proj)}</td><td class="num">${pct(r.e.prob)}</td><td><span class="gr sm g${r.e.gr}">${GRW[r.e.gr]}</span></td><td class="num ${r.edge>0?'hi':''}">${r.edge>-9?(r.edge>0?'+':'')+Math.round(r.edge*100):'–'}</td></tr>`).join('')}</tbody></table></div>`;
-  app.innerHTML=hero(`${weekRange()}`,'Player props',`Cada jugador con rival esta semana: cuántas veces superó la línea, su proyección contra ese rival y tu ventaja al poner el momio de Novibet.`,'','%')+
+  app.innerHTML=hero(`${weekRange()}`,'Player props',`Cada jugador con rival esta semana: cuántas veces superó la línea, su proyección contra ese rival y tu ventaja al poner el momio de Novibet.${D.npAt?` Momios de Novibet leídos ${esc(lt(D.npAt,1))}.`:''}${D.oaLoc?` Si Novibet no tiene la prop, va el momio de otra casa con su nombre (${esc(lt(D.oaLoc,1))}).`:''}`,'','%')+
   `<section class="sec g"><div class="wrap">
    <div class="hscroll" id="gch"><button class="chip ${S.game==='all'?'on':''}" data-g="all">Todos</button>${D.games.map(g=>`<button class="chip gm ${S.game===g.id?'on':''}" data-g="${esc(g.id)}">${logo(g.a,'lg xs')}${g.a} @ ${g.ht}${logo(g.ht,'lg xs')}</button>`).join('')}</div>
    <div class="hscroll" id="mch">${Object.entries(MK).map(([k,v])=>`<button class="chip ${S.m===k?'on':''}" data-m="${k}">${v.n}</button>`).join('')}</div>
@@ -789,7 +821,7 @@ function teamCtx(G,kind){const {g,A,H,sm,sideTeam,other,isOver,tot}=G;const T=D.
 const oget=k=>null; // momios fijos: solo Novibet/consenso, sin edición
 function betBox(b){
   const o=oget(b.k)||b.dflt;const pide=o?1/o:null;const c=conf(b.sim,pide);
-  return `<article class="pick" style="--tc:${esc(b.tc||'#2f7bff')}">
+  return `<article class="pick" data-pk="${esc(b.k||'')}" style="--tc:${esc(b.tc||'#2f7bff')}">
   <div class="bet"><div>${b.face?`<a class="bf2" href="#jugador-${esc(b.pid)}">${b.face}</a>`:''}${b.pid?`<div class="lab"><a class="pl2" href="#jugador-${esc(b.pid)}">${esc(b.pname)} ›</a></div>`:''}<div class="mkt2">${esc(b.mkt||b.mk)}</div><div class="sd">${esc(b.side)}</div><div class="ln">${esc(b.line)}</div></div>
    <label class="nv"><span>${esc((b.src||(!b.dflt?'Novibet':'Consenso')).toUpperCase())}</span><b class="nvv">${b.dflt?b.dflt.toFixed(2):'—'}</b><small>${b.dflt?(b.src?(b.mk==='Combinada del partido'||b.mk==='Diversión'?esc(b.src)+' × 2 patas':b.src==='Novibet'?'Novibet '+esc(lt(D.nvAt)):esc(b.src)+' · Odds API'):'consenso, cambia'):'pon el momio'}</small></label></div>
   ${pide!=null&&b.sim-pide>.12?'<span class="rv" style="align-self:flex-start">REVISAR · ventaja de '+Math.round((b.sim-pide)*100)+' pts</span>':''}<div class="kpis"><div><small>Simulación</small><b class="${pide!=null&&b.sim>pide?'hi':''}">${pct(b.sim)}</b></div><div><small>Pide</small><b>${pide!=null?pct(pide):'—'}</b></div><div><small>Confianza</small>${gauge(c)}</div></div>
@@ -879,7 +911,7 @@ function viewPartido(id){
   const marg=thermoSim(sm.mL,sm.mC,i=>{const lo=sm.mE[i],c=i===0?-31:i===sm.mL.length-1?31:lo+1.5;return sideTeam===H?c>sp:c<sp},`Margen de ${H} (local)`);
   const tlo=[20,...Array.from({length:10},(_,i)=>27+i*5),72];
   const totT=thermoSim(sm.tL,sm.tC,i=>isOver?tlo[i]>tot:tlo[i]<tot,'Total de puntos');
-  const SECS=[...(D.an&&D.an[id]?[['analisis','Análisis']]:[]),['picks','Picks'],...(D.an&&D.an[id]?[]:[['mercado','Mercado']]),['sim','Sims'],['td','TD'],['props','Props'],['estilos','Estilos'],['cruce','Cruce'],['apuestas','Apuestas']];
+  const SECS=[...(alG(id).length?[['alertas','Alertas']]:[]),...(D.an&&D.an[id]?[['analisis','Análisis']]:[]),['picks','Picks'],...(D.an&&D.an[id]?[]:[['mercado','Mercado']]),['sim','Sims'],['td','TD'],['props','Props'],['estilos','Estilos'],['cruce','Cruce'],['apuestas','Apuestas']];
   app.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs></svg>
   <section class="g gh"><div class="wrap">
    <a class="back" href="#partidos">← Partidos</a>
@@ -889,7 +921,7 @@ function viewPartido(id){
     <div class="mn c">${esc(g.stad)}${g.roof==='outdoors'?' · aire libre':' · techado'}</div>
     <div class="score"><small>Marcador proyectado</small><div><span>${A}</span><b>${Math.round(proj[0])}</b><i>–</i><b>${Math.round(proj[1])}</b><span>${H}</span></div><small class="mn">${H} gana ${pct(sm.winH)} · total ${f1(proj[0]+proj[1])}</small></div>
    </div></div></section>
-  ${anSec(id)}<section class="sec g" id="s-picks"><div class="wrap"><div class="sh">${IC.pick}<h2>Mis picks</h2></div><p class="thesis">${esc(thesis)}</p><p class="note">Borrador automático con datos de hoy. Se confirma el día del juego con inactivos, clima y las líneas de Novibet.</p>
+  ${alSec(id)}${anSec(id)}<section class="sec g" id="s-picks"><div class="wrap"><div class="sh">${IC.pick}<h2>Mis picks</h2></div><p class="thesis">${esc(thesis)}</p><p class="note">Borrador automático con datos de hoy. Se confirma el día del juego con inactivos, clima y las líneas de Novibet.</p>
    <div class="sh2"><h3>Líneas principales</h3><span>Hándicap y total, del mejor al peor</span></div>
    <div class="pk">${sortBets([sideB,totB]).map(betBox).join('')}</div>
    ${pick2.length?`<div class="sh2"><h3>Props del partido</h3><span>Jugadores que van con la tesis</span></div><div class="pk">${sortBets(pick2.map(propBet)).map(betBox).join('')}</div>`:''}
@@ -1002,8 +1034,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='fbForm')return;e.preventDefault();document.getElementById('fbPag').value=location.hash||'#inicio';fetch(location.hostname.endsWith('netlify.app')?'/':'https://4th-and-pick.netlify.app/',{method:'POST',mode:location.hostname.endsWith('netlify.app')?'same-origin':'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(r.type!=='opaque'&&!r.ok)throw 0;f.reset();document.getElementById('fbOk').hidden=false}).catch(()=>{const o=document.getElementById('fbOk');o.hidden=false;o.style.color='#ff5a6a';o.textContent='No se pudo enviar, intenta de nuevo.'})});
 let CM=null;(async()=>{try{CM=window.claude&&window.claude.use?await window.claude.use('comments'):null}catch(e){CM=null}if(CM)document.body.classList.add('cm')})();
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-op],#fbBtn');if(!b)return;e.preventDefault();const tgt=b.id==='fbBtn'?b.closest('.fbx'):b.closest('.pick');const hint=()=>{$('fbHint').hidden=false;if(b.id!=='fbBtn')$('fb').scrollIntoView({behavior:'smooth'})};if(!CM){hint();return}try{await CM.openComposer({element:tgt})}catch(err){hint()}});
+window.__4P={get D(){return D},get PROPS(){return PROPS},gamePicks,evalProp,tdList,nvO,MK};
 nav();
 app.innerHTML='<section class="sec g"><div class="wrap"><p class="sub">Cargando datos…</p></div></section>';
 fetch('datos_nfl.json').then(r=>r.json()).then(d=>{D=d;if(window.EV)EV.init(d);$('wkTag').textContent='Sem '+d.week;PROPS=buildProps();route();fetch('imagenes.json').then(r=>r.json()).then(im=>{IMG=im;route(true)}).catch(()=>{})}).catch(()=>{app.innerHTML='<section class="sec g"><div class="wrap"><div class="empty">No se pudieron cargar los datos (datos_nfl.json).</div></div></section>'});
 }
 </script>
+<script src="parlay.js?v=dee0e747"></script>
