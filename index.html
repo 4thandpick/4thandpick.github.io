@@ -412,6 +412,8 @@ a.pl2{color:inherit;text-decoration:none}a.pl2:hover{color:var(--cyan)}a.bf2{dis
 .alx{margin-top:12px}.alx summary{cursor:pointer;color:var(--cyan);font-weight:700;margin-bottom:12px}
 .pill.alp2{background:color-mix(in srgb,var(--gold) 22%,var(--pill));color:var(--gold)}
 
+.rvh{background:var(--p1);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:16px;padding:12px 14px;margin:14px 0}.rvh p{margin:0;font-size:15px;color:var(--mut)}.rvh p+p{margin-top:6px}.rvh b{color:var(--ink)}.rvt th[data-k]{cursor:pointer}.rvt .rvg{display:block;width:max-content;margin-top:5px;font-size:11px;padding:3px 8px}.rvt td:first-child,.rvt th:first-child{position:sticky;left:0;z-index:1;background:var(--p1)}.rvt tr.avg td:first-child{background:#151b26}.rvt th{white-space:normal;line-height:1.15;vertical-align:bottom}
+@media(max-width:760px){.rvt .rnm{display:none}.rvt th{max-width:92px}.rvt th,.rvt td{padding:10px 7px!important}.rvt td{white-space:nowrap}.rvt th{font-size:12px!important;letter-spacing:.03em!important}.rvt td.num{font-size:14px!important}.rvt td:first-child{padding-left:10px!important}.rvt td:first-child img,.rvt td:first-child .tdot{margin-right:5px}}
 </style>
 
 <script src="envivo.js?v=1796187826"></script><header class="top g"><div class="wrap">
@@ -1043,19 +1045,22 @@ function viewJugador(id){
 }
 
 const RV={QB:[['py','Yd pase'],['pc','Completos'],['ptd','TD pase'],['ry','Yd tierra']],RB:[['ry','Yd tierra'],['ra','Acarreos'],['rec','Recep.'],['ryd','Yd recep.'],['rtd','TD tierra']],WR:[['rec','Recep.'],['tgt','Objetivos'],['ryd','Yd recep.'],['rcd','TD recep.']],TE:[['rec','Recep.'],['tgt','Objetivos'],['ryd','Yd recep.'],['rcd','TD recep.']]};
+const RVL={py:['Yardas por pase','yardas por pase'],pc:['Pases completos','pases completos'],ptd:['TD por pase','TD por pase'],ry:['Yardas por tierra','yardas por tierra'],ra:['Acarreos','acarreos'],rec:['Recepciones','recepciones'],tgt:['Pases dirigidos','pases dirigidos'],ryd:['Yardas recibidas','yardas recibidas'],rcd:['TD recibidos','TD recibidos'],rtd:['TD por tierra','TD por tierra']};
 function viewRivales(){
   const pos=S.rpos||'WR',cols=RV[pos],sk=S.rsort&&cols.some(c=>c[0]===S.rsort)?S.rsort:cols[cols.length>3?2:0][0];
   const lg=D.league[pos];
   const rows=Object.keys(D.dvp).map(t=>({t,d:D.dvp[t][pos]||{}})).sort((a,b)=>(b.d[sk]||0)-(a.d[sk]||0));
   const rng={};cols.forEach(([k])=>{const v=rows.map(r=>r.d[k]||0);rng[k]=[Math.min(...v),Math.max(...v)]});
   const cell=(k,v)=>{const [a,b]=rng[k];const z=b>a?(v-a)/(b-a):0;return `background:color-mix(in srgb,var(--blue) ${Math.round(z*85)}%,var(--p1));color:${z>.5?'#fff':'var(--ink)'}`};
-  app.innerHTML=hero('Defensas 2026','Rivales vs posición','Lo que cada defensa permite por juego a cada posición. Más azul = permite más, mejor para el Over.','','VS')+
+  const LB=k=>(RVL[k]||[k,k]);
+  app.innerHTML=hero('Defensas 2026','Rivales vs posición','Lo que cada defensa le permite por juego a cada posición. Sirve para saber si el rival de tu jugador es fácil o difícil.','','VS')+
   `<section class="sec g"><div class="wrap">
    <div class="chips" id="rp">${['QB','RB','WR','TE'].map(p=>`<button class="chip ${p===pos?'on':''}" data-p="${p}">${POSP[p]}</button>`).join('')}</div>
-   <div class="scroll"><table><thead><tr><th>Defensa</th>${cols.map(([k,n])=>`<th data-k="${k}" class="${k===sk?'on':''}">${n}${k===sk?' ↓':''}</th>`).join('')}<th>Rival sem. ${D.week}</th></tr></thead>
-   <tbody><tr class="avg"><td>Media de la liga</td>${cols.map(([k])=>`<td class="num">${f1(lg[k])}</td>`).join('')}<td></td></tr>
-   ${rows.map((r,i)=>{const o=oppOf(r.t);return `<tr><td>${logo(r.t,'lg sm')||`<span class="tdot" style="background:${esc(tcol(r.t))}"></span>`}<b>${i+1}. ${r.t}</b> <span class="tag">${esc(tname(r.t))}</span></td>${cols.map(([k])=>`<td class="num" style="${cell(k,r.d[k]||0)}">${f1(r.d[k]||0)}</td>`).join('')}<td>${o?`<a href="#partido-${esc(o.g.id)}">${o.home?'vs':'@'} ${o.o}</a>`:'<span class="tag">descansa</span>'}</td></tr>`}).join('')}</tbody></table></div>
-   <p class="note">Toca una columna para ordenar.</p></div></section>`;
+   <div class="rvh"><p>Ordenado por <b>${LB(sk)[1]}</b> que permite cada defensa a ${POSP[pos]}, por juego.</p><p><b>Arriba</b>: rival fácil, conviene el Más. <b>Abajo</b>: rival difícil, conviene el Menos.</p></div>
+   <div class="scroll"><table class="rvt"><thead><tr><th>Defensa</th>${cols.map(([k])=>`<th data-k="${k}" class="${k===sk?'on':''}">${LB(k)[0]}${k===sk?' ↓':''}</th>`).join('')}<th>Juega vs</th></tr></thead>
+   <tbody><tr class="avg"><td>Promedio NFL</td>${cols.map(([k])=>`<td class="num">${f1(lg[k])}</td>`).join('')}<td></td></tr>
+   ${rows.map((r,i)=>{const o=oppOf(r.t);return `<tr><td>${logo(r.t,'lg sm')||`<span class="tdot" style="background:${esc(tcol(r.t))}"></span>`}<b>${i+1}. ${r.t}</b> <span class="tag rnm">${esc(tname(r.t))}</span>${(g=>`<span class="gr sm g${g} rvg">${GRW[g]}</span>`)(grade(i+1,'o'))}</td>${cols.map(([k])=>`<td class="num" style="${cell(k,r.d[k]||0)}">${f1(r.d[k]||0)}</td>`).join('')}<td>${o?`<a href="#partido-${esc(o.g.id)}">${o.home?'vs':'@'} ${o.o}</a>`:'<span class="tag">descansa</span>'}</td></tr>`}).join('')}</tbody></table></div>
+   <p class="note">Toca el nombre de una columna para ordenar por ella. La etiqueta de cada equipo cambia según la columna por la que está ordenada.</p></div></section>`;
   $('rp').onclick=e=>{const b=e.target.closest('button');if(b){S.rpos=b.dataset.p;S.rsort=null;route(true)}};
   app.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{S.rsort=th.dataset.k;route(true)});
 }
