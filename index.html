@@ -823,7 +823,7 @@ function betBox(b){
   const o=oget(b.k)||b.dflt;const pide=o?1/o:null;const c=conf(b.sim,pide);
   return `<article class="pick" data-pk="${esc(b.k||'')}" style="--tc:${esc(b.tc||'#2f7bff')}">
   <div class="bet"><div>${b.face?`<a class="bf2" href="#jugador-${esc(b.pid)}">${b.face}</a>`:''}${b.pid?`<div class="lab"><a class="pl2" href="#jugador-${esc(b.pid)}">${esc(b.pname)} ›</a></div>`:''}<div class="mkt2">${esc(b.mkt||b.mk)}</div><div class="sd">${esc(b.side)}</div><div class="ln">${esc(b.line)}</div></div>
-   <label class="nv"><span>${esc((b.src||(!b.dflt?'Novibet':'Consenso')).toUpperCase())}</span><b class="nvv">${b.dflt?b.dflt.toFixed(2):'—'}</b><small>${b.dflt?(b.src?(b.mk==='Combinada del partido'||b.mk==='Diversión'?esc(b.src)+' × 2 patas':b.src==='Novibet'?'Novibet '+esc(lt(D.nvAt)):esc(b.src)+' · Odds API'):'consenso, cambia'):'pon el momio'}</small></label></div>
+   <label class="nv"><span>${esc((b.src||(!b.dflt?'Novibet':'Consenso')).toUpperCase())}</span><b class="nvv">${b.dflt?b.dflt.toFixed(2):'—'}</b><small>${b.dflt?(b.src?(b.mk==='Combinada del partido'||b.mk==='Diversión'?esc(b.src)+' × 2 selecciones':b.src==='Novibet'?'Novibet '+esc(lt(D.nvAt)):esc(b.src)+' · Odds API'):'consenso, cambia'):'pon el momio'}</small></label></div>
   ${pide!=null&&b.sim-pide>.12?'<span class="rv" style="align-self:flex-start">REVISAR · ventaja de '+Math.round((b.sim-pide)*100)+' pts</span>':''}<div class="kpis"><div><small>Simulación</small><b class="${pide!=null&&b.sim>pide?'hi':''}">${pct(b.sim)}</b></div><div><small>Pide</small><b>${pide!=null?pct(pide):'—'}</b></div><div><small>Confianza</small>${gauge(c)}</div></div>
   ${b.vals?mini(b.vals,b.lineN,b.sideK):''}${b.extra||''}
   <details class="mas"><summary>Más info</summary>${b.ctx&&b.ctx.length?`<ul class="ctx">${b.ctx.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="rz">${b.why}</p></details><button type="button" class="op" data-op>Opinar de este pick</button></article>`;
@@ -875,7 +875,7 @@ function gamePicks(id){
   const sideTeam=sideB===mk.spH?H:A, other=sideTeam===H?A:H, isOver=totB===mk.ov;
   const comboSim=P((m,x)=>{const s=sideTeam===H?(m>sp?1:0):(m<sp?1:0);const tt=isOver?(x>tot?1:0):(x<tot?1:0);return s&&tt?1:0});
   const oS=oget(sideB.k)||sideB.dflt,oT=oget(totB.k)||totB.dflt;
-  const combo={src:g.nv?'Novibet':(g.oa||null),mk:'Combinada del partido',side:`${sideTeam} ${sideB.line} + ${totB.side.toLowerCase()} ${totB.line}`,line:'2 patas',k:id+'|combo',dflt:oS&&oT?+(oS*oT).toFixed(2):null,sim:comboSim};
+  const combo={src:g.nv?'Novibet':(g.oa||null),mk:'Combinada del partido',side:`${sideTeam} ${sideB.line} + ${totB.side.toLowerCase()} ${totB.line}`,line:'2 selecciones',k:id+'|combo',dflt:oS&&oT?+(oS*oT).toFixed(2):null,sim:comboSim};
   const proj=sm.proj;const pm=proj[1]-proj[0];
   const thesis=`La simulación (70% mercado, 30% modelo) deja ${pm>=0?H:A} arriba por ${f1(Math.abs(pm))} con ${f1(proj[0]+proj[1])} puntos: el valor está en ${sideTeam} ${sideB.line} y el ${isOver?'Más':'Menos'} de ${fmtLine(tot)}.`;
   // props del partido alineados con la tesis
@@ -886,7 +886,7 @@ function gamePicks(id){
     why:`${r.e.hit} de ${r.e.n} en sus últimos juegos ${pside==='o'?'arriba':'abajo'} de ${fmtLine(r.x.base)}; promedia ${f1(r.e.avg)} y la proyección contra ${r.x.op.o} es ${f1(r.e.proj)} (${r.x.op.o} permite ${f1(r.e.dr.val)} a ${POSP[r.x.p.p]}, ${r.e.dr.rank}º). <span class="src">Fuente: nflverse, semanas 1-${D.updated.replace(/\D/g,'')}.</span>`});
   sideB.why=`${sideTeam} cubre en ${pct(sideB.sim)} de ${n.toLocaleString('es-MX')} partidos simulados. Modelo propio: ${A} ${f1(sm.mod.a)} - ${H} ${f1(sm.mod.h)}; línea ${g.nv?'Novibet':'consenso'} ${H} ${homeSp}. <span class="src">Fuente: modelo_nfl + líneas ${g.nv?'Novibet '+esc(D.nvAt):'nflverse'}, ${esc(D.built)}.</span>`;
   totB.why=`${isOver?'Más':'Menos'} de ${fmtLine(tot)} pega en ${pct(totB.sim)} de las simulaciones; el modelo solo ve ${f1(sm.mod.t)} puntos. ${g.roof==='outdoors'?'Al aire libre: revisar clima y movimiento del total el día del juego.':'Estadio techado, sin clima.'} <span class="src">Fuente: modelo_nfl, ${esc(D.built)}.</span>`;
-  combo.why=`Las dos patas de la tesis juntas, simuladas en el mismo partido: ${pct(comboSim)}. Momio estimado multiplicando las dos patas; pon el de Novibet. <span class="src">Fuente: simulación propia.</span>`;
+  combo.why=`Las dos selecciones de la tesis juntas, simuladas en el mismo partido: ${pct(comboSim)}. Momio estimado multiplicando las dos selecciones; pon el de Novibet. <span class="src">Fuente: simulación propia.</span>`;
   const G0={g,A,H,sm,sideTeam,other,isOver,tot};
   sideB.tc=tcol(sideTeam);totB.tc=isOver?'#ff9f43':'#5fd4ff';combo.tc=tcol(sideTeam);
   sideB.ctx=teamCtx(G0,'s');sideB.extra=`<div class="fms">${formRow(sideTeam,'s')}${formRow(other,'s')}</div>`;
@@ -1040,4 +1040,4 @@ app.innerHTML='<section class="sec g"><div class="wrap"><p class="sub">Cargando 
 fetch('datos_nfl.json').then(r=>r.json()).then(d=>{D=d;if(window.EV)EV.init(d);$('wkTag').textContent='Sem '+d.week;PROPS=buildProps();route();fetch('imagenes.json').then(r=>r.json()).then(im=>{IMG=im;route(true)}).catch(()=>{})}).catch(()=>{app.innerHTML='<section class="sec g"><div class="wrap"><div class="empty">No se pudieron cargar los datos (datos_nfl.json).</div></div></section>'});
 }
 </script>
-<script src="parlay.js?v=dee0e747"></script>
+<script src="parlay.js?v=0979d4c0"></script>

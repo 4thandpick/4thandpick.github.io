@@ -3,7 +3,7 @@
    window.__4P (datos y funciones de la página), window.__4PB (picks dibujados por betBox),
    data-pk en .pick, data-td en .tdc (las .pc ya traen data-k/data-line/data-side).
    Probabilidad: Monte Carlo sobre las 4,000 simulaciones conjuntas (margen, total) de cada partido.
-   Patas del mismo partido usan el MISMO partido simulado; las props se amarran a los puntos/margen
+   Selecciones del mismo partido usan el MISMO partido simulado; las props se amarran a los puntos/margen
    de su equipo con una cópula normal (correlación aproximada) y entre sí por un factor de pase del equipo
    y un factor del jugador. Partidos distintos son independientes. */
 (function(){
@@ -33,7 +33,7 @@ let _sp=null;const gn=()=>{if(_sp!==null){const v=_sp;_sp=null;return v}let u,v,
 // correlación de cada mercado de prop: z = puntos del equipo ('pts') o margen del equipo ('mg'); r = con el partido, f = factor de pase del equipo, b = factor del jugador
 const CORR={py:{z:'pts',r:.40,f:.45},pc:{z:'pts',r:.30,f:.45},pa:{z:'mg',r:-.30,f:.30},ptd:{z:'pts',r:.45,f:.40},rec:{z:'pts',r:.25,f:.45},ryd:{z:'pts',r:.30,f:.45},ry:{z:'mg',r:.35,f:0},ra:{z:'mg',r:.40,f:0},rr:{z:'pts',r:.30,f:.20},td:{z:'pts',r:.40,f:.15}};
 const B_PL=.45;
-// ---------- patas ----------
+// ---------- selecciones ----------
 const GMK={mlA:'Ganador',mlH:'Ganador',spA:'Hándicap',spH:'Hándicap',ov:'Total',un:'Total'};
 function gameLeg(id,mk){const g=gOf(id);if(!g)return null;
  const o={mlA:g.ml&&g.ml[0],mlH:g.ml&&g.ml[1],spA:g.so&&g.so[0],spH:g.so&&g.so[1],ov:g.to&&g.to[0],un:g.to&&g.to[1]}[mk];
@@ -45,9 +45,9 @@ function propLeg(pid,m,line,side){const x=propX(pid,m);if(!x)return null;const o
 function tdLeg(pid){const r=(P().tdList()||[]).find(r=>r.p.id===pid);if(!r)return null;return {t:'td',gid:r.op.g.id,pid,o:r.odds||null,src:r.odds?(r.src||'Novibet'):null,at:Date.now()}}
 const legKey=L=>L.t==='g'?`${L.gid}|${GMK[L.mk]}|${L.mk}`:L.t==='p'?`${L.pid}|${L.m}`:`${L.pid}|td`;
 function conflict(L){const k=legKey(L);return st.legs.findIndex(x=>{if(L.t==='g'&&x.t==='g'&&x.gid===L.gid){const a=GMK[x.mk],b=GMK[L.mk];return a===b||(a!=='Total'&&b!=='Total')}return legKey(x)===k||(x.t!=='g'&&L.t!=='g'&&x.pid===L.pid&&(x.t==='td'?'td':x.m)===(L.t==='td'?'td':L.m))})}
-function addLeg(L,quiet){if(!L)return toast('No encontré esa pata en los datos de hoy');const i=conflict(L);if(i>=0){st.legs[i]=L;toast('Reemplacé la pata del mismo mercado')}else{st.legs.push(L);if(!quiet)toast('Agregada al parlay · '+st.legs.length+(st.legs.length===1?' pata':' patas'))}save();paint();}
+function addLeg(L,quiet){if(!L)return toast('No encontré esa selección en los datos de hoy');const i=conflict(L);if(i>=0){st.legs[i]=L;toast('Reemplacé la selección del mismo mercado')}else{st.legs.push(L);if(!quiet)toast('Agregada al parlay · '+st.legs.length+(st.legs.length===1?' selección':' selecciones'))}save();paint();}
 function removeLeg(i){st.legs.splice(i,1);save();paint()}
-// info actual de una pata (probabilidad sola, momio, etiqueta, avisos)
+// info actual de una selección (probabilidad sola, momio, etiqueta, avisos)
 function info(L){const g=gOf(L.gid);const I={g,warn:[],ok:!!g};if(!g){I.label='Partido que ya no está en la jornada';I.p=null;return I}
  if(kick(g)<new Date())I.warn.push('ya empezó');
  if(L.t==='g'){I.mkt=GMK[L.mk];I.label=gLabelPage(L,g);const cur=(L.mk==='ov'||L.mk==='un')?g.tot:g.sp;if(cur!==L.line)I.warn.push(`la línea ya está en ${L.mk==='ov'||L.mk==='un'?fl(cur):(L.mk==='spH'?g.ht:g.a)+' '+(L.mk==='spH'?(cur>0?'−'+fl(cur):'+'+fl(-cur)):(cur>0?'+'+fl(cur):'−'+fl(-cur)))}`);
@@ -156,19 +156,19 @@ function paint(){if(!D())return;fab();marks();let bg=document.getElementById('pq
   sum=`<div class="pq-sum"><div class="pq-st"><label for="pq-stake">Apuesta</label><input id="pq-stake" inputmode="numeric" value="${st.stake}"><span style="color:#8b97a8;font-size:13px">MXN</span></div>
   <div class="pq-kp"><div><small>Cuota</small><b>${full?od.toFixed(2):'—'}</b></div><div><small>Pago</small><b>${full?mon(pay):'—'}</b></div><div><small>Ganancia</small><b class="hi">${full?mon(pay-st.stake):'—'}</b></div></div>
   <div class="pq-kp"><div><small>Simulación</small><b class="${p!=null&&pide!=null?(p>pide?'hi':'lo'):''}">${pct(p)}</b></div><div><small>Pide la cuota</small><b>${pct(pide)}</b></div><div><small>Valor esperado</small><b class="${evv==null?'':evv>0?'hi':'lo'}">${evv==null?'—':(evv>0?'+':'')+Math.round(evv*100)+'%'}</b></div></div>
-  ${p!=null?`<p class="pq-txt">Pega en <b>${pct(p)}</b> de ${R.N.toLocaleString('es-MX')} jornadas simuladas, más o menos <b>1 de cada ${p>0?Math.max(1,Math.round(1/p)):'∞'}</b>. ${sgp?`Si las patas fueran independientes saldría ${pct(R.ind)}; ${R.p>R.ind+.005?'las del mismo partido se ayudan entre sí':R.p<R.ind-.005?'las del mismo partido se estorban (van en sentido contrario)':'la correlación casi no mueve nada'}. `:''}${full?`Cuota justa según la simulación: <b>${p>0?(1/p).toFixed(2):'—'}</b>${p>0?(1/p<od?' (Novibet paga más: hay valor)':' (Novibet paga menos que lo justo)'):''}.`:'Pon el momio de las patas que no lo tienen para ver la cuota.'}</p>`:`<p class="pq-txt">No pude simular alguna pata (partido sin simulación o prop que ya no está).</p>`}
+  ${p!=null?`<p class="pq-txt">Pega en <b>${pct(p)}</b> de ${R.N.toLocaleString('es-MX')} jornadas simuladas, más o menos <b>1 de cada ${p>0?Math.max(1,Math.round(1/p)):'∞'}</b>. ${sgp?`Si las selecciones fueran independientes saldría ${pct(R.ind)}; ${R.p>R.ind+.005?'las del mismo partido se ayudan entre sí':R.p<R.ind-.005?'las del mismo partido se estorban (van en sentido contrario)':'la correlación casi no mueve nada'}. `:''}${full?`Cuota justa según la simulación: <b>${p>0?(1/p).toFixed(2):'—'}</b>${p>0?(1/p<od?' (Novibet paga más: hay valor)':' (Novibet paga menos que lo justo)'):''}.`:'Pon el momio de las selecciones que no lo tienen para ver la cuota.'}</p>`:`<p class="pq-txt">No pude simular alguna selección (partido sin simulación o prop que ya no está).</p>`}
   </div>`;
   if(R.ok&&full&&ord.length>1){let co='';for(let k=0;k<ord.length-1;k++){const pk=R.pre[k];const v=pk>0?pay*R.p/pk:0;const gs=ord.slice(0,k+1).map(id=>gName(gOf(id)));co+=`<div><span>Si pega${k?'n':''} ${k?'hasta ':''}${esc(gs[gs.length-1])} <small style="color:#8b97a8">(${pct(R.p/pk)} de ir por todo)</small></span><b>${mon(v)}</b></div>`}
-   sum+=`<h3>Cerrar o ir por todo</h3><p class="pq-note">Valor justo del boleto si van pegando las patas en orden de horario: lo que vale quedarte con el boleto según la simulación. Si Novibet te ofrece un cash out cerca o arriba de esta cifra, cerrar es buen negocio; si ofrece mucho menos, conviene ir por todo (o cubrir con otra apuesta).</p><div class="pq-co">${co}<div><span>Pegan todas</span><b>${mon(pay)}</b></div></div>`}
+   sum+=`<h3>Cerrar o ir por todo</h3><p class="pq-note">Valor justo del boleto si van pegando las selecciones en orden de horario: lo que vale quedarte con el boleto según la simulación. Si Novibet te ofrece un cash out cerca o arriba de esta cifra, cerrar es buen negocio; si ofrece mucho menos, conviene ir por todo (o cubrir con otra apuesta).</p><div class="pq-co">${co}<div><span>Pegan todas</span><b>${mon(pay)}</b></div></div>`}
  }
  const gl=(D().games||[]).filter(g=>kick(g)>new Date()&&D().sims&&D().sims[g.id]).sort((a,b)=>kick(a)-kick(b));if(!gl.some(g=>g.id===st.gsel))st.gsel=gl[0]?gl[0].id:'';
  const gs=gOf(st.gsel);let mk='';if(gs){const sm=D().sims[gs.id];for(const k of ['mlA','mlH','spA','spH','ov','un']){const L=gameLeg(gs.id,k);const f=gHitPage(L);let c=0;for(let i=0;i<sm.ms.length;i++)c+=+f(sm.ms[i],sm.ts[i]);const on=st.legs.some(x=>x.t==='g'&&x.gid===gs.id&&x.mk===k);mk+=`<button type="button" class="${on?'on':''}" data-gm="${k}">${esc(gLabelPage(L,gs))}<span>${L.o?L.o.toFixed(2):'—'} · ${pct(c/sm.ms.length)}</span></button>`}}
  el.innerHTML=`<header><div><h2>Constructor de parlays</h2><small>Momios de Novibet · probabilidad con el simulador (partidos del mismo juego van juntos)</small></div><button class="x" data-close aria-label="Cerrar">×</button></header><div class="bd">
- <h3>Tus patas${legs.length?' · '+legs.length:''}</h3>${legs.length?lh:`<div class="pq-empty">Toca <b>+ Parlay</b> en cualquier pick, prop o anotador de TD, o agrega líneas principales aquí abajo. También puedes pedir un boleto automático.</div>`}
+ <h3>Selecciones del boleto${legs.length?' · '+legs.length:''}</h3>${legs.length?lh:`<div class="pq-empty">Toca <b>+ Parlay</b> en cualquier pick, prop o anotador de TD, o agrega líneas principales aquí abajo. También puedes pedir un boleto automático.</div>`}
  ${sum}
- ${sgProps?`<p class="pq-note">⚠ Novibet normalmente no deja combinar props con otras patas del mismo partido (no las marca para crear apuesta). Si no te deja, cambia esa pata o haz el boleto sin ella. La correlación de las props es aproximada.</p>`:sgp?`<p class="pq-note">Revisa en Novibet que te deje combinar las patas del mismo partido; si sí, el momio puede ser distinto al multiplicado.</p>`:''}
+ ${sgProps?`<p class="pq-note">⚠ Novibet normalmente no deja combinar props con otras selecciones del mismo partido (no las marca para crear apuesta). Si no te deja, cambia esa selección o haz el boleto sin ella. La correlación de las props es aproximada.</p>`:sgp?`<p class="pq-note">Revisa en Novibet que te deje combinar las selecciones del mismo partido; si sí, el momio puede ser distinto al multiplicado.</p>`:''}
  <h3>Agregar línea principal</h3><div class="pq-pick"><select id="pq-g">${gl.map(g=>`<option value="${esc(g.id)}" ${g.id===st.gsel?'selected':''}>${esc(gName(g))} · ${esc(kTxt(g))}</option>`).join('')}</select><div class="pq-mk">${mk}</div></div>
- <h3>Boleto automático estilo prime</h3><p class="pq-note">Una pata por partido: la más probable entre hándicap, total o ganador favorito, prefiriendo las que la simulación ve por arriba de lo que pide el momio de Novibet. Suma de la más segura a la menos segura hasta llegar a la cuota que pidas. Reemplaza tus patas.</p>
+ <h3>Boleto automático estilo prime</h3><p class="pq-note">Una selección por partido: la más probable entre hándicap, total o ganador favorito, prefiriendo las que la simulación ve por arriba de lo que pide el momio de Novibet. Suma de la más segura a la menos segura hasta llegar a la cuota que pidas. Reemplaza tus selecciones.</p>
  <div class="pq-row" style="align-items:center"><span class="pq-st">Cuota objetivo <input id="pq-tg" inputmode="decimal" value="${st.target}" style="width:80px"></span><button class="pq-btn pri" data-auto>Armar boleto</button></div>
  ${legs.length?`<div class="pq-row"><button class="pq-btn pri" data-copy>Copiar boleto</button><button class="pq-btn" data-clear>Vaciar</button></div>`:''}
  <p class="pq-note">La simulación usa 4,000 partidos por juego (70% línea de Novibet, 30% modelo propio). Las props usan la proyección de la página y se amarran a los puntos y al margen de su equipo. Referencia para decidir, no garantía. +18 · Juega con responsabilidad.</p></div>`;
@@ -192,10 +192,10 @@ function autoPrime(){const tg=st.target>1?st.target:6;const c=[];
   if(best)c.push(best)}
  c.sort((a,b)=>b.v-a.v||b.p-a.p);const out=[];let od=1;for(const x of c){if(od>=tg)break;out.push(x.L);od*=x.L.o}
  if(!out.length){toast('No hay partidos con momio para armarlo');return}
- st.legs=out;save();paint();toast(od>=tg?`Listo: ${out.length} patas, cuota ${od.toFixed(2)}`:`Solo llegué a ${od.toFixed(2)} con todos los partidos`)}
+ st.legs=out;save();paint();toast(od>=tg?`Listo: ${out.length} selecciones, cuota ${od.toFixed(2)}`:`Solo llegué a ${od.toFixed(2)} con todos los partidos`)}
 function copy(){const R=simular(st.legs,20000);const I=R.I||st.legs.map(info);const od=combOdds();
  const lines=st.legs.map((L,i)=>`${i+1}. ${gName(I[i].g)} — ${I[i].mkt}: ${I[i].label} @ ${L.o?L.o.toFixed(2):'?'}`);
- const txt=`4TH & PICK · Parlay (${st.legs.length} patas)\n${lines.join('\n')}\nCuota ${allOdds()?od.toFixed(2):'?'} · ${mon(st.stake)} → ${allOdds()?mon(st.stake*od):'?'}${R.ok?` · Simulación ${pct(R.p)}`:''}`;
+ const txt=`4TH & PICK · Parlay (${st.legs.length} selecciones)\n${lines.join('\n')}\nCuota ${allOdds()?od.toFixed(2):'?'} · ${mon(st.stake)} → ${allOdds()?mon(st.stake*od):'?'}${R.ok?` · Simulación ${pct(R.p)}`:''}`;
  const done=()=>toast('Boleto copiado');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>fallback(txt));else fallback(txt);
  function fallback(s){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('No pude copiar')}a.remove()}}
 // ---------- botones "+ Parlay" en las tarjetas ----------
@@ -214,7 +214,7 @@ function marks(){const app=document.getElementById('app');if(!app)return;
   const on=sp.every(inParlay);b.classList.toggle('on',on);b.textContent=on?'✓ En el parlay':'+ Parlay'})}
 document.addEventListener('click',e=>{const b=e.target.closest('.pq-add');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.parentElement;const sp=specOf(c);if(!sp)return;
  if(sp.every(inParlay)){st.legs=st.legs.filter(L=>!sp.some(s=>L.t===s.t&&(s.t==='g'?L.gid===s.gid&&L.mk===s.mk:L.pid===s.pid&&(s.t==='td'||L.m===s.m))));save();paint();toast('Quitada del parlay');return}
- const ls=sp.map(mkLeg);if(ls.some(l=>!l)){toast('No encontré esa pata en los datos de hoy');return}ls.forEach(l=>addLeg(l,ls.length>1));if(ls.length>1)toast('Agregadas las 2 patas de la combinada')},true);
+ const ls=sp.map(mkLeg);if(ls.some(l=>!l)){toast('No encontré esa selección en los datos de hoy');return}ls.forEach(l=>addLeg(l,ls.length>1));if(ls.length>1)toast('Agregadas las 2 selecciones de la combinada')},true);
 // ---------- arranque ----------
 const st0=document.createElement('style');st0.textContent=css;document.head.appendChild(st0);
 let mo=null;function boot(){if(!D()){setTimeout(boot,250);return}paint();
