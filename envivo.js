@@ -95,7 +95,7 @@ const pacific=iso=>{try{return new Date(iso).toLocaleString('es-MX',{timeZone:'A
 const clockSecs=c=>{if(!c)return 0;const[m,s]=String(c).split(':').map(Number);return(m||0)*60+(s||0)};
 
 async function getJ(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('ESPN '+r.status);return r.json()}
-function sbUrl(){const ds=(D?.games||[]).map(g=>g.d).filter(Boolean).sort();if(!ds.length)return API+'scoreboard';const f=s=>s.replace(/-/g,'');const end=new Date(ds[ds.length-1]+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+1);return API+'scoreboard?dates='+f(ds[0])+'-'+end.toISOString().slice(0,10).replace(/-/g,'')}
+function sbUrl(){const y=((D?.games||[])[0]?.d||'').slice(0,4);return D?.week?API+`scoreboard?seasontype=2&week=${encodeURIComponent(D.week)}${y?'&dates='+y:''}`:API+'scoreboard'}
 async function loadSB(){const d=await getJ(sbUrl());SB=(d.events||[]).map(e=>{const c=e.competitions[0];const h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away');
  return {id:e.id,date:e.date,a:ab(a.team.abbreviation),h:ab(h.team.abbreviation),sa:+a.score||0,sh:+h.score||0,state:c.status.type.state,detail:c.status.type.shortDetail}}).sort((x,y)=>x.date<y.date?-1:1);return SB}
 function pickDefault(){if(!SB||!SB.length)return null;return (SB.find(e=>e.state==='in')||SB.find(e=>e.state==='pre')||SB[SB.length-1]).id}
