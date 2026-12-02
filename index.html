@@ -1,4 +1,7 @@
+<!doctype html>
+<html lang="es">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>4th & Pick</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -50,7 +53,7 @@ h3{font-weight:700;font-size:22px;line-height:1.05}
 .sres a{display:flex;justify-content:space-between;gap:10px;padding:11px 16px;text-decoration:none;border-bottom:1px solid var(--line);font-weight:600}
 .sres a:hover{background:var(--p2)}
 .sres small{color:var(--mut);font-weight:500}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}@media(max-width:760px){.quick{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px 4px}.quick::-webkit-scrollbar{display:none}.quick>*{flex:0 0 auto}}
 .quick a{text-decoration:none;font:700 17px var(--cond);text-transform:uppercase;letter-spacing:.04em;border:1px solid #33435d;padding:7px 16px;transform:skewX(-10deg);background:rgba(47,123,255,.08)}
 .quick a:hover{border-color:var(--gold);color:var(--gold)}
 .sec{padding-block:clamp(26px,3.4vw,44px)}
@@ -414,7 +417,7 @@ a.pl2{color:inherit;text-decoration:none}a.pl2:hover{color:var(--cyan)}a.bf2{dis
   <a class="brand" href="#inicio"><b>4th &amp; <span>Pick</span></b><i id="wkTag">Semana</i></a>
   <nav class="tabs" id="tabs"></nav>
 </div></header>
-<main id="app"></main><script>document.body.classList.add("pub")</script>
+<main id="app"></main><script>document.body.classList.add("pub")</script><style>@media(max-width:760px){#pq-fab{padding:12px;gap:6px;bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;right:12px}#pq-fab span{display:none}}</style>
 <section class="sec g" id="fb"><div class="wrap"><div class="fbx" style="display:block"><h3>¿Ideas, errores o un pick que no te convence?</h3><p>Escríbelo aquí. Cada sugerencia se lee y la página se va mejorando.</p>
 <form name="sugerencias" method="POST" data-netlify="true" netlify-honeypot="bot" id="fbForm" class="fbf">
 <input type="hidden" name="form-name" value="sugerencias"><input type="hidden" name="pagina" id="fbPag"><p hidden><input name="bot"></p>
