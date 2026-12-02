@@ -585,7 +585,12 @@ function tdCard(r,i){const c=tdConf(r);const rv=r.edge!=null&&r.edge>.12;return 
  <div class="tdk"><div><small>${r.src&&r.src!=='Novibet'?esc(r.src):'Momio'}</small><b class="mn">${r.odds?r.odds.toFixed(2):'—'}</b></div><div><small>Pide</small><b>${r.pide!=null?pct(r.pide):'—'}</b></div><div><small>Modelo</small><b class="${r.pide!=null&&r.prob>r.pide?'hi':''}">${pct(r.prob)}</b></div><div><small>Confianza</small>${c?`<span class="gr sm g${c}">${CONFW[c]}</span>`:'<b>—</b>'}</div></div>
  ${rv?'<span class="rv">REVISAR · ventaja de '+Math.round(r.edge*100)+' pts</span>':''}
  <details class="mas"><summary>Más info</summary><ul class="ctx sm">${r.why.map(x=>`<li>${x}</li>`).join('')}</ul></details></article>`}
-function tdSort(l,by){return [...l].sort(by==='edge'?(a,b)=>{const ra=a.edge>.12?1:0,rb=b.edge>.12?1:0;if(ra!==rb)return ra-rb;return (b.edge??-9)-(a.edge??-9)}:(a,b)=>b.prob-a.prob)}
+// Orden de "Mejor valor" (Diego, 2 dic: que no salga #1 un momio de 8.5): primero los de ventaja dudosa al final,
+// luego por confianza (Alta > Media > Baja), luego los momios largos (>5.5) después de los cortos, y al final por ventaja.
+const CRK={A:0,B:1,C:2};
+function tdSort(l,by){return [...l].sort(by==='edge'?(a,b)=>{const ra=a.edge>.12?1:0,rb=b.edge>.12?1:0;if(ra!==rb)return ra-rb;
+  const ca=CRK[conf(a.prob,a.pide)]??3,cb=CRK[conf(b.prob,b.pide)]??3;if(ca!==cb)return ca-cb;
+  const la=a.odds>5.5?1:0,lb=b.odds>5.5?1:0;if(la!==lb)return la-lb;return (b.edge??-9)-(a.edge??-9)}:(a,b)=>b.prob-a.prob)}
 function viewTD(){const L=tdList();const gf=S.tdg||'all';const F=L.filter(r=>gf==='all'||r.op.g.id===gf);
   const val=tdSort(F.filter(r=>r.odds&&!r.st),'edge').slice(0,gf==='all'?12:8),pro=tdSort(F,'prob').slice(0,gf==='all'?12:10);
   app.innerHTML=hero(weekRange(),'Anotadores de TD',`Probabilidad de que cada jugador anote (corriendo o recibiendo), comparada con el momio de Novibet. Mezcla su historial, su parte de las oportunidades en zona roja, los puntos que el mercado le proyecta a su equipo y lo que permite el rival.${D.ntAt?` Momios de Novibet leídos ${esc(lt(D.ntAt,1))}.`:''} Horario: ${esc(TZL)}.`,'','TD')+
