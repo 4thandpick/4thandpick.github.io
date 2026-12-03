@@ -414,6 +414,46 @@ a.pl2{color:inherit;text-decoration:none}a.pl2:hover{color:var(--cyan)}a.bf2{dis
 
 .rvh{background:var(--p1);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:16px;padding:12px 14px;margin:14px 0}.rvh p{margin:0;font-size:15px;color:var(--mut)}.rvh p+p{margin-top:6px}.rvh b{color:var(--ink)}.rvt th[data-k]{cursor:pointer}.rvt .rvg{display:block;width:max-content;margin-top:5px;font-size:11px;padding:3px 8px}.rvt td:first-child,.rvt th:first-child{position:sticky;left:0;z-index:1;background:var(--p1)}.rvt tr.avg td:first-child{background:#151b26}.rvt th{white-space:normal;line-height:1.15;vertical-align:bottom}
 @media(max-width:760px){.rvt .rnm{display:none}.rvt th{max-width:92px}.rvt th,.rvt td{padding:10px 7px!important}.rvt td{white-space:nowrap}.rvt th{font-size:12px!important;letter-spacing:.03em!important}.rvt td.num{font-size:14px!important}.rvt td:first-child{padding-left:10px!important}.rvt td:first-child img,.rvt td:first-child .tdot{margin-right:5px}}
+
+/* props estilo bucketsbase (3 dic) */
+.hero .upd{font:600 13px var(--mono);color:var(--mut);margin-top:8px}
+.prow{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:14px}
+.prow .fs{display:flex;flex-direction:column;gap:4px;min-width:200px;flex:0 1 260px}
+details.mf{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--p1);padding:0 14px}
+details.mf>summary{cursor:pointer;list-style:none;padding:12px 0;font:800 15px var(--cond);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+details.mf>summary::-webkit-details-marker{display:none}
+details.mf>summary::after{content:'▾';margin-left:auto;color:var(--mut);transition:transform .2s}
+details.mf[open]>summary::after{transform:rotate(180deg)}
+details.mf[open]{padding-bottom:14px}
+details.mf .cnt{background:var(--blue);color:#fff;border-radius:999px;font:800 12px/20px var(--cond);min-width:20px;text-align:center;padding:0 6px}
+details.mf .row2{margin-top:0}
+details.hw{margin-top:12px}details.hw>summary{cursor:pointer;color:var(--ink);font-weight:700}details.hw p{margin-top:8px}
+.bigl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 14px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(47,123,255,.10),rgba(47,123,255,.03));border:1px solid rgba(47,123,255,.35)}
+.bigl .bl{min-width:0}
+.bigl .lbl{display:block;font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.bigl .lineed{gap:8px;margin-top:2px;flex-wrap:wrap}
+.bigl .lineed .side{font:800 26px/1 var(--cond);text-transform:uppercase;background:none;padding:0;border:0}
+.bigl .lineed .side.o{color:var(--ok)}.bigl .lineed .side.u{color:#ff7a7a}
+.bigl .lineed b{font:800 40px/1 var(--cond);min-width:0;text-align:left}
+.bigl .lineed .pm{display:inline-flex;gap:4px}
+.bigl .lineed .pm button{width:28px;height:28px;font-size:17px;border-radius:8px}
+.bigl .bo{text-align:right;flex:0 0 auto}
+.bigl .bo small{display:block;font:700 12px var(--cond);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.bigl .bo b{font:700 30px/1.1 var(--mono)}.bigl .bo b.good{color:var(--ok)}
+.b10{margin:10px 14px 0;padding:10px 10px 6px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.b10 .bw{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;height:104px;align-items:end;border-bottom:1px solid var(--line)}
+.b10 .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.b10 .n{font:600 11px var(--mono);color:var(--mut)}
+.b10 .b{width:100%;max-width:26px;border-radius:5px 5px 0 0}
+.b10 .b.y{background:linear-gradient(180deg,#2fd47a,#14834a)}.b10 .b.n{background:linear-gradient(180deg,#e5484d,#8f2328);opacity:.85}
+.b10 .ln{position:absolute;left:0;right:0;border-top:2px dashed var(--gold);pointer-events:none}
+.b10 .bx{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:4px}
+.b10 .bx span{font:600 9px var(--mono);color:var(--mut);text-align:center;overflow:hidden}
+.pc .odds label{margin-right:2px}
+.dfl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.dfl .lb{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.dfn{margin-top:8px}
+.split div.hl{border-color:var(--gold)}
+@media(max-width:760px){.pq .prow{gap:10px}.pq .prow .fs{flex:1 1 150px;min-width:0}.bigl{margin:8px 12px 0;padding:10px 12px}.bigl .lineed b{font-size:36px}.bigl .lineed .side{font-size:22px}.bigl .bo b{font-size:26px}.b10{margin:10px 12px 0}.b10 .bx span{font-size:8px}}
 </style>
 
 <script src="envivo.js?v=1796187826"></script><header class="top g"><div class="wrap">
@@ -632,8 +672,8 @@ function evalProp(x,line,N,side){
   return{hit,n:sl.length,hr:sl.length?hit/sl.length:0,avg:mean(sl),proj,prob,dr,gr:grade(dr.rank,side),sl};
 }
 let PROPS=[];
-const S={view:'inicio',game:'all',m:'ryd',side:'o',N:10,pos:'all',team:'all',sort:'hr',q:'',mode:'base',fixed:null,thr:.7,layout:'cards',adj:{}};
-Object.assign(S,store.get('state',{}),{q:''});
+const S={view:'inicio',game:'all',m:'ryd',side:'o',N:10,pos:'all',team:'all',sort:'edge',q:'',mode:'base',fixed:null,thr:.7,layout:'cards',adj:{}};
+Object.assign(S,store.get('state',{}),{q:''});if(S.sv!==2){S.sort='edge';S.sv=2}
 const save=()=>store.set('state',{m:S.m,side:S.side,N:S.N,thr:S.thr,layout:S.layout,sort:S.sort});
 const odds=store.get('odds',{});
 const okey=(x,line,side)=>`${x.p.id}|${x.m}|${line}|${side}`;
@@ -746,6 +786,8 @@ function findStreaks(){
   const seen=new Set();return out.sort((a,b)=>b.k-a.k||b.w-a.w).filter(s=>{if(seen.has(s.p.id))return false;seen.add(s.p.id);return true}).slice(0,8);
 }
 
+function bars10(x,line,side){const g=x.p.g.slice(-10),v=x.vals.slice(-10);if(!v.length)return '';const H=84,mx=Math.max(line*1.35,...v,1);
+  return `<div class="b10" title="Últimos ${v.length} juegos · verde = la ${side==='o'?'superó':'quedó abajo'}"><div class="bw">${v.map((a,i)=>{const ok=side==='o'?a>line:a<line;return `<div class="c"><span class="n">${a}</span><span class="b ${ok?'y':'n'}" style="height:${Math.max(3,Math.round(a/mx*H))}px"></span></div>`}).join('')}<div class="ln" style="bottom:${Math.round(line/mx*H)}px"></div></div><div class="bx">${g.map(r=>`<span>${r[1]}</span>`).join('')}</div></div>`}
 function propCard(r,i){
   const {x,line,side,e}=r;const k=okey(x,line,side);const nvo=nvO(x,line,side);const o=nvo;
   const imp=o?1/o:null;const edge=imp!=null?e.prob-imp:null;
@@ -754,17 +796,19 @@ function propCard(r,i){
   return `<article class="cd pc" style="--tc:${esc(tcol(x.p.t))}" data-k="${esc(x.p.id+'|'+x.m)}" data-line="${line}" data-side="${side}">
   <div class="band"></div>
   <div class="ptop"><div class="id">${face(x.p,'fc lgf')}<div><a href="#jugador-${esc(x.p.id)}">${esc(x.p.n)}</a><small><b class="rkn">#${i+1}</b> ${x.p.p} · ${x.p.t} ${x.op.home?'vs':'@'} ${x.op.o} ${inj?`<span class="pill ${injCls(inj)}">${esc(estado(inj))}</span>`:''}</small></div></div>${ring(e.hr,`${e.hit} de ${e.n}`)}</div>
-  <div class="mk"><span class="lbl">${MK[x.m].n}</span>${x.m==='td'?`<span class="side ${side}">${sideTxt}</span>`:`<div class="lineed"><span class="side ${side}">${sideTxt}</span><button data-a="-" aria-label="Bajar línea">−</button><b>${fmtLine(line)}</b><button data-a="+" aria-label="Subir línea">+</button></div>`}</div>
+  <div class="bigl"><div class="bl"><span class="lbl">${MK[x.m].n}</span>${x.m==='td'?`<div class="lineed"><b class="side ${side}">${sideTxt}</b></div>`:`<div class="lineed"><span class="side ${side}">${sideTxt}</span><b>${fmtLine(line)}</b><span class="pm"><button data-a="-" aria-label="Bajar línea">−</button><button data-a="+" aria-label="Subir línea">+</button></span></div>`}</div>
+  <div class="bo"><small>${nvo?esc(srcOf(x.nv)):'Momio'}</small><b class="${edge>0?'good':''}">${nvo?nvo.toFixed(2):'—'}</b></div></div>
   <div class="stats"><div><small>Promedio</small><b>${f1(e.avg)}</b></div><div><small>Proyección</small><b>${f1(e.proj)}</b></div><div><small>Prob.</small><b>${pct(e.prob)}</b></div><div class="rvl" title="Qué tan fácil es el rival para esta prop"><small>Rival</small><span class="gr g${e.gr}">${GRW[e.gr]}</span></div></div>
-  <div class="hits" title="Últimos juegos: verde = la superó">${e.sl.slice(-10).map(v=>`<i class="${(side==='o'?v>line:v<line)?'y':''}">${v}</i>`).join('')}</div>
+  ${bars10(x,line,side)}
   ${(()=>{const c=ctxProp(x,side).filter(t=>!t.startsWith('<b>Guion'));return c.length?`<details class="mas"><summary>Más info</summary><ul class="ctx sm">${c.slice(0,3).map(t=>`<li>${t}</li>`).join('')}</ul></details>`:''})()}
   <p class="why"><b>${x.op.o}</b> permite ${f1(e.dr.val)} a ${POSP[x.p.p]} por juego: ${e.dr.rank}º de 32 (liga ${f1(e.dr.lg)}).</p>
-  <div class="odds"><label>Momio ${esc(srcOf(x.nv))}</label><b class="ov ${edge>0?'good':''}">${nvo?nvo.toFixed(2):'—'}</b>${imp!=null?`<span>casa ${pct(imp)}</span><span class="e ${edge>0?'hi':'lo'}">${edge>0?'+':''}${Math.round(edge*100)} pts</span>`:`<span>${x.nv?esc(srcOf(x.nv))+' da '+fmtLine(x.nv[0])+', no esta línea':'Novibet no tiene esta prop'}</span>`}</div>
+  <div class="odds"><label>Ventaja</label>${imp!=null?`<span>casa ${pct(imp)}</span><span class="e ${edge>0?'hi':'lo'}">${edge>0?'+':''}${Math.round(edge*100)} pts</span>`:`<span>${x.nv?esc(srcOf(x.nv))+' da '+fmtLine(x.nv[0])+', no esta línea':'Novibet no tiene esta prop'}</span>`}</div>
   </article>`;
 }
 function wireProps(){
   app.querySelectorAll('.pc').forEach(c=>{
     const [pid,m]=c.dataset.k.split('|');
+    const pa=c.querySelector('.id a');if(pa)pa.addEventListener('click',()=>{S['pm_'+pid]=m;if(m!=='td')S['pl_'+pid+m]=+c.dataset.line});
     c.querySelectorAll('.lineed button').forEach(b=>b.onclick=()=>{const cur=+c.dataset.line;const st=['py','ry','ryd','rr'].includes(m)?5:1;S.adj[c.dataset.k]=Math.max(.5,cur+(b.dataset.a==='+'?st:-st));route(true)});
     const inp=c.querySelector('.odds input');
     if(inp)inp.onchange=()=>{const x=PROPS.find(p=>p.p.id===pid&&p.m===m);const k=okey(x,+c.dataset.line,c.dataset.side);const v=parseFloat(inp.value);if(v>1)odds[k]=v;else delete odds[k];store.set('odds',odds);route(true)};
@@ -777,7 +821,7 @@ function viewProps(){
   const rows=list.map(x=>{const line=lineFor(x);return{x,line,side:S.side,e:evalProp(x,line,N,S.side)}});
   rows.forEach(r=>{const o=nvO(r.x,r.line,r.side);r.edge=o?r.e.prob-1/o:-9});
   const sorters={hr:(a,b)=>b.e.hr-a.e.hr||b.e.prob-a.e.prob,prob:(a,b)=>b.e.prob-a.e.prob,edge:(a,b)=>b.edge-a.edge||b.e.prob-a.e.prob,gr:(a,b)=>a.e.gr.localeCompare(b.e.gr)||b.e.hr-a.e.hr,avg:(a,b)=>b.e.avg-a.e.avg};
-  {const adj=rows.map(r=>[r.line,r.e,r.edge]);rows.forEach(r=>{const k=r.x.p.id+'|'+r.x.m;if(S.adj[k]!=null){r._l=r.line;r._e=r.e;r._d=r.edge;r.line=r.x.base;r.e=evalProp(r.x,r.x.base,N,S.side);const o=nvO(r.x,r.line,r.side);r.edge=o?r.e.prob-1/o:-9}});rows.sort(sorters[S.sort]||sorters.hr);rows.forEach(r=>{if(r._e){r.line=r._l;r.e=r._e;r.edge=r._d}})}
+  {const adj=rows.map(r=>[r.line,r.e,r.edge]);rows.forEach(r=>{const k=r.x.p.id+'|'+r.x.m;if(S.adj[k]!=null){r._l=r.line;r._e=r.e;r._d=r.edge;r.line=r.x.base;r.e=evalProp(r.x,r.x.base,N,S.side);const o=nvO(r.x,r.line,r.side);r.edge=o?r.e.prob-1/o:-9}});{const low=r=>r.x.vals.length<4?1:0;const f=sorters[S.sort]||sorters.edge;rows.sort((a,b)=>low(a)-low(b)||f(a,b))}rows.forEach(r=>{if(r._e){r.line=r._l;r.e=r._e;r.edge=r._d}})}
   const mk=MK[S.m];
   let thermo='';
   if(mk.grid){
@@ -791,19 +835,23 @@ function viewProps(){
   const teams=[...new Set(PROPS.filter(x=>S.game==='all'||x.op.g.id===S.game).map(x=>x.p.t))].sort();
   const body=S.layout==='cards'?`<div class="grid">${rows.slice(0,60).map((r,i)=>propCard(r,i)).join('')}</div>`:
    `<div class="scroll"><table><thead><tr><th>Jugador</th><th>Línea</th><th>% acierto</th><th>Prom.</th><th>Proy.</th><th>Modelo</th><th>Cruce</th><th>Ventaja</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${face(r.x.p,'fc xs')}<a href="#jugador-${esc(r.x.p.id)}">${esc(r.x.p.n)}</a> <span class="tag">${r.x.p.t} ${r.x.op.home?'vs':'@'} ${r.x.op.o}</span></td><td class="num">${S.m==='td'?(S.side==='o'?'Sí':'No'):fmtLine(r.line)}</td><td class="num ${r.e.hr>=.7?'hi':''}">${pct(r.e.hr)} <span class="tag">${r.e.hit}/${r.e.n}</span></td><td class="num">${f1(r.e.avg)}</td><td class="num">${f1(r.e.proj)}</td><td class="num">${pct(r.e.prob)}</td><td><span class="gr sm g${r.e.gr}">${GRW[r.e.gr]}</span></td><td class="num ${r.edge>0?'hi':''}">${r.edge>-9?(r.edge>0?'+':'')+Math.round(r.edge*100):'–'}</td></tr>`).join('')}</tbody></table></div>`;
-  app.innerHTML=hero(`${weekRange()}`,'Player props',`Cada jugador con rival esta semana: cuántas veces superó la línea, su proyección contra ese rival y tu ventaja al poner el momio de Novibet.${D.npAt?` Momios de Novibet leídos ${esc(lt(D.npAt,1))}.`:''}${D.oaLoc?` Si Novibet no tiene la prop, va el momio de otra casa con su nombre (${esc(lt(D.oaLoc,1))}).`:''}`,'','%')+
-  `<section class="sec g"><div class="wrap">
+  const nAct=(S.team!=='all')+(S.pos!=='all')+(!!S.q)+(String(S.N)!=='10')+(S.layout!=='cards')+(S.mode==='fixed');
+  const mfOpen=S.mf??(innerWidth>760);
+  app.innerHTML=hero(`${weekRange()}`,'Player props',`Cuántas veces superó la línea, su proyección contra el rival y tu ventaja con el momio de Novibet.`,D.npAt?`<p class="upd">Momios de Novibet leídos ${esc(lt(D.npAt,1))}</p>`:'','%')+
+  `<section class="sec g pq"><div class="wrap">
    <div class="hscroll" id="gch"><button class="chip ${S.game==='all'?'on':''}" data-g="all">Todos</button>${D.games.map(g=>`<button class="chip gm ${S.game===g.id?'on':''}" data-g="${esc(g.id)}">${logo(g.a,'lg xs')}${g.a} @ ${g.ht}${logo(g.ht,'lg xs')}</button>`).join('')}</div>
    <div class="hscroll" id="mch">${Object.entries(MK).map(([k,v])=>`<button class="chip ${S.m===k?'on':''}" data-m="${k}">${v.n}</button>`).join('')}</div>
-   <div class="row2"><div class="seg" id="side"><button data-s="o" class="ov ${S.side==='o'?'on':''}">${S.m==='td'?'Sí anota':'Over'}</button><button data-s="u" class="un ${S.side==='u'?'on':''}">${S.m==='td'?'No anota':'Under'}</button></div>
-   <div class="seg" id="nn">${[5,10,15,'T'].map(n=>`<button data-n="${n}" class="${String(S.N)===String(n)?'on':''}">${n==='T'?'Temp.':'Últ. '+n}</button>`).join('')}</div>
+   <div class="prow"><div class="seg" id="side"><button data-s="o" class="ov ${S.side==='o'?'on':''}">${S.m==='td'?'Sí anota':'Over'}</button><button data-s="u" class="un ${S.side==='u'?'on':''}">${S.m==='td'?'No anota':'Under'}</button></div>
+   <label class="f fs"><span>Ordenar por</span><select id="fsort">${[['edge','Ventaja vs Novibet'],['hr','% de acierto'],['prob','Prob. del modelo'],['gr','Cruce con el rival'],['avg','Promedio']].map(([k,n])=>`<option value="${k}" ${S.sort===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
+   <details class="mf" id="mf" ${mfOpen?'open':''}><summary>Más filtros${nAct?` <span class="cnt">${nAct}</span>`:''}</summary>
+   <div class="row2"><div class="seg" id="nn">${[5,10,15,'T'].map(n=>`<button data-n="${n}" class="${String(S.N)===String(n)?'on':''}">${n==='T'?'Temp.':'Últ. '+n}</button>`).join('')}</div>
    <div class="seg" id="lay"><button data-l="cards" class="${S.layout==='cards'?'on':''}">Tarjetas</button><button data-l="table" class="${S.layout==='table'?'on':''}">Tabla</button></div></div>
    <div class="ctrls"><label class="f">Equipo<select id="fteam"><option value="all">Todos</option>${teams.map(t=>`<option ${S.team===t?'selected':''}>${t}</option>`).join('')}</select></label>
    <label class="f">Posición<select id="fpos">${['all','QB','RB','WR','TE'].map(p=>`<option value="${p}" ${S.pos===p?'selected':''}>${p==='all'?'Todas':p}</option>`).join('')}</select></label>
-   <label class="f">Ordenar por<select id="fsort">${[['hr','% de acierto'],['prob','Prob. del modelo'],['edge','Ventaja vs Novibet'],['gr','Cruce con el rival'],['avg','Promedio']].map(([k,n])=>`<option value="${k}" ${S.sort===k?'selected':''}>${n}</option>`).join('')}</select></label>
    <label class="f">Jugador<input class="t" id="fq" placeholder="Buscar…" value="${esc(S.q)}"></label></div>
    ${thermo}
-   <p class="note">${rows.length} props. La línea es la de Novibet con su momio; si Novibet no tiene esa prop, sale la mediana de sus últimos 8 juegos. Con + y − pruebas otras líneas (ahí no hay momio). <b>Rival</b>: Muy favorable = está entre los 8 que más permiten a esa posición (en el Menos se invierte), Difícil = entre los 8 que menos. <b>Valor</b>: Fuerte, Alta, Media o Baja según el valor esperado (probabilidad final × momio − 1): Fuerte 8% o más, Alta 5%, Media 2%. La probabilidad final mezcla el modelo recalibrado (40%) con el momio de Novibet sin margen (60%). <b>Segura</b>: 70% o más de probabilidad, aparte del valor.</p>
+   </details>
+   <details class="note hw"><summary>${rows.length} props · ¿cómo se leen?</summary><p>La línea es la de Novibet con su momio; si Novibet no tiene esa prop, sale la mediana de sus últimos 8 juegos. Con + y − pruebas otras líneas (ahí no hay momio). <b>Rival</b>: Muy favorable = está entre los 8 que más permiten a esa posición (en el Menos se invierte), Difícil = entre los 8 que menos. <b>Valor</b>: Fuerte, Alta, Media o Baja según el valor esperado (probabilidad final × momio − 1): Fuerte 8% o más, Alta 5%, Media 2%. La probabilidad final mezcla el modelo recalibrado (40%) con el momio de Novibet sin margen (60%). <b>Segura</b>: 70% o más de probabilidad, aparte del valor.${D.oaLoc?` Si Novibet no tiene la prop, va el momio de otra casa con su nombre (${esc(lt(D.oaLoc,1))}).`:''}</p></details>
    ${rows.length?body:'<div class="empty">No hay props con estos filtros.</div>'}
   </div></section>`;
   const on=(id,fn)=>{const el=$(id);if(el)el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b)}};
@@ -818,6 +866,7 @@ function viewProps(){
   $('fteam').onchange=e=>{S.team=e.target.value;route(true)};
   $('fpos').onchange=e=>{S.pos=e.target.value;route(true)};
   $('fsort').onchange=e=>{S.sort=e.target.value;save();route(true)};
+  $('mf').ontoggle=e=>{S.mf=e.target.open};
   $('fq').onchange=e=>{S.q=e.target.value.trim().toLowerCase();route(true)};
   wireProps();
 }
@@ -1026,13 +1075,15 @@ function viewJugador(id){
   const ms=Object.keys(MK).filter(m=>MK[m].pos.includes(p.p));
   const st=S['pm_'+id]||ms.find(m=>PROPS.some(x=>x.p.id===id&&x.m===m))||ms[0];
   const pr=PROPS.find(x=>x.p.id===id&&x.m===st);
-  const vals=p.g.map(g=>val(g,st));
-  const line=S['pl_'+id+st]??(pr?pr.base:Math.max(.5,Math.round(med(vals.slice(-8)))-.5));
+  const dm=st==='pa'?'pc':st;const TIER={};const tierOf=t=>TIER[t]||(TIER[t]=(r=>r<=10?'f':r<=22?'m':'d')(defRank(t,p.p,dm).rank));
+  const fd=S.pdf||'all';const G=fd==='all'?p.g:p.g.filter(g=>tierOf(g[1])===fd);
+  const allv=p.g.map(g=>val(g,st));const vals=G.map(g=>val(g,st));
+  const line=S['pl_'+id+st]??(pr?pr.base:Math.max(.5,Math.round(med(allv.slice(-8)))-.5));
   const op=oppOf(p.t);const inj=injOf(p);
   const hr=arr=>arr.length?pct(arr.filter(v=>v>line).length/arr.length):'–';
-  const sub=f=>p.g.filter(f).map(g=>val(g,st));
+  const sub=f=>G.filter(f).map(g=>val(g,st));const suba=f=>p.g.filter(f).map(g=>val(g,st));
   const avgs=p.p==='QB'?[['py','Yd pase'],['pc','Completos'],['ptd','TD pase'],['ry','Yd tierra']]:p.p==='RB'?[['ry','Yd tierra'],['ra','Acarreos'],['rec','Recep.'],['ryd','Yd recep.']]:[['rec','Recep.'],['tgt','Objetivos'],['ryd','Yd recep.'],['td','TD']];
-  const last=p.g.slice(-12);const mx=Math.max(line*1.25,...last.map(g=>val(g,st)),1);
+  const last=G.slice(-12);const mx=Math.max(line*1.25,...last.map(g=>val(g,st)),1);
   const e=pr?evalProp(pr,line,10,'o'):null;
   const parts=p.n.split(' ');const fn=parts.shift();const ln=parts.join(' ');
   const snaps=p.g.slice(-3).map(g=>g[C.snap]).filter(v=>v!=null);
@@ -1045,10 +1096,14 @@ function viewJugador(id){
    <div class="shead"><h2>Analiza una línea</h2></div>
    <div class="hscroll" id="pm">${ms.map(m=>`<button class="chip ${m===st?'on':''}" data-m="${m}">${MK[m].n}</button>`).join('')}</div>
    ${st==='td'?'':`<div class="row2"><div class="lineed" id="ple"><span class="side o">Más de</span><button data-a="-" aria-label="Bajar línea">−</button><b>${fmtLine(line)}</b><button data-a="+" aria-label="Subir línea">+</button></div></div>`}
+   <div class="dfl"><span class="lb">Defensa rival</span><div class="seg" id="pdf">${[['all','Todas'],['f','Fáciles'],['m','Medias'],['d','Difíciles']].map(([k,n])=>`<button data-d="${k}" class="${fd===k?'on':''}">${n}</button>`).join('')}</div></div>
+   <p class="note dfn">Fácil = entre las 10 defensas que más permiten a ${POSP[p.p]} en esta estadística; Difícil = entre las 10 que menos.${fd!=='all'?` Mostrando solo ${vals.length} juego${vals.length===1?'':'s'} contra defensas ${fd==='f'?'fáciles':fd==='m'?'medias':'difíciles'}.`:''}</p>
    <div class="split">
     <div><b>${hr(vals.slice(-5))}</b><small>Últimos 5</small></div><div><b>${hr(vals.slice(-10))}</b><small>Últimos 10</small></div><div><b>${hr(vals)}</b><small>Temporada · ${vals.length}</small></div>
     <div><b>${hr(sub(g=>g[2]===1))}</b><small>En casa</small></div><div><b>${hr(sub(g=>g[2]===0))}</b><small>De visita</small></div>
     <div><b>${hr(sub(g=>g[3]==='G'))}</b><small>Su equipo gana</small></div><div><b>${hr(sub(g=>g[3]==='P'))}</b><small>Su equipo pierde</small></div>
+    ${op?`<div class="hl"><b>${hr(suba(g=>g[1]===op.o))}</b><small>Contra ${op.o} · ${suba(g=>g[1]===op.o).length} juego${suba(g=>g[1]===op.o).length===1?'':'s'}</small></div>`:''}
+    ${fd==='all'?[['f','fáciles'],['m','medias'],['d','difíciles']].map(([k,n])=>{const a=suba(g=>tierOf(g[1])===k);return `<div><b>${hr(a)}</b><small>Vs defensas ${n} · ${a.length}</small></div>`}).join(''):''}
     ${e?`<div><b>${f1(e.proj)}</b><small>Proyección vs ${op.o}</small></div><div><b style="color:var(--gold)">${pct(e.prob)}</b><small>Modelo · cruce ${e.gr}</small></div>`:''}
    </div>
    <div class="strip">${last.map(g=>{const v=val(g,st);return `<div class="col"><span class="v">${v}</span><span class="bb ${v>line?'y':''}" style="height:${Math.max(3,v/mx*165)}px"></span></div>`}).join('')}<div class="lnn" style="bottom:${line/mx*165}px"><span>${fmtLine(line)}</span></div></div>
@@ -1058,6 +1113,7 @@ function viewJugador(id){
    <tbody>${[...p.g].reverse().map(g=>`<tr><td>${g[0]}</td><td>${g[2]?'vs':'@'} ${g[1]}</td><td><span class="pill ${g[3]==='G'?'w':'out'}">${g[3]} ${g[4]}</span></td>${p.p==='QB'?`<td class="num">${g[C.pc]}/${g[C.pa]}</td><td class="num">${g[C.py]}</td><td class="num">${g[C.ptd]}</td><td class="num">${g[C.int]}</td>`:''}${p.p!=='WR'&&p.p!=='TE'?`<td class="num">${g[C.ra]}</td><td class="num">${g[C.ry]}</td>`:''}${p.p!=='QB'?`<td class="num">${g[C.tgt]}</td><td class="num">${g[C.rec]}</td><td class="num">${g[C.ryd]}</td>`:''}<td class="num">${g[C.rtd]+g[C.rcd]}</td><td class="num">${g[C.snap]!=null?g[C.snap]+'%':'–'}</td></tr>`).join('')}</tbody></table></div>
   </div></section>`;
   $('pm').onclick=ev=>{const b=ev.target.closest('button');if(b){S['pm_'+id]=b.dataset.m;route(true)}};
+  $('pdf').onclick=ev=>{const b=ev.target.closest('button');if(b){S.pdf=b.dataset.d;route(true)}};
   app.querySelectorAll('#ple button').forEach(b=>b.onclick=()=>{const s2=['py','ry','ryd','rr'].includes(st)?5:1;S['pl_'+id+st]=Math.max(.5,line+(b.dataset.a==='+'?s2:-s2));route(true)});
 }
 
