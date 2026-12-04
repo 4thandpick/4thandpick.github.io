@@ -1018,7 +1018,7 @@ function gamePicks(id){
 }
 function viewPartido(id){
   const G=gamePicks(id);if(!G){location.hash='partidos';return}
-  if(!G.sm){app.innerHTML='<section class="sec g"><div class="wrap"><div class="empty">Sin simulación para este partido.</div></div></section>';return}
+  if(!G.sm){const gg=D.games.find(x=>x.id===id);const fin=gg&&gg.fin;app.innerHTML=(fin?`<section class="sec g"><div class="wrap"><a class="more" href="#partidos">← Partidos</a><h2 style="margin:10px 0 4px">${esc(tname(gg.a))} ${fin[0]} · ${esc(tname(gg.ht))} ${fin[1]}</h2><p class="sub">Final. La simulación se quita cuando el partido ya se jugó.</p></div></section>`:'<section class="sec g"><div class="wrap"><div class="empty">Sin simulación para este partido.</div></div></section>')+anSec(id);window.scrollTo(0,0);return}
   const {g,sm,A,H,ms,ts,n,P,sp,tot,t,homeSp,awaySp,mk,sideB,totB,sideTeam,other,isOver,comboSim,combo,proj,pm,thesis,pside,pick2,propBet,picks,fun}=G;
   // props table
   const pf=S['pp_'+id]||'all';
