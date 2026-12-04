@@ -416,10 +416,16 @@ a.pl2{color:inherit;text-decoration:none}a.pl2:hover{color:var(--cyan)}a.bf2{dis
 @media(max-width:760px){.rvt .rnm{display:none}.rvt th{max-width:92px}.rvt th,.rvt td{padding:10px 7px!important}.rvt td{white-space:nowrap}.rvt th{font-size:12px!important;letter-spacing:.03em!important}.rvt td.num{font-size:14px!important}.rvt td:first-child{padding-left:10px!important}.rvt td:first-child img,.rvt td:first-child .tdot{margin-right:5px}}
 
 .fsc{font-variant-numeric:tabular-nums;margin-left:8px;padding:1px 8px;border-radius:6px;background:var(--line,#1c2433);font-size:.95em}.fsc.w{background:#2f7bff;color:#fff}.pill.fin{background:#2f7bff;color:#fff}
-.res{border:1px solid var(--line,#1c2433);border-radius:12px;padding:12px 14px;margin:10px 0 14px}.resh{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.resr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line,#1c2433)}.resr small{display:block;opacity:.75;margin-top:2px}
-.resr .rb{flex:none;min-width:58px;text-align:center;font-size:.8em;font-weight:700;padding:3px 6px;border-radius:6px;background:#2a3140;color:#cfd6e4}
-.resr.g .rb{background:#13a35b;color:#fff}.resr.p .rb{background:#d94242;color:#fff}.pill.resp{background:#13a35b22;color:#3ad08a}
+.res{background:#121823;border:1px solid #253043;border-radius:20px;padding:16px;margin:12px 0 18px}
+.rsh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.rsh h3{margin:0;font:800 1.25rem/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.rsk{display:flex;gap:8px;flex:none}.rsk>div{background:#1a2230;border-radius:12px;padding:6px 12px;text-align:center}.rsk small{display:block;font-size:.68rem;color:#8b97a8;text-transform:uppercase;letter-spacing:.06em}
+.rsk b{font:800 1.4rem/1 'Barlow Condensed',sans-serif}.res .cg{color:#4ade80}.res .cp{color:#ff6b6b}
+.rsc{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:#1a2230;border-radius:16px;padding:10px 12px;margin-top:8px;border-left:4px solid #4ade80}
+.rsc.p{border-left-color:#e53935}.rsc .rsf{grid-column:1;grid-row:1/3;width:44px;height:44px;border-radius:50%;border:2px solid var(--tc);object-fit:cover}
+.rsm{min-width:0;grid-column:2;grid-row:1/3}.rsm b{display:block;font-weight:700;font-size:.98rem}.rsm span{display:block;color:#8b97a8;font-size:.84rem;margin-top:2px}.rsm i{font-style:normal;font-family:ui-monospace,Menlo,monospace;color:#cfd6e4;margin-left:4px}
+.rsv{text-align:right;grid-column:3;grid-row:1;white-space:nowrap}.rsv b{font:800 1.6rem/1 'Barlow Condensed',sans-serif;display:block}.rsv small{color:#8b97a8;font-size:.72rem}
+.rst{grid-column:3;grid-row:2;justify-self:end;margin-top:4px;font:800 .78rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:#4ade8022;color:#4ade80}
+.rsc.p .rst{background:#e5393522;color:#ff6b6b}.rsn{color:#8b97a8;font-size:.86rem;margin:12px 2px 0}.rsn.sm{font-size:.78rem;margin-top:6px;opacity:.85}
 /* props estilo bucketsbase (3 dic) */
 .hero .upd{font:600 13px var(--mono);color:var(--mut);margin-top:8px}
 .prow{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:14px}
@@ -726,9 +732,16 @@ function alSec(id){const L=alG(id);if(!L.length)return '';
 function alHome(){const L=ALS().filter(x=>x.nivel==='fuerte'||x.nuevo);if(!L.length)return '';const top=L.slice(0,4),rest=L.slice(4);
   return `<section class="sec g" id="s-al"><div class="wrap"><div class="shead"><h2>Alertas de línea</h2><span class="mn">${L.length} movimientos fuertes</span></div><p class="sub">Cuando un hándicap o un total se mueve fuerte, aquí sale con la causa: lesión, inactivo, clima o dinero. Umbral: ${esc(D.al.umbral)}. Revisado ${esc(lt(D.al.at,1))}.</p>
    <div class="alk">${top.map(x=>alCard(x,1)).join('')}</div>${rest.length?`<details class="alx"><summary>Ver las otras ${rest.length} alertas</summary><div class="alk">${rest.map(x=>alCard(x,1)).join('')}</div></details>`:''}</div></section>`}
-function resBlock(a){const r=a&&a.resultados;if(!r||!(r.items||[]).length)return '';const ap=r.items.filter(x=>x.res==='G'||x.res==='P').filter(x=>x.origen!=='Etiqueta automática');
-  const g=ap.filter(x=>x.res==='G').length,pp=ap.length-g,u=ap.reduce((s,x)=>s+(x.res==='G'?(+x.momio||0)-1:-1),0);
-  return `<div class="res"><div class="resh"><b>Cómo salieron los picks</b><span class="mn">${esc(r.marcador||'')} · ${g}-${pp} · ${u>=0?'+':''}${u.toFixed(2)} u (1 u por pick)</span></div>${r.items.map(x=>`<div class="resr ${x.res==='G'?'g':x.res==='P'?'p':'n'}"><span class="rb">${x.res==='G'?'Ganó':x.res==='P'?'Perdió':'—'}</span><div><b>${esc(x.pick)}</b>${x.momio?` <span class="mn">${(+x.momio).toFixed(2)}</span>`:''}<small>${esc(x.origen||'')} · ${esc(x.dato||'')}</small></div></div>`).join('')}</div>`}
+function resBlock(a){const r=a&&a.resultados;if(!r||!(r.items||[]).length)return '';const it=r.items;
+  const g=it.filter(x=>x.res==='G').length,pp=it.filter(x=>x.res==='P').length,u=it.reduce((s,x)=>s+(x.res==='G'?(+x.momio||0)-1:x.res==='P'?-1:0),0);
+  const pl=n=>D.players.find(p=>p.n===n);
+  const row=x=>{const p=pl(x.quien);const ok=x.res==='G';return `<div class="rsc ${ok?'g':'p'}" style="--tc:${esc(tcol(x.t||(p&&p.t)||''))}">
+    ${p?face(p,'fc rsf'):''}<div class="rsm"><b>${esc(x.quien)}</b><span>${esc(x.linea)} <i>${(+x.momio).toFixed(2)}</i></span></div>
+    <div class="rsv"><b>${esc(x.real)}</b><small>${esc(x.u||'')}</small></div><span class="rst">${ok?'Ganó':'Perdió'}</span></div>`};
+  const au=r.auto||[];const ag=au.filter(x=>x.res==='G').length;
+  return `<div class="res"><div class="rsh"><h3>Cómo salieron los picks</h3><div class="rsk"><div><small>Récord</small><b style="white-space:nowrap"><span class="cg">${g}</span>-<span class="cp">${pp}</span></b></div><div><small>Unidades</small><b class="${u>=0?'cg':'cp'}">${u>=0?'+':''}${u.toFixed(2)}</b></div></div></div>
+  ${it.map(row).join('')}
+  ${r.nota?`<p class="rsn">${esc(r.nota)}</p>`:''}${au.length?`<p class="rsn sm">Etiquetas automáticas: ${ag}-${au.length-ag} (${esc(au.map(x=>x.quien).join(', '))}). Venían de un error de lectura del momio que ya se corrigió.</p>`:''}</div>`}
 function resRec(id){const a=D.an&&D.an[id];const r=a&&a.resultados;if(!r)return '';const ap=(r.items||[]).filter(x=>(x.res==='G'||x.res==='P')&&x.origen!=='Etiqueta automática');const g=ap.filter(x=>x.res==='G').length;return ap.length?`<span class="pill resp">Picks ${g}-${ap.length-g}</span>`:''}
 function anSec(id){const a=D.an&&D.an[id];if(!a)return '';
   return `<section class="sec g" id="s-analisis"><div class="wrap"><div class="sh">${IC.list}<h2>Análisis a fondo</h2></div>
