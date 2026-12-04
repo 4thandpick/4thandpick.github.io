@@ -416,6 +416,10 @@ a.pl2{color:inherit;text-decoration:none}a.pl2:hover{color:var(--cyan)}a.bf2{dis
 @media(max-width:760px){.rvt .rnm{display:none}.rvt th{max-width:92px}.rvt th,.rvt td{padding:10px 7px!important}.rvt td{white-space:nowrap}.rvt th{font-size:12px!important;letter-spacing:.03em!important}.rvt td.num{font-size:14px!important}.rvt td:first-child{padding-left:10px!important}.rvt td:first-child img,.rvt td:first-child .tdot{margin-right:5px}}
 
 .fsc{font-variant-numeric:tabular-nums;margin-left:8px;padding:1px 8px;border-radius:6px;background:var(--line,#1c2433);font-size:.95em}.fsc.w{background:#2f7bff;color:#fff}.pill.fin{background:#2f7bff;color:#fff}
+.res{border:1px solid var(--line,#1c2433);border-radius:12px;padding:12px 14px;margin:10px 0 14px}.resh{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.resr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line,#1c2433)}.resr small{display:block;opacity:.75;margin-top:2px}
+.resr .rb{flex:none;min-width:58px;text-align:center;font-size:.8em;font-weight:700;padding:3px 6px;border-radius:6px;background:#2a3140;color:#cfd6e4}
+.resr.g .rb{background:#13a35b;color:#fff}.resr.p .rb{background:#d94242;color:#fff}.pill.resp{background:#13a35b22;color:#3ad08a}
 /* props estilo bucketsbase (3 dic) */
 .hero .upd{font:600 13px var(--mono);color:var(--mut);margin-top:8px}
 .prow{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:14px}
@@ -722,10 +726,14 @@ function alSec(id){const L=alG(id);if(!L.length)return '';
 function alHome(){const L=ALS().filter(x=>x.nivel==='fuerte'||x.nuevo);if(!L.length)return '';const top=L.slice(0,4),rest=L.slice(4);
   return `<section class="sec g" id="s-al"><div class="wrap"><div class="shead"><h2>Alertas de línea</h2><span class="mn">${L.length} movimientos fuertes</span></div><p class="sub">Cuando un hándicap o un total se mueve fuerte, aquí sale con la causa: lesión, inactivo, clima o dinero. Umbral: ${esc(D.al.umbral)}. Revisado ${esc(lt(D.al.at,1))}.</p>
    <div class="alk">${top.map(x=>alCard(x,1)).join('')}</div>${rest.length?`<details class="alx"><summary>Ver las otras ${rest.length} alertas</summary><div class="alk">${rest.map(x=>alCard(x,1)).join('')}</div></details>`:''}</div></section>`}
+function resBlock(a){const r=a&&a.resultados;if(!r||!(r.items||[]).length)return '';const ap=r.items.filter(x=>x.res==='G'||x.res==='P').filter(x=>x.origen!=='Etiqueta automática');
+  const g=ap.filter(x=>x.res==='G').length,pp=ap.length-g,u=ap.reduce((s,x)=>s+(x.res==='G'?(+x.momio||0)-1:-1),0);
+  return `<div class="res"><div class="resh"><b>Cómo salieron los picks</b><span class="mn">${esc(r.marcador||'')} · ${g}-${pp} · ${u>=0?'+':''}${u.toFixed(2)} u (1 u por pick)</span></div>${r.items.map(x=>`<div class="resr ${x.res==='G'?'g':x.res==='P'?'p':'n'}"><span class="rb">${x.res==='G'?'Ganó':x.res==='P'?'Perdió':'—'}</span><div><b>${esc(x.pick)}</b>${x.momio?` <span class="mn">${(+x.momio).toFixed(2)}</span>`:''}<small>${esc(x.origen||'')} · ${esc(x.dato||'')}</small></div></div>`).join('')}</div>`}
+function resRec(id){const a=D.an&&D.an[id];const r=a&&a.resultados;if(!r)return '';const ap=(r.items||[]).filter(x=>(x.res==='G'||x.res==='P')&&x.origen!=='Etiqueta automática');const g=ap.filter(x=>x.res==='G').length;return ap.length?`<span class="pill resp">Picks ${g}-${ap.length-g}</span>`:''}
 function anSec(id){const a=D.an&&D.an[id];if(!a)return '';
   return `<section class="sec g" id="s-analisis"><div class="wrap"><div class="sh">${IC.list}<h2>Análisis a fondo</h2></div>
    <div class="anh"><span class="pill">${esc(a.estado||'')}</span><span class="mn">Escrito ${esc(lt(a.at,1))}</span></div>
-   <h3 class="ant">${esc(a.titular)}</h3><p class="anr">${md(a.resumen)}</p>
+   ${resBlock(a)}<h3 class="ant">${esc(a.titular)}</h3><p class="anr">${md(a.resumen)}</p>
    <div class="anv">${(a.veredicto||[]).map(v=>`<div class="anvc"><div class="anvt"><b>${esc(v.pick)}</b>${v.momio?`<span class="mn">${(+v.momio).toFixed(2)}</span>`:''}<span class="gr sm ${confCls(v.conf)}">${esc(v.conf==='—'?'Sin pick':v.conf)}</span></div><p>${md(v.nota)}</p></div>`).join('')}</div>
    ${(a.secciones||[]).map((x,i)=>`<details class="ans" ${i===0?'open':''}><summary>${esc(x.t)}</summary><p>${md(x.p)}</p></details>`).join('')}
    <p class="anf">Fuentes: ${(a.fuentes||[]).map(f=>/^https:\/\//.test(f[1])?`<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>`:esc(f[0])).join(' · ')}</p></div></section>`}
@@ -736,7 +744,7 @@ function gameCard(g){
   const G=gpC(g.id);const pkS=G&&G.sideB&&okPick(G.sideB)?G.sideTeam:null;const pkT=G&&G.totB&&okPick(G.totB)?(G.isOver?'o':'u'):null;
   const roof=g.roof==='dome'||g.roof==='closed'?'Techado':g.roof==='outdoors'?'Aire libre':'Techo retráctil';
   const row=(t,isH)=>{const tr=D.teams[t]||{};return `<div class="trow"><div class="ab" style="background:${esc(tcol(t))}">${logo(t,'abl')||t}</div><div class="nm"><b>${esc(tname(t))}${g.fin?` <span class="fsc ${g.fin[isH?1:0]>g.fin[isH?0:1]?'w':''}">${g.fin[isH?1:0]}</span>`:''}</b><small>${tr.rec||''} · ${f1(tr.pf||0)} pts por juego</small></div><div class="ln ${pkS===t?'pk':''}"><small>Hánd.</small><b>${fav===t?'−':'+'}${fmtLine(sp)}</b></div><div class="ln ${pkT===(isH?'u':'o')?'pk':''}"><small>${isH?'Menos':'Más'}</small><b>${g.tot??'–'}</b></div></div>`};
-  return `<article class="cd bug" style="--ca:${esc(tcol(g.a))};--ch:${esc(tcol(g.ht))}"><div class="bh"><span class="when">${esc(k.day)} <span>${esc(k.hr)}</span></span><span class="pill">${roof}${g.div?' · División':''}</span>${g.fin?'<span class="pill fin">Final</span>':''}${D.an&&D.an[g.id]?'<span class="pill an">Análisis ✓</span>':''}${g.fin?'':alG(g.id).some(x=>x.nivel==='fuerte'||x.nuevo)?'<span class="pill alp2">Línea en movimiento</span>':''}${g.fin?'':''}</div>${row(g.a,0)}${row(g.ht,1)}
+  return `<article class="cd bug" style="--ca:${esc(tcol(g.a))};--ch:${esc(tcol(g.ht))}"><div class="bh"><span class="when">${esc(k.day)} <span>${esc(k.hr)}</span></span><span class="pill">${roof}${g.div?' · División':''}</span>${g.fin?'<span class="pill fin">Final</span>':''}${g.fin?resRec(g.id):''}${D.an&&D.an[g.id]?'<span class="pill an">Análisis ✓</span>':''}${g.fin?'':alG(g.id).some(x=>x.nivel==='fuerte'||x.nuevo)?'<span class="pill alp2">Línea en movimiento</span>':''}${g.fin?'':''}</div>${row(g.a,0)}${row(g.ht,1)}
   <div class="bf"><span class="tag">${esc(g.stad)}</span><a class="more" href="#partido-${esc(g.id)}">Ver partido →</a></div></article>`;
 }
 function ring(hr,label){const r=42,c=2*Math.PI*r;const col=hr>=.7?'var(--ok)':hr>=.5?'var(--gold)':'var(--bad)';
