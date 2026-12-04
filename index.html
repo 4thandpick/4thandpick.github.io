@@ -553,7 +553,7 @@ function grade(rank,side){const r=side==='u'?33-rank:rank;return r<=8?'A':r<=16?
 function buildProps(){
   const out=[];
   for(const p of D.players){
-    const op=oppOf(p.t);if(!op)continue;
+    const op=oppOf(p.t);if(!op||op.g.fin)continue;
     // fuera si no jugó los últimos 2 partidos de su equipo (IR o lesión larga), salvo que Novibet tenga línea
     const tl=((D.teams[p.t]||{}).last||[]).map(r=>r[0]),pl=p.g.length?p.g[p.g.length-1][0]:0;
     if(tl.length>=2&&pl<tl[tl.length-2]&&!(D.nvp&&D.nvp[p.id]))continue;
@@ -603,7 +603,7 @@ function ctxProp(x,side){
 function implPts(t){const op=oppOf(t);if(!op)return null;const g=op.g;if(g.tot==null||g.sp==null)return (D.teams[t]||{}).pf||22;return op.home?g.tot/2+g.sp/2:g.tot/2-g.sp/2}
 let TDL=null;
 function tdList(){if(TDL)return TDL;const out=[];const R=(D.td&&D.td.pl)||{};
-  for(const p of D.players){if(!['RB','WR','TE'].includes(p.p))continue;const op=oppOf(p.t);if(!op)continue;
+  for(const p of D.players){if(!['RB','WR','TE'].includes(p.p))continue;const op=oppOf(p.t);if(!op||op.g.fin)continue;
     const st=injOf(p);if(st==='Out'||st==='Doubtful')continue;
     const nv=D.nvp&&D.nvp[p.id]&&D.nvp[p.id].td;
     const tl=((D.teams[p.t]||{}).last||[]).map(r=>r[0]),pl=p.g.length?p.g[p.g.length-1][0]:0;
@@ -744,7 +744,7 @@ function gameCard(g){
   const G=gpC(g.id);const pkS=G&&G.sideB&&okPick(G.sideB)?G.sideTeam:null;const pkT=G&&G.totB&&okPick(G.totB)?(G.isOver?'o':'u'):null;
   const roof=g.roof==='dome'||g.roof==='closed'?'Techado':g.roof==='outdoors'?'Aire libre':'Techo retráctil';
   const row=(t,isH)=>{const tr=D.teams[t]||{};return `<div class="trow"><div class="ab" style="background:${esc(tcol(t))}">${logo(t,'abl')||t}</div><div class="nm"><b>${esc(tname(t))}${g.fin?` <span class="fsc ${g.fin[isH?1:0]>g.fin[isH?0:1]?'w':''}">${g.fin[isH?1:0]}</span>`:''}</b><small>${tr.rec||''} · ${f1(tr.pf||0)} pts por juego</small></div><div class="ln ${pkS===t?'pk':''}"><small>Hánd.</small><b>${fav===t?'−':'+'}${fmtLine(sp)}</b></div><div class="ln ${pkT===(isH?'u':'o')?'pk':''}"><small>${isH?'Menos':'Más'}</small><b>${g.tot??'–'}</b></div></div>`};
-  return `<article class="cd bug" style="--ca:${esc(tcol(g.a))};--ch:${esc(tcol(g.ht))}"><div class="bh"><span class="when">${esc(k.day)} <span>${esc(k.hr)}</span></span><span class="pill">${roof}${g.div?' · División':''}</span>${g.fin?'<span class="pill fin">Final</span>':''}${g.fin?resRec(g.id):''}${D.an&&D.an[g.id]?'<span class="pill an">Análisis ✓</span>':''}${g.fin?'':alG(g.id).some(x=>x.nivel==='fuerte'||x.nuevo)?'<span class="pill alp2">Línea en movimiento</span>':''}${g.fin?'':''}</div>${row(g.a,0)}${row(g.ht,1)}
+  return `<article class="cd bug" style="--ca:${esc(tcol(g.a))};--ch:${esc(tcol(g.ht))}"><div class="bh"><span class="when">${esc(k.day)} <span>${esc(k.hr)}</span></span><span class="pill">${roof}${g.div?' · División':''}</span>${g.fin?'<span class="pill fin">Final</span>':''}${D.an&&D.an[g.id]?'<span class="pill an">Análisis ✓</span>':''}${g.fin?'':alG(g.id).some(x=>x.nivel==='fuerte'||x.nuevo)?'<span class="pill alp2">Línea en movimiento</span>':''}${g.fin?'':''}</div>${row(g.a,0)}${row(g.ht,1)}
   <div class="bf"><span class="tag">${esc(g.stad)}</span><a class="more" href="#partido-${esc(g.id)}">Ver partido →</a></div></article>`;
 }
 function ring(hr,label){const r=42,c=2*Math.PI*r;const col=hr>=.7?'var(--ok)':hr>=.5?'var(--gold)':'var(--bad)';
@@ -848,7 +848,7 @@ function viewProps(){
   const mfOpen=S.mf??(innerWidth>760);
   app.innerHTML=hero(`${weekRange()}`,'Player props',`Cuántas veces superó la línea, su proyección contra el rival y tu ventaja con el momio de Novibet.`,D.npAt?`<p class="upd">Momios de Novibet leídos ${esc(lt(D.npAt,1))}</p>`:'','%')+
   `<section class="sec g pq"><div class="wrap">
-   <div class="hscroll" id="gch"><button class="chip ${S.game==='all'?'on':''}" data-g="all">Todos</button>${D.games.map(g=>`<button class="chip gm ${S.game===g.id?'on':''}" data-g="${esc(g.id)}">${logo(g.a,'lg xs')}${g.a} @ ${g.ht}${logo(g.ht,'lg xs')}</button>`).join('')}</div>
+   <div class="hscroll" id="gch"><button class="chip ${S.game==='all'?'on':''}" data-g="all">Todos</button>${D.games.filter(g=>!g.fin).map(g=>`<button class="chip gm ${S.game===g.id?'on':''}" data-g="${esc(g.id)}">${logo(g.a,'lg xs')}${g.a} @ ${g.ht}${logo(g.ht,'lg xs')}</button>`).join('')}</div>
    <div class="hscroll" id="mch">${Object.entries(MK).map(([k,v])=>`<button class="chip ${S.m===k?'on':''}" data-m="${k}">${v.n}</button>`).join('')}</div>
    <div class="prow"><div class="seg" id="side"><button data-s="o" class="ov ${S.side==='o'?'on':''}">${S.m==='td'?'Sí anota':'Over'}</button><button data-s="u" class="un ${S.side==='u'?'on':''}">${S.m==='td'?'No anota':'Under'}</button></div>
    <label class="f fs"><span>Ordenar por</span><select id="fsort">${[['edge','Ventaja vs Novibet'],['hr','% de acierto'],['prob','Prob. del modelo'],['gr','Cruce con el rival'],['avg','Promedio']].map(([k,n])=>`<option value="${k}" ${S.sort===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
