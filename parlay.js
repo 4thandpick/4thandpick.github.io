@@ -191,7 +191,7 @@ function paint(){if(!D())return;fab();marks();let bg=document.getElementById('pq
  ${corrHTML(R,legs)}
  ${sgProps?`<p class="pq-note">⚠ Novibet normalmente no deja combinar props con otras selecciones del mismo partido (no las marca para crear apuesta). Si no te deja, cambia esa selección o haz el boleto sin ella. La correlación de las props es aproximada.</p>`:sgp?`<p class="pq-note">Revisa en Novibet que te deje combinar las selecciones del mismo partido; si sí, el momio puede ser distinto al multiplicado.</p>`:''}
  <h3>Agregar línea principal</h3><div class="pq-pick"><select id="pq-g">${gl.map(g=>`<option value="${esc(g.id)}" ${g.id===st.gsel?'selected':''}>${esc(gName(g))} · ${esc(kTxt(g))}</option>`).join('')}</select><div class="pq-mk">${mk}</div></div>
- <h3>Boleto automático estilo prime</h3><p class="pq-note">Una selección por partido: la más probable entre hándicap, total o ganador favorito, prefiriendo las que la simulación ve por arriba de lo que pide el momio de Novibet. Suma de la más segura a la menos segura hasta llegar a la cuota que pidas. Reemplaza tus selecciones.</p>
+ <h3>Boleto automático estilo prime</h3><p class="pq-note">Una selección por partido, siempre a favor de la postura del partido: la más probable entre hándicap, total o ganador favorito, prefiriendo las que la simulación ve por arriba de lo que pide el momio de Novibet. Suma de la más segura a la menos segura hasta llegar a la cuota que pidas. Reemplaza tus selecciones.</p>
  <div class="pq-row" style="align-items:center"><span class="pq-st">Cuota objetivo <input id="pq-tg" inputmode="decimal" value="${st.target}" style="width:80px"></span><button class="pq-btn pri" data-auto>Armar boleto</button></div>
  ${legs.length?`<div class="pq-row"><button class="pq-btn pri" data-copy>Copiar boleto</button><button class="pq-btn" data-clear>Vaciar</button></div>`:''}
  <p class="pq-note">La simulación usa 4,000 partidos por juego (85% línea de Novibet, 15% modelo propio). Las props usan la probabilidad final de la página (modelo recalibrado 40% + Novibet sin margen 60%) y se amarran a los puntos y al margen de su equipo. Referencia para decidir, no garantía. +18 · Juega con responsabilidad.</p></div>`;
@@ -211,7 +211,7 @@ function onChange(e){const t=e.target;
 function autoPrime(){const tg=st.target>1?st.target:6;const c=[];
  for(const g of (D().games||[])){if(kick(g)<new Date()||!D().sims||!D().sims[g.id])continue;const sm=D().sims[g.id];let best=null;
   for(const k of ['spA','spH','ov','un','mlA','mlH']){const L=gameLeg(g.id,k);if(!L.o||L.o<1.2)continue;const f=gHitPage(L);let s=0;for(let i=0;i<sm.ms.length;i++)s+=+f(sm.ms[i],sm.ts[i]);const p=s/sm.ms.length;
-   if((k==='mlA'||k==='mlH')&&L.o>1.75)continue;const v=p>=1/L.o-.005?1:0;if(!best||v>best.v||(v===best.v&&p>best.p))best={L,p,v}}
+   if((k==='mlA'||k==='mlH')&&L.o>1.75)continue;if(window.__coh&&!window.__coh(g.id,k[0]==='m'?'ml':k[0]==='s'?'sp':'tot',k==='ov'?'Más':k==='un'?'Menos':k.endsWith('A')?g.a:g.ht))continue;const v=p>=1/L.o-.005?1:0;if(!best||v>best.v||(v===best.v&&p>best.p))best={L,p,v}}
   if(best)c.push(best)}
  c.sort((a,b)=>b.v-a.v||b.p-a.p);const out=[];let od=1;for(const x of c){if(od>=tg)break;out.push(x.L);od*=x.L.o}
  if(!out.length){toast('No hay partidos con momio para armarlo');return}
