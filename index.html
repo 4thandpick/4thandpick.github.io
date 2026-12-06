@@ -752,7 +752,7 @@ function anSec(id){const a=D.an&&D.an[id];if(!a)return '';
    ${(a.secciones||[]).map((x,i)=>`<details class="ans" ${i===0?'open':''}><summary>${esc(x.t)}</summary><p>${md(x.p)}</p></details>`).join('')}
    <p class="anf">Fuentes: ${(a.fuentes||[]).map(f=>/^https:\/\//.test(f[1])?`<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>`:esc(f[0])).join(' · ')}</p></div></section>`}
 const GPM={};const gpC=id=>id in GPM?GPM[id]:(GPM[id]=gamePicks(id));
-const okPick=b=>b&&!b.pasa&&b.dflt&&(b.frz||conf(b.sim,1/b.dflt)!=='C');
+const okPick=b=>b&&b.dflt&&conf(b.sim,1/b.dflt)!=='C';
 function gameCard(g){
   const k=kick(g);const fav=g.sp==null?'':g.sp>0?g.ht:g.a;const sp=Math.abs(g.sp||0);
   const G=gpC(g.id);const pkS=G&&G.sideB&&okPick(G.sideB)?G.sideTeam:null;const pkT=G&&G.totB&&okPick(G.totB)?(G.isOver?'o':'u'):null;
@@ -773,7 +773,7 @@ function snapPanel(){
 function viewInicio(){
   const top=topProps(6,'o',10);
   const streaks=findStreaks();
-  const wk=sortBets(D.games.flatMap(g=>{const G=gpC(g.id);return G&&G.picks?G.picks.filter(b=>!b.pid&&!b.pasa&&b.dflt&&conf(b.sim,1/b.dflt)!=='C').map(b=>Object.assign(b,{gid:g.id,gg:g})):[]})).slice(0,6);
+  const wk=sortBets(D.games.flatMap(g=>{const G=gpC(g.id);return G&&G.picks?G.picks.filter(b=>!b.pid&&b.dflt&&conf(b.sim,1/b.dflt)!=='C').map(b=>Object.assign(b,{gid:g.id,gg:g})):[]})).slice(0,6);
   app.innerHTML=hero(`${D.games.length} partidos · ${weekRange()}`,'Encuentra la ventaja antes de apostar',`Props, rachas, rivales y lesiones de cada partido de la semana. Estadísticas hasta la ${esc(D.updated.toLowerCase())}. Actualizado ${esc(lt(D.built,1))}${D.nvAt?` · momios Novibet ${esc(lt(D.nvAt))}`:''}. Horario: ${esc(TZL)}.`,searchBox+verBox()+`<div class="quick" id="qk">${(()=>{const nx=D.games.slice().sort((a,b)=>kick(a).dt-kick(b).dt).find(g=>kick(g).dt>Date.now())||D.games[0];return [
  ['go','s-best','★ Mejores picks'],['hash','td','Anotadores de TD'],['hash','partido-'+nx.id,`Próximo: ${nx.a} @ ${nx.ht}`],['m','td|o','Anota TD'],['m','py|o','Yardas de pase'],['m','ry|o','Yardas por tierra'],['m','rec|o','Recepciones'],['m','ryd|u','Unders de recepción'],['go','s-rachas','Rachas'],['go','s-lideres','Líderes']]
  .map(([t,v,l])=>`<a href="#" data-t="${t}" data-v="${esc(v)}">${esc(l)}</a>`).join('')})()}</div>`,D.week,snapPanel())+
@@ -1006,23 +1006,13 @@ function gamePicks(id){
    un:{mk:'Total de puntos',side:'Menos de',line:fmtLine(tot),k:id+'|un',dflt:dec(g.to[1]),sim:P((m,x)=>x<tot?1:x===tot?.5:0)}};
   if(g.nv||g.oa)Object.values(mk).forEach(b=>b.src=g.nv?'Novibet':g.oa);
   const ed=b=>{const o=oget(b.k)||b.dflt;return o?b.sim-1/o:-1};
-  let sideB=mk.spH.sim>=mk.spA.sim?mk.spH:mk.spA, totB=mk.ov.sim>=mk.un.sim?mk.ov:mk.un;
-  // TESIS CONGELADA (5 dic): si el análisis a mano fijó lado/total (analisis.json "tesis"), manda la tesis; lo automático queda como nota aparte
-  const TZ=D.an&&D.an[id]&&D.an[id].tesis;
-  if(TZ){const autoTxt=b=>`${b.side} ${b.line} (${pct(b.sim)} en simulación)`;
-    if(TZ.lado){const aS=sideB;const fz=TZ.lado===H?mk.spH:TZ.lado===A?mk.spA:null;
-      if(fz){sideB=fz;sideB.frz=1;if(fz!==aS)sideB.autoN=`El modelo automático prefiere ${autoTxt(aS)}; manda la tesis del análisis.`}
-      else{sideB.pasa=1;sideB.autoN=`Tesis del análisis: <b>pasar</b> en el lado. Lo automático (${autoTxt(aS)}) es solo referencia.`}}
-    if(TZ.total){const aT=totB;const fz=TZ.total==='o'?mk.ov:TZ.total==='u'?mk.un:null;
-      if(fz){totB=fz;totB.frz=1;if(fz!==aT)totB.autoN=`El modelo automático prefiere ${autoTxt(aT)}; manda la tesis del análisis.`}
-      else{totB.pasa=1;totB.autoN=`Tesis del análisis: <b>pasar</b> en el total. Lo automático (${autoTxt(aT)}) es solo referencia.`}}}
+  const sideB=mk.spH.sim>=mk.spA.sim?mk.spH:mk.spA, totB=mk.ov.sim>=mk.un.sim?mk.ov:mk.un;
   const sideTeam=sideB===mk.spH?H:A, other=sideTeam===H?A:H, isOver=totB===mk.ov;
   const comboSim=P((m,x)=>{const s=sideTeam===H?(m>sp?1:0):(m<sp?1:0);const tt=isOver?(x>tot?1:0):(x<tot?1:0);return s&&tt?1:0});
   const oS=oget(sideB.k)||sideB.dflt,oT=oget(totB.k)||totB.dflt;
   const combo={src:g.nv?'Novibet':(g.oa||null),mk:'Combinada del partido',side:`${sideTeam} ${sideB.line} + ${totB.side.toLowerCase()} ${totB.line}`,line:'2 selecciones',k:id+'|combo',dflt:oS&&oT?+(oS*oT).toFixed(2):null,sim:comboSim};
   const proj=sm.proj;const pm=proj[1]-proj[0];
-  const thesis0=`La simulación (85% Novibet, 15% modelo: mezcla 50/50) deja ${pm>=0?H:A} arriba por ${f1(Math.abs(pm))} con ${f1(proj[0]+proj[1])} puntos: el valor está en ${sideTeam} ${sideB.line} y el ${isOver?'Más':'Menos'} de ${fmtLine(tot)}.`;
-  const thesis=TZ?`Tesis congelada del análisis: ${D.an[id].titular||''}. Referencia automática (nota aparte): ${thesis0}`:thesis0;
+  const thesis=`La simulación (85% Novibet, 15% modelo: mezcla 50/50) deja ${pm>=0?H:A} arriba por ${f1(Math.abs(pm))} con ${f1(proj[0]+proj[1])} puntos: el valor está en ${sideTeam} ${sideB.line} y el ${isOver?'Más':'Menos'} de ${fmtLine(tot)}.`;
   // props del partido alineados con la tesis
   const pside=isOver?'o':'u';
   const pr=PROPS.filter(x=>x.op.g.id===id&&x.m!=='ptd'&&x.m!=='td'&&!['Out','Doubtful'].includes(injOf(x.p))).map(x=>({x,e:evalProp(x,x.base,10,pside)})).filter(r=>r.e.n>=5).sort((a,b)=>(b.e.prob+b.e.hr)-(a.e.prob+a.e.hr));
@@ -1031,7 +1021,6 @@ function gamePicks(id){
     why:`${r.e.hit} de ${r.e.n} en sus últimos juegos ${pside==='o'?'arriba':'abajo'} de ${fmtLine(r.x.base)}; promedia ${f1(r.e.avg)} y la proyección contra ${r.x.op.o} es ${f1(r.e.proj)} (${r.x.op.o} permite ${f1(r.e.dr.val)} a ${POSP[r.x.p.p]}, ${r.e.dr.rank}º). <span class="src">Fuente: nflverse, semanas 1-${D.updated.replace(/\D/g,'')}.</span>`});
   sideB.why=`${sideTeam} cubre en ${pct(sideB.sim)} de ${n.toLocaleString('es-MX')} partidos simulados. Modelo propio: ${A} ${f1(sm.mod.a)} - ${H} ${f1(sm.mod.h)}; línea ${g.nv?'Novibet':'consenso'} ${H} ${homeSp}. <span class="src">Fuente: modelo_nfl + líneas ${g.nv?'Novibet '+esc(D.nvAt):'nflverse'}, ${esc(D.built)}.</span>`;
   totB.why=`${isOver?'Más':'Menos'} de ${fmtLine(tot)} pega en ${pct(totB.sim)} de las simulaciones; el modelo solo ve ${f1(sm.mod.t)} puntos. ${g.roof==='outdoors'?'Al aire libre: revisar clima y movimiento del total el día del juego.':'Estadio techado, sin clima.'} <span class="src">Fuente: modelo_nfl, ${esc(D.built)}.</span>`;
-  [sideB,totB].forEach(b=>{if(b.autoN)b.why=`<span class="nota-a"><b>Tesis congelada.</b> ${b.autoN}</span> `+b.why;else if(b.frz)b.why=`<span class="nota-a"><b>Tesis congelada:</b> coincide con el análisis a mano.</span> `+b.why});
   combo.why=`Las dos selecciones de la tesis juntas, simuladas en el mismo partido: ${pct(comboSim)}. Momio estimado multiplicando las dos selecciones; pon el de Novibet. <span class="src">Fuente: simulación propia.</span>`;
   const G0={g,A,H,sm,sideTeam,other,isOver,tot};
   sideB.tc=tcol(sideTeam);totB.tc=isOver?'#ff9f43':'#5fd4ff';combo.tc=tcol(sideTeam);
