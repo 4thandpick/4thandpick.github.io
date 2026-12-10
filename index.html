@@ -296,7 +296,28 @@ td a:hover{color:var(--gold)}
 .crk{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#1e2735;color:var(--mut);font:700 11px Manrope,system-ui,sans-serif}.crk.t{background:rgba(74,222,128,.16);color:#4ade80}.crk.b{background:rgba(229,57,53,.16);color:#ff6b68}.est2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px}.est{background:var(--p1);border:1px solid var(--line);border-radius:24px;padding:14px 14px 8px}.est h3{margin:0 0 8px;font:800 20px/1 var(--cond);text-transform:uppercase}.est table{width:100%;border-collapse:collapse}.est th{font:700 12px Manrope,system-ui,sans-serif;color:var(--mut);text-align:right;padding:6px 4px;white-space:nowrap}.est th:first-child{text-align:left}.est th img{vertical-align:middle;margin-right:4px}.est td{padding:8px 4px;border-top:1px solid var(--line);font:500 14px var(--mono);text-align:right;white-space:nowrap}.est td:first-child{font:500 13px Manrope,system-ui,sans-serif;text-align:left;white-space:normal;color:#c9d3e2}.rk{display:inline-block;min-width:30px;margin-left:4px;padding:2px 5px;border-radius:999px;background:#1e2735;color:var(--mut);font:700 11px Manrope,system-ui,sans-serif;text-align:center}.rk.t{background:rgba(61,220,132,.16);color:#3ddc84}.rk.b{background:rgba(255,90,106,.16);color:#ff6b78}
 .anh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.anh .mn{font-size:12px;color:var(--mut)}.anh .pill{white-space:normal;line-height:1.35;max-width:100%}.ant{display:block;margin:12px 0 6px;font:800 26px/1.05 var(--cond);text-transform:uppercase;color:var(--ink)}.anr{margin:0 0 14px;font-size:15px;line-height:1.55;color:#d3dbe7;max-width:860px}
 .anv{display:grid;gap:10px;margin:0 0 14px}.anvc{background:var(--box);border:2px solid var(--blue);border-radius:20px;padding:12px 14px}.anvc p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#c6cfdc}.anvt{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.anvt b{font:800 19px/1.1 var(--cond);text-transform:uppercase}.anvt .mn{font:700 16px var(--mono);color:var(--ink)}
-.ans{background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:0 14px;margin-top:8px}.ans summary{cursor:pointer;padding:13px 0;font:800 17px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.02em;list-style:none}.ans summary::-webkit-details-marker{display:none}.ans summary::after{content:"+";float:right;color:var(--blue)}.ans[open] summary::after{content:"–"}.ans p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:#c9d3e2}.ans b,.anr b,.anvc b{color:var(--ink)}
+.ans summary::-webkit-details-marker{display:none}.anr b,.anvc b{color:var(--ink)}
+.ans{position:relative;background:linear-gradient(180deg,#141b27,#111722);border:1px solid var(--line);border-radius:20px;padding:0 16px 0 18px;margin-top:10px;overflow:hidden}
+.ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac,#2f7bff)}
+.ans-r{--ac:#e53935}.ans-g{--ac:#4ade80}.ans-c{--ac:#5fd4ff}.ans-y{--ac:#e8b931}.ans-b{--ac:#2f7bff}
+.ans summary{display:flex;align-items:center;gap:12px;padding:14px 0;cursor:pointer;list-style:none}
+.ans summary::after{content:"+";margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1a2230;color:var(--ac,#2f7bff);font:800 16px/1 var(--cond)}
+.ans[open] summary::after{content:"–"}
+.ansn{flex:none;font:800 22px/1 var(--cond);color:var(--ac,#2f7bff);opacity:.9;min-width:28px}
+.anst{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.ansk{font:800 11px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--ac,#2f7bff)}
+.anst b{font:800 18px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.ansp{font-size:13px;line-height:1.35;color:#8b97a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ans[open] .ansp{display:none}
+.ansc{display:flex;gap:6px;flex:none}.ansc i{font:700 12px/1 ui-monospace,Menlo,monospace;font-style:normal;color:var(--ink);background:#1a2230;border:1px solid #253043;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.ans[open] .ansc{display:none}
+.ansl{list-style:none;margin:0 0 14px;padding:12px 0 0;border-top:1px solid #253043;display:grid;gap:9px}
+.ansl li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.55;color:#c9d3e2}
+.ansl li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ac,#2f7bff)}
+.ans p{margin:0 0 14px;padding-top:12px;border-top:1px solid #253043;font-size:14.5px;line-height:1.55;color:#c9d3e2}
+.ans b,.ansl b{color:var(--ink)}.ansl b{background:rgba(47,123,255,.12);border-radius:5px;padding:0 4px}
+@media(max-width:760px){.ansc{display:none}.anst b{font-size:16px}.ansn{font-size:19px;min-width:24px}}
+
 .anf{margin:12px 0 0;font-size:12px;color:var(--mut);line-height:1.6}.anf a{color:var(--cyan)}.pill.an{background:rgba(47,123,255,.18);color:#8db7ff;margin-left:6px}
 .anc{display:flex;flex-direction:column;gap:8px;background:var(--p1);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:24px;padding:16px;text-decoration:none;color:inherit}.anc .ant{font-size:21px;margin:2px 0}.anc .gl{display:flex;gap:6px;align-items:center;font:700 14px var(--mono)}.anc .gl .mn{margin-left:auto;color:var(--mut);font-size:12px}.anc em{font-style:normal;color:var(--cyan);font:700 13px Manrope,system-ui,sans-serif}.anc .anvt span:first-child{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}.anc .anvt b{font-size:16px}
 #s-picks,#s-best{--acc:var(--green)}
@@ -764,12 +785,19 @@ function resBlock(a){const r=a&&a.resultados;if(!r||!(r.items||[]).length)return
   ${it.map(row).join('')}
   ${r.nota?`<p class="rsn">${esc(r.nota)}</p>`:''}${au.length?`<p class="rsn sm">Etiquetas automáticas: ${ag}-${au.length-ag} (${esc(au.map(x=>x.quien).join(', '))}). Venían de un error de lectura del momio que ya se corrigió.</p>`:''}</div>`}
 function resRec(id){const a=D.an&&D.an[id];const r=a&&a.resultados;if(!r)return '';const ap=(r.items||[]).filter(x=>(x.res==='G'||x.res==='P')&&x.origen!=='Etiqueta automática');const g=ap.filter(x=>x.res==='G').length;return ap.length?`<span class="pill resp">Picks ${g}-${ap.length-g}</span>`:''}
+/* ANÁLISIS: secciones con formato (10 dic, Diego: "¿por qué estos no tienen formato?") */
+const ANK=[[/l[ií]nea|movi/i,'Mercado','b'],[/baja|lesi|inactiv/i,'Bajas','r'],[/clima|estadio/i,'Clima','c'],[/simula/i,'Simulación','g'],[/entrenador|coach/i,'Coaches','y'],[/duelo|presi|defens/i,'Duelo','b'],[/cambi/i,'Novedad','y'],[/ataca|ataque|zona roja|carrera|pase/i,'Ataque','b']];
+function ansSec(x,i){const k=ANK.find(r=>r[1]&&r[0].test(x.t))||[0,'Clave','b'];
+ const txt=String(x.p||'');const ps=txt.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡(*])/).filter(Boolean);
+ const nums=txt.split('**').filter((t,j)=>j%2&&t.length<=22&&/\d/.test(t)).slice(0,2);
+ const plain=txt.replace(/\*\*/g,'');const prev=plain.length>120?plain.slice(0,plain.lastIndexOf(' ',117))+'…':plain;
+ return `<details class="ans ans-${k[2]}" ${i===0?'open':''}><summary><span class="ansn">${String(i+1).padStart(2,'0')}</span><span class="anst"><span class="ansk">${k[1]}</span><b>${esc(x.t)}</b><span class="ansp">${esc(prev)}</span></span>${nums.length?`<span class="ansc">${nums.map(n=>`<i>${esc(n)}</i>`).join('')}</span>`:''}</summary>${ps.length>1?`<ul class="ansl">${ps.map(t=>`<li>${md(t)}</li>`).join('')}</ul>`:`<p>${md(txt)}</p>`}</details>`}
 function anSec(id){const a=D.an&&D.an[id];if(!a)return '';
   return `<section class="sec g" id="s-analisis"><div class="wrap"><div class="sh">${IC.list}<h2>Análisis a fondo</h2></div>
    <div class="anh"><span class="pill">${esc(a.estado||'')}</span><span class="mn">Escrito ${esc(lt(a.at,1))}</span></div>
    ${resBlock(a)}<h3 class="ant">${esc(a.titular)}</h3><p class="anr">${md(a.resumen)}</p>
    <div class="anv">${(a.veredicto||[]).map(v=>`<div class="anvc"><div class="anvt"><b>${esc(v.pick)}</b>${v.momio?`<span class="mn">${(+v.momio).toFixed(2)}</span>`:''}<span class="gr sm ${confCls(v.conf)}">${esc(v.conf==='—'?'Sin pick':v.conf)}</span></div><p>${md(v.nota)}</p></div>`).join('')}</div>
-   ${(a.secciones||[]).map((x,i)=>`<details class="ans" ${i===0?'open':''}><summary>${esc(x.t)}</summary><p>${md(x.p)}</p></details>`).join('')}
+   ${(a.secciones||[]).map((x,i)=>ansSec(x,i)).join('')}
    <p class="anf">Fuentes: ${(a.fuentes||[]).map(f=>/^https:\/\//.test(f[1])?`<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>`:esc(f[0])).join(' · ')}</p></div></section>`}
 const GPM={};const gpC=id=>id in GPM?GPM[id]:(GPM[id]=gamePicks(id));
 const okPick=b=>b&&!b.pasa&&b.dflt&&conf(b.sim,1/b.dflt)!=='C';
