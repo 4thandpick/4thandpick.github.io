@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=x=>x==null?'—':Math.round(x*100)+'%';
+const pct=x=>x==null?'—':x>=.1?Math.round(x*100)+'%':x>=.001?(x*100).toFixed(1)+'%':'1 en '+Math.round(1/x).toLocaleString('es-MX');
 const hora=iso=>{try{return new Date(iso).toLocaleString('es-MX',{timeZone:'America/Tijuana',weekday:'short',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
 let R=null,IMG={t:{}};
 const logo=t=>IMG.t&&IMG.t[t]?`<img class="rt-lg" src="${IMG.t[t]}" alt="${esc(t)}">`:'';
