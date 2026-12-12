@@ -780,7 +780,7 @@ function resBlock(a){const r=a&&a.resultados;if(!r||!(r.items||[]).length)return
   const row=x=>{const p=pl(x.quien);const ok=x.res==='G';return `<div class="rsc ${ok?'g':'p'}" style="--tc:${esc(tcol(x.t||(p&&p.t)||''))}">
     ${p?face(p,'fc rsf'):`<span class="rsf rsl">${logo(x.t,'lg')||esc(x.t)}</span>`}<div class="rsm"><b>${esc(x.quien)}</b><span>${esc(x.linea)} <i>${(+x.momio).toFixed(2)}</i></span></div>
     <div class="rsv"><b>${esc(x.real)}</b><small>${esc(x.u||'')}</small></div><span class="rst">${ok?'Ganó':'Perdió'}</span></div>`};
-  const au=r.auto||[];const ag=au.filter(x=>x.res==='G').length;
+  const au=Array.isArray(r.auto)?r.auto:[];const ag=au.filter(x=>x.res==='G').length;
   return `<div class="res"><div class="rsh"><h3>Cómo salieron los picks</h3><div class="rsk"><div><small>Récord</small><b style="white-space:nowrap"><span class="cg">${g}</span>-<span class="cp">${pp}</span></b></div><div><small>Unidades</small><b class="${u>=0?'cg':'cp'}">${u>=0?'+':''}${u.toFixed(2)}</b></div></div></div>
   ${it.map(row).join('')}
   ${r.nota?`<p class="rsn">${esc(r.nota)}</p>`:''}${au.length?`<p class="rsn sm">Etiquetas automáticas: ${ag}-${au.length-ag} (${esc(au.map(x=>x.quien).join(', '))}). Venían de un error de lectura del momio que ya se corrigió.</p>`:''}</div>`}
