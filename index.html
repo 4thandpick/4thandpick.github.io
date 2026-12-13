@@ -9,7 +9,7 @@
 /* VOICE occasion-sports: una app de transmisión deportiva propia, no una hoja
    IDEA el gráfico de TV del domingo: marcadores tipo "score bug", franjas de yardas, números gigantes
    PICTURE el anillo de % en cada prop, el termómetro de líneas y la tira de juegos del jugador
-   COLOUR azul marino profundo de fondo, blanco, azul eléctrico y dorado (los de Diego), color de cada equipo en franjas
+   COLOUR azul marino profundo de fondo, blanco, azul eléctrico y dorado , color de cada equipo en franjas
    TYPE Barlow Condensed 800 itálica para titulares y cifras + Barlow para texto
    LAYOUT laptop: barra con pestañas y franja de héroe con el número de semana; teléfono: barra inferior tipo app */
 :root{color-scheme:dark;--bg:#0a0e15;--p1:#121823;--p2:#1a2230;--line:#253043;--ink:#eef2f8;--mut:#8b97a8;--blue:#2f7bff;--cyan:#5fd4ff;--gold:#f5b83d;--green:#3ddc84;--purple:#a78bfa;--pink:#ff6b9a;--orange:#ff9f43;--acc:var(--blue);--box:#0f1f3d;--pill:#1e2735;--ok:#4ade80;--bad:#e53935;--cond:"Barlow Condensed","Oswald","Arial Narrow",system-ui,sans-serif;--mono:"DM Mono","JetBrains Mono",ui-monospace,monospace;--grad:linear-gradient(180deg,#5fd4ff,#2f7bff)}
@@ -679,7 +679,7 @@ function tdCard(r,i){const c=tdConf(r);const rv=r.edge!=null&&r.edge>.12;return 
  <div class="tdk"><div><small>${r.src&&r.src!=='Novibet'?esc(r.src):'Momio'}</small><b class="mn">${r.odds?r.odds.toFixed(2):'—'}</b></div><div><small>Pide</small><b>${r.pide!=null?pct(r.pide):'—'}</b></div><div><small>Prob.</small><b class="${r.pide!=null&&r.prob>r.pide?'hi':''}">${pct(r.prob)}</b></div><div><small>Valor</small>${c?`<span class="gr sm g${c}">${CONFW[c]}</span>`:'<b>—</b>'}${segTag(r.prob)}</div></div>
  ${rv?'<span class="rv">REVISAR · ventaja de '+Math.round(r.edge*100)+' pts</span>':''}
  <details class="mas"><summary>Más info</summary><ul class="ctx sm">${r.why.map(x=>`<li>${x}</li>`).join('')}</ul></details></article>`}
-// Orden de "Mejor valor" (Diego, 2 dic: que no salga #1 un momio de 8.5): primero los de ventaja dudosa al final,
+// Orden de "Mejor valor" (2 dic: que no salga #1 un momio de 8.5): primero los de ventaja dudosa al final,
 // luego por confianza (Alta > Media > Baja), luego los momios largos (>5.5) después de los cortos, y al final por ventaja.
 const CRK={F:-1,A:0,B:1,C:2};
 function tdSort(l,by){return [...l].sort(by==='edge'?(a,b)=>{const ra=a.edge>.12?1:0,rb=b.edge>.12?1:0;if(ra!==rb)return ra-rb;
@@ -785,7 +785,7 @@ function resBlock(a){const r=a&&a.resultados;if(!r||!(r.items||[]).length)return
   ${it.map(row).join('')}
   ${r.nota?`<p class="rsn">${esc(r.nota)}</p>`:''}${au.length?`<p class="rsn sm">Etiquetas automáticas: ${ag}-${au.length-ag} (${esc(au.map(x=>x.quien).join(', '))}). Venían de un error de lectura del momio que ya se corrigió.</p>`:''}</div>`}
 function resRec(id){const a=D.an&&D.an[id];const r=a&&a.resultados;if(!r)return '';const ap=(r.items||[]).filter(x=>(x.res==='G'||x.res==='P')&&x.origen!=='Etiqueta automática');const g=ap.filter(x=>x.res==='G').length;return ap.length?`<span class="pill resp">Picks ${g}-${ap.length-g}</span>`:''}
-/* ANÁLISIS: secciones con formato (10 dic, Diego: "¿por qué estos no tienen formato?") */
+/* ANÁLISIS: secciones con formato (10 dic, "¿por qué estos no tienen formato?") */
 const ANK=[[/l[ií]nea|movi/i,'Mercado','b'],[/baja|lesi|inactiv/i,'Bajas','r'],[/clima|estadio/i,'Clima','c'],[/simula/i,'Simulación','g'],[/entrenador|coach/i,'Coaches','y'],[/duelo|presi|defens/i,'Duelo','b'],[/cambi/i,'Novedad','y'],[/ataca|ataque|zona roja|carrera|pase/i,'Ataque','b']];
 function ansSec(x,i){const k=ANK.find(r=>r[1]&&r[0].test(x.t))||[0,'Clave','b'];
  const txt=String(x.p||'');const ps=txt.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡(*])/).filter(Boolean);
@@ -1063,7 +1063,7 @@ function gamePicks(id){
   if(g.nv||g.oa)Object.values(mk).forEach(b=>b.src=g.nv?'Novibet':g.oa);
   const ed=b=>{const o=oget(b.k)||b.dflt;return o?b.sim-1/o:-1};
   let sideB=mk.spH.sim>=mk.spA.sim?mk.spH:mk.spA, totB=mk.ov.sim>=mk.un.sim?mk.ov:mk.un;
-  // POSTURA ÚNICA (6 dic, Diego: coherencia y personalidad). Una sola dirección por partido (lado + total) que siguen
+  // POSTURA ÚNICA (6 dic, coherencia y personalidad). Una sola dirección por partido (lado + total) que siguen
   // Mis picks, props, Mejores picks, pastillas, retos (snap coh) y boleto prime. Orden: tesis de analisis.json >
   // props del veredicto a mano (el QB pesa doble) > simulación. "pasar" no cambia la dirección: solo quita la recomendación.
   const AN=D.an&&D.an[id], TZ=(AN&&AN.tesis)||{};const autoTxt=b=>`${b.side} ${b.line} (${pct(b.sim)} en simulación)`;
