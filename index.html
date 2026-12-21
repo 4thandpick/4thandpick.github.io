@@ -319,6 +319,18 @@ td a:hover{color:var(--gold)}
 .ans b,.ansl b{color:var(--ink)}.ansl b{background:rgba(47,123,255,.12);border-radius:5px;padding:0 4px}
 @media(max-width:760px){.ansc{display:none}.anst b{font-size:16px}.ansn{font-size:19px;min-width:24px}}
 
+.sgj{border:2px solid var(--green);background:linear-gradient(180deg,#10261c,#0f1a1c);border-radius:22px;padding:16px;margin-top:12px}.sgj.pa{border-color:#4b5a70;background:var(--p1)}
+.sgk{font:800 12px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--ac,var(--green))}.sgj.pa .sgk{color:var(--mut)}
+.sgl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 4px}.sgl b{font:800 30px/1 var(--cond);text-transform:uppercase;color:var(--ink)}.sgl span{font:700 20px var(--mono);color:var(--ink)}
+.sg p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#c9d3e2}.sg p b{color:var(--ink)}.sgm{font-size:13px!important;color:var(--mut)!important}
+.sgb{margin-top:12px}.sgb i{display:block;position:relative;height:10px;border-radius:6px;background:#1a2230}.sgb i u{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ac,var(--green))}.sgb i s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.sgb div{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font:700 12.5px var(--mono);color:var(--mut)}.sgb div b{color:var(--ink)}
+.sgg{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}@media(max-width:900px){.sgg{grid-template-columns:minmax(0,1fr)}}
+.sgc{background:var(--p1);border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:20px;padding:14px 16px}.sgc .sgk{display:flex;align-items:center;gap:8px;color:var(--ink)}.sgc h4{margin:10px 0 0;font:800 20px/1.1 var(--cond);text-transform:uppercase;color:var(--ink)}.sgc h4 span{font:700 16px var(--mono);margin-left:6px}
+.sgc ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.sgc li{font-size:14px;line-height:1.45;color:#c9d3e2}.sgc li>b{display:block;color:var(--ink);font-size:14.5px}.sgc li span b{color:var(--ink)}
+.sgw{border-top:1px solid var(--line);margin-top:12px;padding-top:2px}.sgw p{font-size:13.5px}
+.sgt{margin-top:12px;background:var(--p1);border:1px solid var(--line);border-radius:20px;padding:4px 16px}.sgt div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:2px 12px;padding:11px 0;border-top:1px solid var(--line);align-items:center}.sgt div:first-child{border-top:0}.sgt em{grid-row:span 2;font:800 13px/1 var(--cond);font-style:normal;text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:7px 0;border-radius:999px;background:#1a2230;color:var(--mut)}.sgt em.ok{background:rgba(61,220,132,.16);color:var(--green)}.sgt b{font-size:15px;color:var(--ink)}.sgt span{font-size:13.5px;line-height:1.4;color:#a9b5c6}
+#s-sala{--acc:var(--green)}
 .anf{margin:12px 0 0;font-size:12px;color:var(--mut);line-height:1.6}.anf a{color:var(--cyan)}.pill.an{background:rgba(47,123,255,.18);color:#8db7ff;margin-left:6px}
 .anc{display:flex;flex-direction:column;gap:8px;background:var(--p1);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:24px;padding:16px;text-decoration:none;color:inherit}.anc .ant{font-size:21px;margin:2px 0}.anc .gl{display:flex;gap:6px;align-items:center;font:700 14px var(--mono)}.anc .gl .mn{margin-left:auto;color:var(--mut);font-size:12px}.anc em{font-style:normal;color:var(--cyan);font:700 13px Manrope,system-ui,sans-serif}.anc .anvt span:first-child{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}.anc .anvt b{font-size:16px}
 #s-picks,#s-best{--acc:var(--green)}
@@ -793,6 +805,21 @@ function ansSec(x,i){const k=ANK.find(r=>r[1]&&r[0].test(x.t))||[0,'Clave','b'];
  const nums=txt.split('**').filter((t,j)=>j%2&&t.length<=22&&/\d/.test(t)).slice(0,2);
  const plain=txt.replace(/\*\*/g,'');const prev=plain.length>120?plain.slice(0,plain.lastIndexOf(' ',117))+'…':plain;
  return `<details class="ans ans-${k[2]}" ${i===0?'open':''}><summary><span class="ansn">${String(i+1).padStart(2,'0')}</span><span class="anst"><span class="ansk">${k[1]}</span><b>${esc(x.t)}</b><span class="ansp">${esc(prev)}</span></span>${nums.length?`<span class="ansc">${nums.map(n=>`<i>${esc(n)}</i>`).join('')}</span>`:''}</summary>${ps.length>1?`<ul class="ansl">${ps.map(t=>`<li>${md(t)}</li>`).join('')}</ul>`:`<p>${md(txt)}</p>`}</details>`}
+/* SALA DE GUERRA (21 dic): tres análisis a ciegas (local, visita, razones para no apostar) y un juez. Datos: analisis.json[id].sala */
+function sgBar(prob,momio){if(!prob||!momio)return '';const q=100/momio;return `<div class="sgb"><i><u style="width:${prob}%"></u><s style="left:${q}%"></s></i><div><span>Le da <b>${prob}%</b></span><span>El momio pide <b>${Math.round(q)}%</b></span></div></div>`}
+function salaSec(id){const a=D.an&&D.an[id],w=a&&a.sala;if(!w)return '';const g=D.games.find(x=>x.id===id)||{};const j=w.juez,si=j.dec==='apostar';
+  const R={local:[g.ht,'A favor de '+tname(g.ht)],visita:[g.a,'A favor de '+tname(g.a)],esceptico:['','Razones para no apostar']};
+  const ac=t=>t?`color-mix(in srgb,${esc(tcol(t))} 70%,#ffffff)`:'#8b97a8';
+  return `<section class="sec g sg" id="s-sala"><div class="wrap"><div class="sh">${IC.shield}<h2>Sala de guerra</h2></div>
+   <p class="sub">Tres analistas estudian el partido sin ver lo que dicen los otros. Un juez decide, y si no hay caso claro, se pasa. Leído ${esc(lt(w.at,1))}. ${esc(w.lineas||'')}</p>
+   <div class="sgj ${si?'':'pa'}"><span class="sgk">${si?'El juez decide: apostar':'El juez decide: pasar'}</span><div class="sgl"><b>${esc(si?j.pick:'Sin apuesta')}</b>${si&&j.momio?`<span>${(+j.momio).toFixed(2)}</span>`:''}${si?`<span class="gr sm ${confCls(j.conf)}" style="font:800 13px var(--cond)">${esc(j.conf)}</span>`:''}</div>
+    <p>${md(j.p)}</p>${j.contra?`<p><b>En contra:</b> ${md(j.contra)}</p>`:''}${si?sgBar(j.prob,j.momio):''}${j.min?`<p class="sgm">${esc(j.min)}</p>`:''}</div>
+   <div class="sgg">${w.analistas.map(x=>{const [t,n]=R[x.rol];return `<article class="sgc" style="--ac:${ac(t)}"><span class="sgk">${t?logo(t,'lg sm'):''}${esc(n)}</span><h4>${esc(x.apuesta||'No apostar')}${x.momio?`<span>${(+x.momio).toFixed(2)}</span>`:''}</h4>${sgBar(x.prob,x.momio)}
+     <ol>${x.args.map(q=>`<li><b>${esc(q.t)}</b><span>${md(q.p)}</span></li>`).join('')}</ol><div class="sgw"><p><b>Su punto débil:</b> ${md(x.debil)}</p><p><b>El juez:</b> ${md(x.juez)}</p></div></article>`}).join('')}</div>
+   <div class="sgt">${w.mercados.map(m=>`<div><em class="${m.ok?'ok':''}">${m.ok?'Va':'Se pasa'}</em><b>${esc(m.m)}</b><span>${esc(m.por)}</span></div>`).join('')}</div></div></section>`}
+/* Con sala de guerra, Mis picks muestra solo lo que aprobó el juez (postura única: nada automático en contra) */
+function salaPicks(id){const a=D.an&&D.an[id],w=a&&a.sala;if(!w)return '';const j=w.juez,si=j.dec==='apostar';
+  return `<section class="sec g sg" id="s-picks"><div class="wrap"><div class="sh">${IC.pick}<h2>Mis picks</h2></div><p class="sub">Solo lo que aprobó la sala de guerra.</p><div class="sgj ${si?'':'pa'}"><span class="sgk">${si?'Pick del partido':'Se pasa'}</span><div class="sgl"><b>${esc(si?j.pick:'Sin apuesta')}</b>${si&&j.momio?`<span>${(+j.momio).toFixed(2)}</span>`:''}${si?`<span class="gr sm ${confCls(j.conf)}" style="font:800 13px var(--cond)">${esc(j.conf)}</span>`:''}</div>${si?sgBar(j.prob,j.momio):''}${j.min?`<p class="sgm">${esc(j.min)}</p>`:''}</div></div></section>`}
 function anSec(id){const a=D.an&&D.an[id];if(!a)return '';
   return `<section class="sec g" id="s-analisis"><div class="wrap"><div class="sh">${IC.list}<h2>Análisis a fondo</h2></div>
    <div class="anh"><span class="pill">${esc(a.estado||'')}</span><span class="mn">Escrito ${esc(lt(a.at,1))}</span></div>
@@ -1122,7 +1149,7 @@ function viewPartido(id){
   const marg=thermoSim(sm.mL,sm.mC,i=>{const lo=sm.mE[i],c=i===0?-31:i===sm.mL.length-1?31:lo+1.5;return sideTeam===H?c>sp:c<sp},`Margen de ${H} (local)`);
   const tlo=[20,...Array.from({length:10},(_,i)=>27+i*5),72];
   const totT=thermoSim(sm.tL,sm.tC,i=>isOver?tlo[i]>tot:tlo[i]<tot,'Total de puntos');
-  const SECS=[...(alG(id).length?[['alertas','Alertas']]:[]),...(D.an&&D.an[id]?[['analisis','Análisis']]:[]),['picks','Picks'],...(D.an&&D.an[id]?[]:[['mercado','Mercado']]),['sim','Sims'],['td','TD'],['props','Props'],['estilos','Estilos'],...(D.co&&D.co.eq[A]?[['coach','Coaches']]:[]),['cruce','Cruce'],['apuestas','Apuestas']];
+  const SECS=[...(alG(id).length?[['alertas','Alertas']]:[]),...(D.an&&D.an[id]?[['analisis','Análisis']]:[]),...(D.an&&D.an[id]&&D.an[id].sala?[['sala','Sala']]:[]),['picks','Picks'],...(D.an&&D.an[id]?[]:[['mercado','Mercado']]),['sim','Sims'],['td','TD'],['props','Props'],['estilos','Estilos'],...(D.co&&D.co.eq[A]?[['coach','Coaches']]:[]),['cruce','Cruce'],['apuestas','Apuestas']];
   app.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs></svg>
   <section class="g gh"><div class="wrap">
    <a class="back" href="#partidos">← Partidos</a>
@@ -1132,11 +1159,11 @@ function viewPartido(id){
     <div class="mn c">${esc(g.stad)}${g.roof==='outdoors'?' · aire libre':' · techado'}</div>
     <div class="score"><small>Marcador proyectado</small><div><span>${A}</span><b>${Math.round(proj[0])}</b><i>–</i><b>${Math.round(proj[1])}</b><span>${H}</span></div><small class="mn">${H} gana ${pct(sm.winH)} · total ${f1(proj[0]+proj[1])}</small></div>
    </div></div></section>
-  ${alSec(id)}${anSec(id)}<section class="sec g" id="s-picks"><div class="wrap"><div class="sh">${IC.pick}<h2>Mis picks</h2></div><p class="thesis">${esc(thesis)}</p><p class="note">Borrador automático con datos de hoy. Se confirma el día del juego con inactivos, clima y las líneas de Novibet.</p>${g.chk?`<div class="vchk">⚠ <b>Línea por confirmar:</b> ${esc(g.chk)}. Revisa la línea en Novibet antes de apostar.</div>`:''}
+  ${alSec(id)}${anSec(id)}${salaSec(id)}${salaPicks(id)||`<section class="sec g" id="s-picks"><div class="wrap"><div class="sh">${IC.pick}<h2>Mis picks</h2></div><p class="thesis">${esc(thesis)}</p><p class="note">Borrador automático con datos de hoy. Se confirma el día del juego con inactivos, clima y las líneas de Novibet.</p>${g.chk?`<div class="vchk">⚠ <b>Línea por confirmar:</b> ${esc(g.chk)}. Revisa la línea en Novibet antes de apostar.</div>`:''}
    <div class="sh2"><h3>Líneas principales</h3><span>Hándicap y total, del mejor al peor</span></div>
    <div class="pk">${sortBets([sideB,totB]).map(betBox).join('')}</div>
    ${pick2.length?`<div class="sh2"><h3>Props del partido</h3><span>Jugadores que van con la tesis</span></div><div class="pk">${sortBets(pick2.map(propBet)).map(betBox).join('')}</div>`:''}
-   <div class="sh" style="margin-top:26px">${IC.star}<h3>Pick de diversión (más de 3.50)</h3></div><div class="pk">${betBox(fun)}</div></div></section>
+   <div class="sh" style="margin-top:26px">${IC.star}<h3>Pick de diversión (más de 3.50)</h3></div><div class="pk">${betBox(fun)}</div></div></section>`}
   ${tdSec(id)}<section class="sec g" id="s-mercado"><div class="wrap"><div class="sh">${IC.chart}<h2>Mercado vs simulación</h2></div>
    <div class="mkt"><span></span><span class="h">Ganador</span><span class="h">Hándicap</span><span class="h">Total</span>
    ${[[A,mk.mlA,mk.spA,mk.ov,'O'],[H,mk.mlH,mk.spH,mk.un,'U']].map(([tm,a,b,c,ou])=>`<span class="mtm">${logo(tm,'lg sm')}${badge(tm,'sm')}</span>${[a,b,c].map((x,j)=>{const o=oget(x.k)||x.dflt;return `<div><div class="ob"><small>${j===0?'Gana':j===1?x.line:(ou==='O'?'O ':'U ')+fmtLine(tot)}</small><b>${mx(o)}</b></div><em>${pct(x.sim)}</em></div>`}).join('')}`).join('')}</div>
