@@ -841,6 +841,7 @@ function verBox(){const V=D.ver;if(!V)return ''; /* 23 dic: avisos y bloqueos so
   return `<details class="ver vok"><summary>Datos revisados el ${esc(lt(V.at,1))}. Ver de dónde salen</summary>
   <div class="vin"><ul>${V.fuentes.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul><h4>Lo que se comprobó</h4><ul>${V.ok.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`}
 const srcOf=nv=>nv&&nv[3]?nv[3]:'Novibet';
+// 24 dic (): las props automáticas NO llevan etiqueta de valor (sem 13-15: 687 con valor, pegaron 46%). Solo el análisis marca picks. El nivel se sigue guardando interno en predicciones.csv.
 const tdConf=r=>r.pide==null?null:conf(r.prob,r.pide);
 function tdCard(r,i){const c=tdConf(r);const rv=r.edge!=null&&r.edge>.12;return `<article class="cd tdc" data-td="${esc(r.p.id)}" style="--tc:${esc(tcol(r.p.t))}">
  <div class="tdh">${face(r.p,'fc md')}<div><a href="#jugador-${esc(r.p.id)}">${esc(r.p.n)} ›</a><small>${r.p.p} · ${logo(r.p.t,'lg xs')}${r.p.t} ${r.op.home?'vs':'@'} ${r.op.o}</small></div>${i!=null?`<b class="rkn">#${i+1}</b>`:''}</div>
