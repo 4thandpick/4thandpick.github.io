@@ -56,13 +56,34 @@ function css(){if(document.getElementById('nv-css'))return;const s=document.crea
 .nv-bt2{background:var(--r);color:#fff;border:0;border-radius:999px;font:800 18px var(--cond);padding:13px 20px;cursor:pointer}.nv-bt2:disabled{background:var(--p2);color:var(--mut);cursor:default}
 .nv-pb{margin-top:14px;padding:13px 15px;border-radius:16px;background:var(--p2);font-size:15px;line-height:1.5}.nv-pb b{color:var(--o)}
 .nv-rt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
-.nv-rt>.nv-box:last-child:nth-child(odd){grid-column:1/-1}.nv-rt h3{font-size:27px}.nv-rt .d{color:var(--mut);font-size:15px;margin:6px 0 12px}
-.nv-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.nv-k div{background:var(--p2);border-radius:14px;padding:10px;text-align:center}.nv-k b{display:block;font:800 25px var(--cond)}.nv-k small{color:var(--mut);font-size:12.5px}
-.nv-st{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:11px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.nv-st i{width:28px;height:28px;border-radius:9px;background:var(--k);display:grid;place-items:center;font:800 16px var(--cond);color:#fff}.nv-st b{font:800 19px var(--cond)}.nv-st small{display:block;color:var(--mut);font-size:13px}.nv-st .o{text-align:right;font:800 21px var(--cond)}.nv-st .o small{font:600 12.5px Manrope,system-ui,sans-serif}
+@media(min-width:960px){.nv-rt>.tk:last-child:nth-child(odd){grid-column:1/-1}.nv-rt>.tk:last-child:nth-child(odd) .tk-l{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.nv-rt>.tk:last-child:nth-child(odd) .tk-r:nth-last-child(2){border-bottom:0}}.nv-rt h3{font-size:27px}.nv-rt .d{color:var(--mut);font-size:15px;margin:6px 0 12px}
+.tk{--n:18px;position:relative;background:var(--p1);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tk-c{display:flex;height:132px;background:#10231c}
+.tk-c>div{position:relative;flex:1;min-width:0;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 88%,#fff),color-mix(in srgb,var(--k) 60%,#06110d));clip-path:polygon(var(--i,14px) 0,100% 0,calc(100% - var(--f,14px)) 100%,0 100%);margin-left:-11px}
+.tk-c>div:first-child{--i:0px;margin-left:0}.tk-c>div:last-child{--f:0px}
+.tk-c .f{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:118px;width:auto;max-width:none;filter:drop-shadow(0 4px 8px #0007)}
+.tk-c .l{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(74px,72%);height:auto;filter:drop-shadow(0 3px 8px #0008)}
+.tk-c .b{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:22px;height:22px;object-fit:contain;opacity:.95}
+.tk-c .n36{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;font:800 38px/.9 var(--cond);text-shadow:0 2px 8px #0008}.tk-c .n36 small{display:block;font:800 14px var(--cond);margin-bottom:3px}
+.tk-h{padding:16px 18px 14px}.tk-h .d{color:var(--mut);font-size:15px;line-height:1.45;margin:7px 0 0}
+.tk-m{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:14px}
+.tk-m .p b{display:block;font:800 46px/.9 var(--cond);color:var(--o)}.tk-m small{color:var(--mut);font-size:13.5px}
+.tk-m .q{text-align:right;font:800 22px/1.1 var(--cond)}.tk-m .q small{display:block;font:500 13.5px Manrope,system-ui,sans-serif}
+.tk-cut{position:relative;height:0;border-top:2px dashed #ffffff3a;margin:0 16px;border-radius:0!important}.tk-cut::before,.tk-cut::after{content:"";position:absolute;top:calc(var(--n)/-2 - 1px);width:var(--n);height:var(--n);border-radius:50%!important;background:var(--bg)}.tk-cut::before{left:calc(-16px - var(--n)/2)}.tk-cut::after{right:calc(-16px - var(--n)/2)}
+.tk-l{padding:4px 18px 10px;flex:1}
+.tk-r{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.tk-r:last-child{border-bottom:0}
+.tk-i{position:relative;width:58px;height:58px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 90%,#fff),color-mix(in srgb,var(--k) 62%,#06110d))}
+.tk-i .f{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:54px;width:auto;max-width:none}.tk-i .l{position:absolute;inset:9px;width:40px;height:40px;object-fit:contain}
+.tk-i .l.a{inset:5px auto auto 5px;width:27px;height:27px}.tk-i .l.h{inset:auto 5px 5px auto;width:27px;height:27px}
+.tk-r b{display:block;font:800 20px/1.1 var(--cond)}.tk-r .s{display:block;font-size:14.5px;line-height:1.35;margin-top:2px}.tk-r .w{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.tk-r .o{text-align:right;font:800 23px/1 var(--cond)}.tk-r .o small{display:block;margin-top:4px;font:600 12.5px Manrope,system-ui,sans-serif;color:var(--mut)}
+.tk-ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
+a.tk{text-decoration:none;color:inherit}a.tk .tk-c{height:96px}a.tk .tk-c .f{height:86px}a.tk .tk-c .n36{font-size:27px}a.tk .tk-c .n36 small{font-size:12px}a.tk .tk-c .l{width:min(52px,72%)}a.tk .tk-c .b{width:18px;height:18px;top:6px}
+a.tk .tk-h{padding:12px 14px 14px}a.tk h3{font-size:23px}a.tk .tk-m{margin-top:8px}a.tk .tk-m .p b{font-size:32px}a.tk .tk-m .q{font-size:18px}a.tk .tk-m{gap:8px}a.tk .tk-m small{font-size:12px;white-space:nowrap}
 .nv-tg{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;color:#0a0e15;margin-top:3px}
 .nv-fin{color:var(--mut);font-size:13.5px;margin:22px 0 0;max-width:70ch}
 .nv-gb a.full{grid-column:1/-1}
-@media(max-width:480px){.nv-bt h2{font-size:30px}.nv-mini{gap:6px}.nv-mini div{font-size:11.5px;padding:8px 2px}.nv-lg{width:22px;height:22px}}
+@media(max-width:480px){.tk-c{height:112px}.tk-c .f{height:99px}.tk-c .n36{font-size:29px}.tk-c .n36 small{font-size:12px}.tk-h,.tk-l{padding-left:14px;padding-right:14px}.nv-bt h2{font-size:30px}.nv-mini{gap:6px}.nv-mini div{font-size:11.5px;padding:8px 2px}.nv-lg{width:22px;height:22px}}
 @media(prefers-reduced-motion:reduce){.nv-luces i{animation:none}}`;document.head.appendChild(s)}
 const prox=()=>N.juegos.find(j=>!fin(j)&&Date.now()<T(j)+4*36e5);
 function home(img){IMG=img||IMG;setTimeout(fillHome,0);return '<section class="g xmas" id="s-nav"><div class="wrap" id="nv-home"></div></section>'}
@@ -84,21 +105,32 @@ function regalo(j){const ap=st.get('modo','ver')==='apostar',f=fin(j),l=live[j.g
   :`<p><b>El duelo que lo decide</b>${esc(j.duelo)}</p><p><b>El dato</b>${esc(j.dato)}</p>`}
   <a href="#partido-${esc(j.gid)}">${ap?'Leer el análisis completo':'Ver más del partido'} →</a></div></article>`}
 const EST={vivo:['Vivo','#efbf4f'],completo:['¡Completado!','#3ddc84'],caido:['Se cayó','#ff5a6a']},RES={G:['Ganado','#3ddc84'],P:['Perdido','#ff5a6a'],E:['Empate','#f5b83d']};
-function boleto(x,tit,desc,rodar){const e=EST[x.estado];let c=1;return `<div class="nv-box"><div class="nv-bt"><h3>${tit}</h3><span class="nv-tg" style="background:${e[1]}">${e[0]}</span></div><p class="d">${desc}</p>
- <div class="nv-k"><div><b>${x.cuota.toFixed(2)}</b><small>cuota</small></div><div><b>${x.prob==null?'—':pct(x.prob)}</b><small>probabilidad</small></div><div><b>$${Math.round(100*x.cuota).toLocaleString('es-MX')}</b><small>con $100</small></div></div>
- ${x.pasos.map((p,i)=>{const j=N.juegos.find(y=>y.gid===p.gid);if(p.res!=='E')c*=p.momio;const r=RES[p.res],cor=Date.now()>=T(j);return `<div class="nv-st" style="--k:${i%2?'#2a8f58':'#c22f40'}"><i>${i+1}</i><div><b>${esc(p.pick)}</b><small>${esc(j.a)} @ ${esc(j.h)} · ${esc(corto(j))}</small>${r?`<span class="nv-tg" style="background:${r[1]}">${r[0]}</span>`:cor?'<span class="nv-tg" style="background:#5fd4ff">En juego</span>':p.fijo?'<span class="nv-tg" style="background:#3ddc84">Final</span>':'<span class="nv-tg" style="background:#8b97a8">Provisional</span>'}</div><div class="o">${(+p.momio).toFixed(2)}<small>${rodar?`$100 → $${Math.round(100*c)}`:pct(p.p)}</small></div></div>`}).join('')}</div>`}
-const BOL=[['escalera','Escalera navideña','Un pick por partido: tres ganadores y un anotador. Lo que ganas en uno pasa completo al siguiente; si uno falla, se cae.',1],
- ['trineo','El trineo','El soñador mixto: el mejor pick de cada partido, sea total, anotador o prop.',0],
- ['td','TD navideño','Un anotador por partido. En Houston contra Philadelphia no metimos a nadie: ninguno pasa de 34% de anotar.',0],
- ['props','Props navideñas','Las tres props que pasaron el análisis. En Green Bay contra Chicago el viento no nos dejó ninguna.',0],
- ['sonador','Soñador navideño','Todos los picks de los cuatro análisis en un solo boleto. Lleva varios del mismo partido, así que Novibet puede pagar distinto.',0]];
+/* BOLETO con fotos (23 dic, Diego: "que se vea bonito, ponle las imágenes de los jugadores o mínimo del equipo"): franja con cada selección,
+   ganancia grande, corte de boleto y una fila por pick. Jugador = foto; ganador = escudo; total = los dos escudos. */
+const juego=p=>N.juegos.find(y=>y.gid===p.gid),col=(p,j)=>j.color[p.t===j.a?0:1];
+const fondo=(p,j)=>p.t?`--k:${esc(col(p,j))}`:`background:linear-gradient(112deg,${esc(j.color[0])} 49.5%,${esc(j.color[1])} 50.5%)`;
+const foto=p=>`<img class="f" src="hd/${esc(p.foto)}.webp" alt="" loading="lazy" onerror="this.remove()">`;
+const texto=p=>p.jugador?[p.jugador,p.mercado==='td'?'Anota touchdown':p.pick.replace(/^[^:]+: /,'')]:p.mercado==='ml'?[p.pick,'Ganador del partido']:[p.pick,'Entre los dos equipos'];
+function franja(x,n){const v=[...x.pasos].sort((a,b)=>!!b.foto-!!a.foto).slice(0,n||5);const o=x.pasos.filter(p=>v.includes(p));
+ return `<div class="tk-c" aria-hidden="true">${o.map(p=>{const j=juego(p);return `<div style="${fondo(p,j)}">${p.foto?logo(p.t,'b')+foto(p):p.t?logo(p.t,'l'):`<span class="n36"><small>${esc(p.lado)} de</small>${esc(p.linea)}</span>`}</div>`}).join('')}</div>`}
+const paga=x=>`<div class="tk-m"><div class="p"><small>Con $100 cobras</small><b>$${Math.round(100*x.cuota).toLocaleString('es-MX')}</b></div><div class="q">${x.prob==null?'':`${pct(x.prob)}<small>de que salga</small>`}</div></div>`;
+function boleto(x,tit,desc,rodar){const e=EST[x.estado];let c=1;return `<article class="tk">${franja(x)}<div class="tk-h"><div class="nv-bt"><h3>${tit}</h3>${x.estado==='vivo'?'':`<span class="nv-tg" style="background:${e[1]}">${e[0]}</span>`}</div><p class="d">${desc}</p>${paga(x)}</div><div class="tk-cut"></div>
+ <div class="tk-l">${x.pasos.map(p=>{const j=juego(p);if(p.res!=='E')c*=p.momio;const r=RES[p.res],cor=Date.now()>=T(j),[a,b]=texto(p);
+  const est=r||(cor?['En juego','#5fd4ff']:p.fijo?['Final','#3ddc84']:null);
+  return `<div class="tk-r"><div class="tk-i" style="${fondo(p,j)}">${p.foto?foto(p):p.t?logo(p.t,'l'):logo(j.a,'l a')+logo(j.h,'l h')}</div><div><b>${esc(a)}</b><span class="s">${esc(b)}</span><span class="w">${NOM[j.a]} en ${NOM[j.h]}, ${esc(corto(j))}</span>${est?`<span class="nv-tg" style="background:${est[1]}">${est[0]}</span>`:''}</div><div class="o">${(+p.momio).toFixed(2)}<small>${rodar?`llevas $${Math.round(100*c).toLocaleString('es-MX')}`:pct(p.p)}</small></div></div>`}).join('')}</div></article>`}
+const mini=()=>`<div class="tk-ps">${BOL.filter(b=>N[b[0]]).map(b=>{const x=N[b[0]],e=EST[x.estado];return `<a class="tk" href="#retos">${franja(x,4)}<div class="tk-h"><div class="nv-bt"><h3>${b[1]}</h3>${x.estado==='vivo'?'':`<span class="nv-tg" style="background:${e[1]}">${e[0]}</span>`}</div>${paga(x)}</div></a>`}).join('')}</div>`;
+const BOL=[['escalera','Escalera navideña','Derecha tras derecha: lo que cobras en una lo metes completo a la siguiente. Si una falla, se cae.',1],
+ ['trineo','El trineo','Uno por partido: una prop, un ganador, un anotador y otra prop.',0],
+ ['td','TD navideño','Tres anotadores. En Houston contra Philadelphia no metimos a nadie: ninguno pasa de 34%.',0],
+ ['props','Props navideñas','Las tres props que pasaron el análisis. En Chicago el viento no nos dejó ninguna.',0],
+ ['sonador','Soñador navideño','Ocho picks desde 1.50 que cuentan la misma historia. Lleva varios del mismo partido, así que Novibet puede pagar distinto.',0]];
 function boletos(){return `<div class="nv-rt">${BOL.filter(b=>N[b[0]]).map(b=>boleto(N[b[0]],b[1],b[2],b[3])).join('')}</div>
- <p class="nv-fin">Momios de Novibet${N.nvAt?` leídos el ${esc(N.nvAt.slice(8,10)+"/"+N.nvAt.slice(5,7)+" a las "+N.nvAt.slice(11))} (hora de Tijuana)`:''}; pueden cambiar. Provisional quiere decir que se confirma el día del partido con los inactivos y el clima. La probabilidad supone que un resultado no afecta a otro. Lo más probable es que ninguno se complete: juega solo lo que gastarías en la cena. +18.</p>`}
+ <p class="nv-fin">Momios de Novibet${N.nvAt?` leídos el ${esc(N.nvAt.slice(8,10)+"/"+N.nvAt.slice(5,7)+" a las "+N.nvAt.slice(11))} (hora de Tijuana)`:''}; pueden cambiar. Los picks se confirman el día de cada partido con los inactivos y el clima. La probabilidad supone que un resultado no afecta a otro. Lo más probable es que ninguno se complete: juega solo lo que gastarías en la cena. +18.</p>`}
 function retos(){return `<div class="nv-h"><h2>Retos navideños</h2></div><p class="nv-sub">Cinco boletos, solo con picks que salen del análisis de cada partido.</p>${boletos()}`}
 /* Sección Retos (23 dic, Diego: "quita este por ahora y pon los de navidad"): hasta retos_hasta, #retos e Inicio muestran estos; luego vuelven los de la semana */
 const conRetos=()=>N&&N.retos_hasta&&Date.now()<new Date(N.retos_hasta).getTime();
 function enRetos(img){IMG=img||IMG;css();return `<div class="xmas"><p class="nv-sub">Cinco boletos con los partidos del 24 y 25, solo con picks que salen del análisis. Los retos de la semana vuelven el sábado 26.</p>${boletos()}</div>`}
-const tarjetas=()=>BOL.filter(b=>N[b[0]]).map(b=>[b[1],N[b[0]]]);
+const tarjetas=img=>{if(img&&img.t&&Object.keys(img.t).length)IMG=img;css();return `<div class="xmas">${mini()}</div>`};
 function pinta(){const m=document.getElementById('nv-main');if(!m)return;const ap=st.get('modo','ver')==='apostar';
  const qn=`<div class="nv-h"><h2>Tu quiniela contra PICKBOT</h2></div><p class="nv-sub">Sin dinero y sin saber de fútbol americano. Cada partido se cierra cuando arranca y tus respuestas se guardan en este teléfono.</p><div class="nv-box" id="nv-q">${quiniela()}</div>`;
  const js=`<div class="nv-h"><h2>Los cuatro regalos</h2></div><p class="nv-sub">${ap?'Un pick por partido, con el análisis completo a un toque.':'Qué se juega cada equipo y el duelo que decide el partido.'}</p><div class="nv-gs">${N.juegos.map(regalo).join('')}</div>`;
