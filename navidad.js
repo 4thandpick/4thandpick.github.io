@@ -21,7 +21,7 @@ function css(){if(document.getElementById('nv-css'))return;const s=document.crea
 .nv-luces{display:flex;justify-content:space-between;height:16px;border-top:2px solid #2b3a50;padding:0 6px;overflow:hidden}
 .nv-luces i{width:8px;height:12px;border-radius:3px 3px 6px 6px;background:var(--c);box-shadow:0 0 10px var(--c);animation:nvl 1.4s var(--d) infinite alternate ease-in-out}
 @keyframes nvl{from{opacity:1}to{opacity:.35}}
-.nv-ban{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(120deg,#5c1220,#17273a 48%,#0f4a31);border:1px solid #ffffff22;border-radius:24px;overflow:hidden;margin-top:16px}
+.nv-ban{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(120deg,#5c1220,#1c2b2a 48%,#0f4a31);border:1px solid #ffffff22;border-radius:24px;overflow:hidden;margin-top:16px}
 .nv-bi{padding:14px 18px 18px}.nv-bt{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .xmas h1,.xmas h2,.xmas h3{font-family:var(--cond);font-weight:800;letter-spacing:.01em;margin:0;line-height:1;text-wrap:balance}
 .nv-bt h2{font-size:34px}.xmas .nv-cta{background:#fff;color:#12202f;text-transform:none;letter-spacing:0;font:800 17px var(--cond);padding:10px 16px;border-radius:999px;white-space:nowrap}
@@ -29,7 +29,7 @@ function css(){if(document.getElementById('nv-css'))return;const s=document.crea
 .nv-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .nv-mini div{background:#0a0e1580;border-radius:14px;padding:9px 6px;text-align:center;font-size:12.5px;color:#dbe4ef}.nv-mini span{display:flex;justify-content:center;gap:5px;margin-bottom:4px}
 .nv-lg{width:26px;height:26px;object-fit:contain}.nv-xl{width:54px;height:54px;object-fit:contain}
-.nv-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#6a1424,#152338 46%,#0f5236);padding-bottom:26px}
+.nv-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#6a1424,#1c2b2a 46%,#0f5236);padding-bottom:26px}
 .nv-hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.nv-hero .wrap{position:relative}
 .nv-hero h1{font-size:clamp(46px,11vw,84px);margin-top:22px}.nv-hero p{font-size:17px;color:#e4ebf4;max-width:56ch;margin:10px 0 0}
 .nv-cd{display:flex;gap:8px;align-items:flex-end;margin-top:18px;flex-wrap:wrap}.nv-cd b{font:800 34px var(--cond);background:#0a0e1599;border-radius:14px;padding:8px 12px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}.nv-cd b small{display:block;font:600 12px Manrope,system-ui,sans-serif;color:#c3cfdd}
@@ -45,7 +45,7 @@ function css(){if(document.getElementById('nv-css'))return;const s=document.crea
 .nv-gt time{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:700}.nv-gt time::first-letter{text-transform:uppercase}
 .nv-gb{padding:16px 18px 18px;display:grid;gap:12px;flex:1;align-content:start}.nv-gb p{margin:0;font-size:15.5px;line-height:1.45}.nv-gb p b{display:block;font:800 17px var(--cond);color:var(--o)}
 .nv-gb details{background:var(--p2);border-radius:14px;padding:11px 14px;font-size:15px}.nv-gb summary{cursor:pointer;font-weight:700}.nv-gb details p{margin-top:6px}
-.nv-pk{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--box);border:1px solid var(--blue);border-radius:16px;padding:12px 14px}.nv-pk b{font:800 20px var(--cond)}.nv-pk small{display:block;color:var(--mut);font-size:13px}.nv-pk .o{font:800 25px var(--cond)}
+.nv-pk{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--p2);border:1px solid var(--blue);border-radius:16px;padding:12px 14px}.nv-pk b{font:800 20px var(--cond)}.nv-pk small{display:block;color:var(--mut);font-size:13px}.nv-pk .o{font:800 25px var(--cond)}
 .nv-gb a{color:var(--cyan);font-weight:700;text-decoration:none;align-self:end;padding:6px 0}
 .nv-box{background:var(--p1);border:1px solid var(--line);border-radius:24px;padding:16px}
 .nv-q{display:grid;gap:10px}.nv-qr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
@@ -83,7 +83,7 @@ function regalo(j){const ap=st.get('modo','ver')==='apostar',f=fin(j),l=live[j.g
  <div class="nv-gb"><p><b>Qué está en juego</b>${esc(j.queda)}</p>${ap?(j.mejor?`<div class="nv-pk"><div><small>Mejor pick · confianza ${esc(j.mejor.conf)}</small><b>${esc(j.mejor.pick)}</b></div><span class="o">${(+j.mejor.momio).toFixed(2)}</span></div>`:'')
   :`<p><b>El duelo que lo decide</b>${esc(j.duelo)}</p><p><b>El dato</b>${esc(j.dato)}</p>`}
   <a href="#partido-${esc(j.gid)}">${ap?'Leer el análisis completo':'Ver más del partido'} →</a></div></article>`}
-const EST={vivo:['Vivo','#5fd4ff'],completo:['¡Completado!','#3ddc84'],caido:['Se cayó','#ff5a6a']},RES={G:['Ganado','#3ddc84'],P:['Perdido','#ff5a6a'],E:['Empate','#f5b83d']};
+const EST={vivo:['Vivo','#efbf4f'],completo:['¡Completado!','#3ddc84'],caido:['Se cayó','#ff5a6a']},RES={G:['Ganado','#3ddc84'],P:['Perdido','#ff5a6a'],E:['Empate','#f5b83d']};
 function boleto(x,tit,desc,rodar){const e=EST[x.estado];let c=1;return `<div class="nv-box"><div class="nv-bt"><h3>${tit}</h3><span class="nv-tg" style="background:${e[1]}">${e[0]}</span></div><p class="d">${desc}</p>
  <div class="nv-k"><div><b>${x.cuota.toFixed(2)}</b><small>cuota</small></div><div><b>${x.prob==null?'—':pct(x.prob)}</b><small>probabilidad</small></div><div><b>$${Math.round(100*x.cuota).toLocaleString('es-MX')}</b><small>con $100</small></div></div>
  ${x.pasos.map((p,i)=>{const j=N.juegos.find(y=>y.gid===p.gid);if(p.res!=='E')c*=p.momio;const r=RES[p.res],cor=Date.now()>=T(j);return `<div class="nv-st" style="--k:${i%2?'#2a8f58':'#c22f40'}"><i>${i+1}</i><div><b>${esc(p.pick)}</b><small>${esc(j.a)} @ ${esc(j.h)} · ${esc(corto(j))}</small>${r?`<span class="nv-tg" style="background:${r[1]}">${r[0]}</span>`:cor?'<span class="nv-tg" style="background:#5fd4ff">En juego</span>':p.fijo?'<span class="nv-tg" style="background:#3ddc84">Final</span>':'<span class="nv-tg" style="background:#8b97a8">Provisional</span>'}</div><div class="o">${(+p.momio).toFixed(2)}<small>${rodar?`$100 → $${Math.round(100*c)}`:pct(p.p)}</small></div></div>`}).join('')}</div>`}

@@ -101,55 +101,55 @@ function corrHTML(R,legs){if(!R.ok||!R.pairs||!R.pairs.length)return '';const I=
  return `<h3>Ayuda / estorba</h3>${rows||'<p class="pq-note">Las selecciones del mismo partido casi no se afectan entre sí.</p>'}${neg?'<p class="pq-note">⚠ Hay selecciones que se pelean: pagas por dos cosas que difícilmente pegan juntas. Considera quitar una.</p>':''}${pos?'<p class="pq-note">Las que se ayudan suben la probabilidad del boleto, pero Novibet suele bloquear o bajar la cuota de combinadas así.</p>':''}`}
 // ---------- UI ----------
 const css=`
-#pq-fab{position:fixed;right:16px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--blue,#2f7bff);color:#fff;border:0;border-radius:999px;padding:11px 16px 11px 13px;font:800 15px var(--cond,"Barlow Condensed",sans-serif);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer}
-#pq-fab b{background:#0a0e15;color:#5fd4ff;border-radius:999px;padding:2px 9px;font:500 13px var(--mono,monospace)}
+#pq-fab{position:fixed;right:16px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:11px 16px 11px 13px;font:800 15px var(--cond,"Barlow Condensed",sans-serif);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer}
+#pq-fab b{background:#0c1613;color:var(--fd);border-radius:999px;padding:2px 9px;font:500 13px var(--mono,monospace)}
 #pq-fab svg{width:20px;height:20px}
 @media(max-width:760px){#pq-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:12px}}
-.pq-add{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#5fd4ff;border:1px solid #2f7bff;border-radius:999px;padding:7px 14px;font:700 12px Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.pq-add.on{background:#2f7bff;color:#fff}
+.pq-add{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--fd);border:1px solid var(--blue);border-radius:999px;padding:7px 14px;font:700 12px Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.pq-add.on{background:var(--blue);color:#fff}
 .cd .pq-add{margin:0 14px 14px}
 #pq-bg{position:fixed;inset:0;background:rgba(5,8,12,.6);z-index:40}
-#pq{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:41;background:#0d121b;border-left:1px solid var(--line,#253043);display:flex;flex-direction:column;color:var(--ink,#eef2f8)}
-@media(max-width:760px){#pq{top:auto;left:0;width:100vw;height:92vh;border-left:0;border-top:1px solid var(--line,#253043);border-radius:22px 22px 0 0}}
-#pq header{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid var(--line,#253043)}
+#pq{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:41;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;color:var(--ink,#eef2f8)}
+@media(max-width:760px){#pq{top:auto;left:0;width:100vw;height:92vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0}}
+#pq header{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid var(--line)}
 #pq header h2{font:800 26px var(--cond,"Barlow Condensed",sans-serif);text-transform:uppercase;margin:0;letter-spacing:.01em}
-#pq header small{display:block;color:var(--mut,#8b97a8);font:500 12px Manrope,system-ui,sans-serif;text-transform:none}
-#pq .x{background:#1e2735;color:#eef2f8;border:0;border-radius:999px;width:36px;height:36px;font-size:20px;cursor:pointer}
+#pq header small{display:block;color:var(--mut);font:500 12px Manrope,system-ui,sans-serif;text-transform:none}
+#pq .x{background:var(--pill);color:#eef2f8;border:0;border-radius:999px;width:36px;height:36px;font-size:20px;cursor:pointer}
 #pq .bd{overflow-y:auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
 #pq h3{font:800 18px var(--cond,"Barlow Condensed",sans-serif);text-transform:uppercase;margin:4px 0 0;letter-spacing:.02em;color:#c9d3e2}
-.pq-leg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#121823;border:1px solid #253043;border-left:4px solid var(--tc,#2f7bff);border-radius:16px;padding:10px 10px 10px 12px}
+.pq-leg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--p1);border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:16px;padding:10px 10px 10px 12px}
 .pq-leg .t{font:700 15px Manrope,system-ui,sans-serif;line-height:1.25}
-.pq-leg .s{color:#8b97a8;font:500 12px Manrope,system-ui,sans-serif;margin-top:2px}
+.pq-leg .s{color:var(--mut);font:500 12px Manrope,system-ui,sans-serif;margin-top:2px}
 .pq-leg .w{color:#ff9f43;font:700 12px Manrope,system-ui,sans-serif;margin-top:3px}
-.pq-leg .pr{font:500 13px var(--mono,monospace);color:#5fd4ff;text-align:right;white-space:nowrap}
-.pq-leg input{width:66px;background:#0f1f3d;color:#eef2f8;border:1px solid #2f7bff;border-radius:10px;padding:7px 6px;font:500 14px var(--mono,monospace);text-align:center}
-.pq-leg .rm{background:none;border:0;color:#8b97a8;font-size:20px;cursor:pointer;padding:0 2px}
+.pq-leg .pr{font:500 13px var(--mono,monospace);color:var(--fd);text-align:right;white-space:nowrap}
+.pq-leg input{width:66px;background:var(--box);color:#eef2f8;border:1px solid var(--blue);border-radius:10px;padding:7px 6px;font:500 14px var(--mono,monospace);text-align:center}
+.pq-leg .rm{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;padding:0 2px}
 .pq-sg{font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a78bfa;margin:2px 0 -6px 2px}
-.pq-empty{background:#121823;border:1px dashed #253043;border-radius:16px;padding:16px;color:#8b97a8;font:500 14px Manrope,system-ui,sans-serif}
-.pq-sum{background:#0f1f3d;border:2px solid #2f7bff;border-radius:20px;padding:14px;display:grid;gap:12px}
+.pq-empty{background:var(--p1);border:1px dashed var(--line);border-radius:16px;padding:16px;color:var(--mut);font:500 14px Manrope,system-ui,sans-serif}
+.pq-sum{background:var(--box);border:2px solid var(--blue);border-radius:20px;padding:14px;display:grid;gap:12px}
 .pq-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pq-kp>div{background:#0a0e15;border-radius:14px;padding:8px 6px;text-align:center}
-.pq-kp small{display:block;color:#8b97a8;font:600 11px Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.pq-kp>div{background:#0c1613;border-radius:14px;padding:8px 6px;text-align:center}
+.pq-kp small{display:block;color:var(--mut);font:600 11px Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
 .pq-kp b{font:800 24px var(--cond,"Barlow Condensed",sans-serif)}
 .pq-kp b.hi{color:#3ddc84}.pq-kp b.lo{color:#ff6b9a}
 .pq-st{display:flex;align-items:center;gap:10px;font:600 14px Manrope,system-ui,sans-serif}
-.pq-st input{width:110px;background:#0a0e15;color:#eef2f8;border:1px solid #253043;border-radius:12px;padding:9px 10px;font:500 16px var(--mono,monospace)}
+.pq-st input{width:110px;background:#0c1613;color:#eef2f8;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font:500 16px var(--mono,monospace)}
 .pq-txt{color:#c9d3e2;font:500 13.5px/1.5 Manrope,system-ui,sans-serif;margin:0}
 .pq-txt b{color:#eef2f8}
 .pq-co{display:grid;gap:6px}
-.pq-co div{display:flex;justify-content:space-between;gap:10px;background:#121823;border-radius:12px;padding:9px 12px;font:500 13.5px Manrope,system-ui,sans-serif}
+.pq-co div{display:flex;justify-content:space-between;gap:10px;background:var(--p1);border-radius:12px;padding:9px 12px;font:500 13.5px Manrope,system-ui,sans-serif}
 .pq-co div b{font:500 14px var(--mono,monospace);color:#3ddc84;white-space:nowrap}
 .pq-row{display:flex;flex-wrap:wrap;gap:8px}
-.pq-btn{background:#1e2735;color:#eef2f8;border:1px solid #253043;border-radius:999px;padding:9px 14px;font:700 12.5px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
-.pq-btn.pri{background:#2f7bff;border-color:#2f7bff;color:#fff}
-.pq-pick select{width:100%;background:#0a0e15;color:#eef2f8;border:1px solid #253043;border-radius:12px;padding:10px;font:600 14px Manrope,system-ui,sans-serif}
+.pq-btn{background:var(--pill);color:#eef2f8;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:700 12.5px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.pq-btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.pq-pick select{width:100%;background:#0c1613;color:#eef2f8;border:1px solid var(--line);border-radius:12px;padding:10px;font:600 14px Manrope,system-ui,sans-serif}
 .pq-mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.pq-mk button{display:flex;justify-content:space-between;gap:8px;background:#121823;color:#eef2f8;border:1px solid #253043;border-radius:12px;padding:9px 10px;font:600 13.5px Manrope,system-ui,sans-serif;cursor:pointer;text-align:left}
-.pq-mk button span{color:#8b97a8;font:500 12.5px var(--mono,monospace);white-space:nowrap}
-.pq-mk button.on{border-color:#2f7bff;background:#0f1f3d}
-.pq-cr{display:grid;gap:3px;background:#121823;border:1px solid #253043;border-left:4px solid #4ade80;border-radius:12px;padding:9px 12px;font:500 13px/1.45 Manrope,system-ui,sans-serif;color:#c9d3e2}.pq-cr.dn{border-left-color:#e53935}.pq-cr>b{font:800 13px Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#4ade80}.pq-cr.dn>b{color:#ff6b6b}.pq-cr i{font-style:normal;color:#eef2f8;font-weight:700}
-.pq-note{color:#8b97a8;font:500 12px/1.45 Manrope,system-ui,sans-serif;margin:0}
-#pq-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:50;background:#eef2f8;color:#0a0e15;border-radius:999px;padding:9px 16px;font:700 13px Manrope,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+.pq-mk button{display:flex;justify-content:space-between;gap:8px;background:var(--p1);color:#eef2f8;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font:600 13.5px Manrope,system-ui,sans-serif;cursor:pointer;text-align:left}
+.pq-mk button span{color:var(--mut);font:500 12.5px var(--mono,monospace);white-space:nowrap}
+.pq-mk button.on{border-color:var(--blue);background:var(--box)}
+.pq-cr{display:grid;gap:3px;background:var(--p1);border:1px solid var(--line);border-left:4px solid #4ade80;border-radius:12px;padding:9px 12px;font:500 13px/1.45 Manrope,system-ui,sans-serif;color:#c9d3e2}.pq-cr.dn{border-left-color:#e53935}.pq-cr>b{font:800 13px Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#4ade80}.pq-cr.dn>b{color:#ff6b6b}.pq-cr i{font-style:normal;color:#eef2f8;font-weight:700}
+.pq-note{color:var(--mut);font:500 12px/1.45 Manrope,system-ui,sans-serif;margin:0}
+#pq-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:50;background:#eef2f8;color:#0c1613;border-radius:999px;padding:9px 16px;font:700 13px Manrope,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
 `;
 const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>';
 let tt=null;function toast(m){let e=document.getElementById('pq-toast');if(!e){e=document.createElement('div');e.id='pq-toast';document.body.appendChild(e)}e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,1800)}
@@ -157,8 +157,8 @@ const combOdds=()=>st.legs.reduce((a,L)=>a*(L.o||1),1);
 const allOdds=()=>st.legs.every(L=>L.o>1);
 function fab(){let b=document.getElementById('pq-fab');if(!b){b=document.createElement('button');b.id='pq-fab';b.type='button';b.onclick=()=>{st.open=true;paint()};document.body.appendChild(b)}
  const n=st.legs.length;b.innerHTML=`${ICO}<span>${n?'Parlay':'Armar parlay'}</span>${n?`<b>${n} · ${allOdds()?combOdds().toFixed(2):'—'}</b>`:''}`;b.setAttribute('aria-label','Abrir constructor de parlays')}
-const tcol=t=>{const n=D()&&D().names&&D().names[t];return n?n[3]:'#2f7bff'};
-function legHTML(L,i,I,sg){const g=I.g;const tc=L.t==='g'?(L.mk==='ov'?'#ff9f43':L.mk==='un'?'#5fd4ff':tcol(L.mk.endsWith('A')?g&&g.a:g&&g.ht)):tcol(I.team);
+const tcol=t=>{const n=D()&&D().names&&D().names[t];return n?n[3]:'var(--blue)'};
+function legHTML(L,i,I,sg){const g=I.g;const tc=L.t==='g'?(L.mk==='ov'?'#ff9f43':L.mk==='un'?'var(--fd)':tcol(L.mk.endsWith('A')?g&&g.a:g&&g.ht)):tcol(I.team);
  return `<div class="pq-leg" style="--tc:${esc(tc)}"><div><div class="t">${esc(I.label)}</div><div class="s">${esc(gName(g))}${g?' · '+esc(kTxt(g)):''} · ${esc(I.mkt||'')} · ${L.o?esc(L.ou?'momio tuyo':(L.src||'')):'sin momio, ponlo'}</div>${I.warn.length?`<div class="w">⚠ ${esc(I.warn.join(' · '))}</div>`:''}</div>
  <div class="pr" title="Probabilidad sola según la simulación">${pct(I.p)}</div><div style="display:flex;align-items:center;gap:4px"><input inputmode="decimal" data-i="${i}" value="${L.o?L.o.toFixed(2):''}" placeholder="momio" aria-label="Momio decimal"><button class="rm" data-rm="${i}" aria-label="Quitar">×</button></div></div>`}
 function paint(){if(!D())return;fab();marks();let bg=document.getElementById('pq-bg'),el=document.getElementById('pq');
@@ -175,12 +175,12 @@ function paint(){if(!D())return;fab();marks();let bg=document.getElementById('pq
  const sgp=Object.values(byG).some(a=>a.length>1);const sgProps=Object.values(byG).some(a=>a.length>1&&a.some(i=>legs[i].t!=='g'));
  let sum='';
  if(legs.length){const p=R.ok?R.p:null;const evv=p!=null&&full?p*od-1:null;
-  sum=`<div class="pq-sum"><div class="pq-st"><label for="pq-stake">Apuesta</label><input id="pq-stake" inputmode="numeric" value="${st.stake}"><span style="color:#8b97a8;font-size:13px">MXN</span></div>
+  sum=`<div class="pq-sum"><div class="pq-st"><label for="pq-stake">Apuesta</label><input id="pq-stake" inputmode="numeric" value="${st.stake}"><span style="color:var(--mut);font-size:13px">MXN</span></div>
   <div class="pq-kp"><div><small>Cuota</small><b>${full?od.toFixed(2):'—'}</b></div><div><small>Pago</small><b>${full?mon(pay):'—'}</b></div><div><small>Ganancia</small><b class="hi">${full?mon(pay-st.stake):'—'}</b></div></div>
   <div class="pq-kp"><div><small>Simulación</small><b class="${p!=null&&pide!=null?(p>pide?'hi':'lo'):''}">${pct(p)}</b></div><div><small>Pide la cuota</small><b>${pct(pide)}</b></div><div><small>Valor esperado</small><b class="${evv==null?'':evv>0?'hi':'lo'}">${evv==null?'—':(evv>0?'+':'')+Math.round(evv*100)+'%'}</b></div></div>
   ${p!=null?`<p class="pq-txt">Pega en <b>${pct(p)}</b> de ${R.N.toLocaleString('es-MX')} jornadas simuladas, más o menos <b>1 de cada ${p>0?Math.max(1,Math.round(1/p)):'∞'}</b>. ${sgp?`Si las selecciones fueran independientes saldría ${pct(R.ind)}; ${R.p>R.ind+.005?'las del mismo partido se ayudan entre sí':R.p<R.ind-.005?'las del mismo partido se estorban (van en sentido contrario)':'la correlación casi no mueve nada'}. `:''}${full?`Cuota justa según la simulación: <b>${p>0?(1/p).toFixed(2):'—'}</b>${p>0?(1/p<od?' (Novibet paga más: hay valor)':' (Novibet paga menos que lo justo)'):''}.`:'Pon el momio de las selecciones que no lo tienen para ver la cuota.'}</p>`:`<p class="pq-txt">No pude simular alguna selección (partido sin simulación o prop que ya no está).</p>`}
   </div>`;
-  if(R.ok&&full&&ord.length>1){let co='';for(let k=0;k<ord.length-1;k++){const pk=R.pre[k];const v=pk>0?pay*R.p/pk:0;const gs=ord.slice(0,k+1).map(id=>gName(gOf(id)));co+=`<div><span>Si pega${k?'n':''} ${k?'hasta ':''}${esc(gs[gs.length-1])} <small style="color:#8b97a8">(${pct(R.p/pk)} de ir por todo)</small></span><b>${mon(v)}</b></div>`}
+  if(R.ok&&full&&ord.length>1){let co='';for(let k=0;k<ord.length-1;k++){const pk=R.pre[k];const v=pk>0?pay*R.p/pk:0;const gs=ord.slice(0,k+1).map(id=>gName(gOf(id)));co+=`<div><span>Si pega${k?'n':''} ${k?'hasta ':''}${esc(gs[gs.length-1])} <small style="color:var(--mut)">(${pct(R.p/pk)} de ir por todo)</small></span><b>${mon(v)}</b></div>`}
    sum+=`<h3>Cerrar o ir por todo</h3><p class="pq-note">Valor justo del boleto si van pegando las selecciones en orden de horario: lo que vale quedarte con el boleto según la simulación. Si Novibet te ofrece un cash out cerca o arriba de esta cifra, cerrar es buen negocio; si ofrece mucho menos, conviene ir por todo (o cubrir con otra apuesta).</p><div class="pq-co">${co}<div><span>Pegan todas</span><b>${mon(pay)}</b></div></div>`}
  }
  const gl=(D().games||[]).filter(g=>kick(g)>new Date()&&D().sims&&D().sims[g.id]).sort((a,b)=>kick(a)-kick(b));if(!gl.some(g=>g.id===st.gsel))st.gsel=gl[0]?gl[0].id:'';
