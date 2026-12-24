@@ -560,7 +560,7 @@ body{background:var(--bg)}
 .vh{margin:30px 0 0;font:800 24px/1 var(--cond);text-transform:uppercase}.vno{margin:0;padding:0;list-style:none}.vno li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink2)}.vno b{color:#fff}.vno li>b:first-child{font:800 19px/1.2 var(--cond);margin-right:8px}
 .vf{display:grid;grid-template-columns:1fr auto;gap:18px 30px;align-items:center;margin-top:30px;padding:24px 26px;background:var(--crema);color:#17251f}.vf small{font:800 16px/1 var(--cond);color:#a3202e}.vf ol{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}.vf li{font:800 28px/1.05 var(--cond);text-transform:uppercase}.vf li+li::before{content:"+";margin-right:14px;color:#c9333f}.vf p{margin:10px 0 0;font-size:15px;line-height:1.5;color:#333;max-width:64ch}.vf .pay{text-align:right}.vf .pay b{display:block;font:800 64px/.9 var(--cond)}.vf .pay span{font-size:14px;color:#444}
 /* anotadores */
-.tq{display:grid;gap:0;margin-top:14px}.tq .tdc{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.3fr) 92px;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);position:relative}.tq .fc{width:64px;height:64px;background:var(--tc)}.tq .fc img{width:100%;height:100%;object-fit:cover}
+.tq .pl{display:block;color:var(--ink);margin-bottom:3px}.tq{display:grid;gap:0;margin-top:14px}.tq .tdc{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.3fr) 92px;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);position:relative}.tq .fc{width:64px;height:64px;background:var(--tc)}.tq .fc img{width:100%;height:100%;object-fit:cover}
 .tq h4{margin:0;font:800 25px/1 var(--cond);text-transform:uppercase}.tq h4 a{text-decoration:none}.tq p{margin:6px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink2)}.tq .ve{text-align:right}.tq .ve b{display:block;font:800 30px/1 var(--cond)}.tq .ve span{display:inline-block;margin-top:5px;font:800 15px/1 var(--cond);padding:4px 7px;background:#33383f}.tq .ve .si{background:var(--fd);color:#111}.tq .ve .no{background:none;color:var(--mut);padding:4px 0}.tq .pq-add{grid-column:2;justify-self:start;margin:4px 0 0!important}
 /* análisis: columnas de periódico, sin cajas */
 .ax{gap:0 44px;margin-top:22px}.axc{--ac:#fff;background:none;border:0;border-top:3px solid var(--fd);padding:14px 0 10px;margin-bottom:14px;gap:16px}.axh h4{font-size:27px;line-height:1;color:#fff;letter-spacing:0}.axh p{font-size:17px;font-weight:500;color:var(--ink2)}.axd b{font-size:46px}.axd b i{color:var(--fd)}.axd b s{color:#7b828c}.axd span{font-size:14px;color:var(--mut)}
@@ -800,6 +800,19 @@ function tdHome(){const M=[];const L=tdList();for(const [id,a] of Object.entries
   L.filter(r=>r.op.g.id===id&&r.odds).forEach(r=>{const v=V.find(z=>/anota TD$/.test(z.pick)&&String(z.pick).startsWith(r.p.n));const pick=!!v&&vTipo(v)==='si',no=!!v&&!pick;if(pick||(r.prob>=.5&&!r.st&&(v||T.includes(r.p.n))))M.push({r,pr:v&&vProb(v)||r.prob,pick,no,gm:1})})}
   M.sort((a,b)=>(b.pick?1:0)-(a.pick?1:0)||b.pr-a.pr);if(!M.length)return '';
   return `<section class="sec g" id="s-tdi"><div class="wrap"><div class="shead"><h2>Quién anota</h2><a class="more" href="#td">Ver todos →</a></div><p class="sub">Solo jugadores de partidos con análisis: nuestros picks primero y luego los que tienen 50% o más de anotar.</p>${FKEY}<div class="tq">${M.slice(0,6).map(x=>tdRow(x,1)).join('')}</div></div></section>`}
+/* PROPS CON ANÁLISIS (23 dic, "se basan solo en juegos anteriores"): Inicio y Props recomiendan solo las del veredicto, con su porqué (v.porque).
+   Las demás son consulta. Semanas 13 a 15: las "Fuerte" automáticas pegaron 49%. */
+const PMK=[[/yardas de pase/i,'py'],[/yardas (de|por) recepci/i,'ryd'],[/yardas por tierra/i,'ry'],[/yardas totales|tierra y recepci/i,'rr'],[/recepciones/i,'rec'],[/acarreos/i,'ra'],[/completos/i,'pc'],[/intentos/i,'pa']];
+function propsAn(gf){const O=[];for(const [id,a] of Object.entries(D.an||{})){if(gf&&gf!=='all'&&gf!==id)continue;const g=D.games.find(x=>x.id===id);if(!g||g.fin||kick(g).dt<Date.now())continue;
+  for(const v of a.veredicto||[]){const t=vTipo(v),m=String(v.pick).match(/^(.+?): (Más|Menos) de ([\d.]+) (.+)$/);if(!m||t==='fun'||!v.momio)continue;const p=vJug(v,g),k=(PMK.find(([r])=>r.test(m[4]))||[])[1];if(!p||!k)continue;
+   const x=PROPS.find(y=>y.p.id===p.id&&y.m===k),L=+m[3],o=m[2]==='Más',vals=x?x.vals:[];O.push({v,g,p,t,L,k,o,txt:`${m[2]} de ${m[3]} ${m[4]}`,n:vals.length,hit:vals.filter(y=>o?y>L:y<L).length})}}
+  const dt=x=>+kick(x.g).dt;return O.sort((a,b)=>dt(a)-dt(b))}
+function propRow(x){const pr=vProb(x.v),op=x.p.t===x.g.ht?`contra ${x.g.a}`:`en casa de ${x.g.ht}`;
+  return `<article class="tdc" style="--tc:${esc(tc2(x.p.t))}">${face(x.p,'fc').replace(/--tc:[^"]*/,'--tc:'+tc2(x.p.t))}<div><h4><a href="#partido-${esc(x.g.id)}">${esc(x.p.n)}</a></h4><p><b class="pl">${esc(x.txt)}</b>${esc(x.p.t)} ${esc(op)}. ${md(x.v.porque||x.v.nota)}${x.n?` Cumplió en ${x.hit} de ${x.n} juegos.`:''}</p></div><div class="fw">${pr?campo(pr,1/x.v.momio):''}</div><div class="ve"><b>${(+x.v.momio).toFixed(2)}</b><span class="si">Nuestro pick</span></div></article>`}
+function propsSec(gf,home){const L=propsAn(gf),si=L.filter(x=>x.t==='si'),no=L.filter(x=>x.t==='no');if(home&&!si.length)return '';
+  return `<section class="sec g" id="s-pan"><div class="wrap"><div class="shead"><h2>Props con análisis</h2>${home?'<a class="more" href="#props">Ver todas →</a>':''}</div><p class="sub">Tomamos en cuenta rival, clima, bajas y rol del jugador, no solo sus juegos anteriores.</p>
+   ${si.length?FKEY+`<div class="tq">${si.map(propRow).join('')}</div>`:'<p class="sub">Todavía no hay una prop analizada que convenga aquí.</p>'}
+   ${!home&&no.length?`<h3 class="vh">Las que dejamos pasar</h3><ul class="vno">${no.map(x=>`<li><b>${esc(x.v.pick)} ${(+x.v.momio).toFixed(2)}</b>${md(x.v.nota)}</li>`).join('')}</ul>`:''}</div></section>`}
 function tdSec(id){const L=tdList().filter(r=>r.op.g.id===id&&r.odds);if(!L.length)return '';const V=(D.an&&D.an[id]&&D.an[id].veredicto)||[];const vde=r=>V.find(v=>vTipo(v)!=='fun'&&/anota TD/i.test(v.pick)&&String(v.pick).startsWith(r.p.n));
   const l=L.map(r=>{const v=vde(r),pr=v&&vProb(v)||r.prob;return {r,pr,pick:v&&vTipo(v)==='si',no:v&&vTipo(v)==='no'}}).sort((a,b)=>(b.pick?1:0)-(a.pick?1:0)||b.pr-a.pr).slice(0,5);
   return `<section class="sec g" id="s-td"><div class="wrap"><div class="sh"><h2>Quién anota</h2></div><p class="sub">Los cinco con más probabilidad de anotar en este partido, por tierra o por pase.</p>${FKEY}
@@ -823,8 +836,8 @@ function evalProp(x,line,N,side){
   return{hit,n:sl.length,hr:sl.length?hit/sl.length:0,avg:mean(sl),proj,prob,dr,gr:grade(dr.rank,side),sl};
 }
 let PROPS=[];
-const S={view:'inicio',game:'all',m:'ryd',side:'o',N:10,pos:'all',team:'all',sort:'edge',q:'',mode:'base',fixed:null,thr:.7,layout:'cards',adj:{}};
-Object.assign(S,store.get('state',{}),{q:''});if(S.sv!==2){S.sort='edge';S.sv=2}
+const S={view:'inicio',game:'all',m:'ryd',side:'o',N:10,pos:'all',team:'all',sort:'hr',q:'',mode:'base',fixed:null,thr:.7,layout:'cards',adj:{}};
+Object.assign(S,store.get('state',{}),{q:''});if(S.sort==='edge'||S.sort==='prob')S.sort='hr';
 const save=()=>store.set('state',{m:S.m,side:S.side,N:S.N,thr:S.thr,layout:S.layout,sort:S.sort});
 const odds=store.get('odds',{});
 const okey=(x,line,side)=>`${x.p.id}|${x.m}|${line}|${side}`;
@@ -978,7 +991,6 @@ function mjHome(){const L=(D.mj||[]).filter(x=>D.games.some(g=>g.id===x.gid));if
    const pk=x.mk==='tot'?`${x.lado} de ${x.linea}`:`${x.lado} ${x.linea>0?'+':x.linea<0?'−':''}${fmtLine(Math.abs(x.linea))}`;
    return `<a class="mjr ${ok?'g':ps||vv?'e':'p'}" href="#partido-${esc(x.gid)}"><span class="alg">${logo(gm.a,'lg xs')}${gm.a} @ ${logo(gm.ht,'lg xs')}${gm.ht}</span><span class="mjp"><b>${esc(pk)}</b> <i>${(+x.momio).toFixed(2)}</i><small>${gm.fin?'Final '+gm.fin[0]+'-'+gm.fin[1]:'En juego'}</small></span><span class="rst">${vv?'En juego':ok?'Ganó':ps?'Empate':'Perdió'}</span></a>`}).join('')}</details>`}
 function viewInicio(){
-  const top=topProps(6,'o',10,1);
   const streaks=findStreaks();
   const wk=sortBets(D.games.filter(g=>!g.fin&&kick(g).dt>Date.now()).flatMap(g=>{const G=gpC(g.id);return G&&G.picks?G.picks.filter(b=>!b.pid&&!b.pasa&&b.dflt&&conf(b.sim,1/b.dflt)!=='C').map(b=>Object.assign(b,{gid:g.id,gg:g})):[]})).slice(0,6);
   app.innerHTML=(window.NAV?NAV.home(IMG):'')+hero(`${D.games.length} partidos · ${weekRange()}`,'Encuentra la ventaja antes de apostar',`Props, rachas, rivales y lesiones de cada partido de la semana. Estadísticas hasta la ${esc(D.updated.toLowerCase())}. Actualizado ${esc(lt(D.built,1))}${D.nvAt?` · momios Novibet ${esc(lt(D.nvAt))}`:''}. Horario: ${esc(TZL)}.`,searchBox+verBox()+`<div class="quick" id="qk">${(()=>{const nx=D.games.slice().sort((a,b)=>kick(a).dt-kick(b).dt).find(g=>kick(g).dt>Date.now())||D.games[0];return [
@@ -987,7 +999,7 @@ function viewInicio(){
   `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d98c"/><stop offset="1" stop-color="#efbf4f"/></linearGradient></defs></svg>
   ${window.RT?RT.home():''}${anHome()}<section class="sec g" id="s-best"><div class="wrap"><div class="shead"><h2>Mejores picks de la semana</h2><a class="more" href="#partidos">Ver partidos →</a></div><p class="sub">Hándicap y total con valor Media, Alta o Fuerte (valor esperado de 2% o más con el momio de Novibet), de mejor a peor.</p>${!wk.length?'<p class="sub">No quedan picks por jugar esta semana.</p>':wk.some(b=>['A','F'].includes(conf(b.sim,1/b.dflt)))?'':`<p class="nota-a"><b>Ninguna llega a valor Alto esta semana.</b> La ventaja es real pero chica: mejor pocas y con montos moderados.</p>`}
    <div class="pk">${wk.map((b,i)=>{const t=mexi(b.gg);return `<div class="wb"><a class="gl" href="#partido-${esc(b.gid)}"><b class="rkn">#${i+1}</b>${logo(b.gg.a,'lg xs')}${b.gg.a} @ ${logo(b.gg.ht,'lg xs')}${b.gg.ht}<span class="mn">${t.day} · ${t.hr}</span><em>Ver →</em></a>${betBox(b)}</div>`}).join('')}</div>${mjHome()}</div></section>
-  ${tdHome()}<section class="sec g"><div class="wrap"><div class="shead"><h2>Props más sólidas</h2><a class="more" href="#props">Ver todas →</a></div><p class="sub">Las que más veces superaron su línea base en los últimos 10 juegos,</p><div class="grid">${top.map((x,i)=>propCard(x,i)).join('')}</div></div></section>
+  ${tdHome()}${propsSec('all',1)}
   ${alHome()}<section class="sec g"><div class="wrap"><div class="shead"><h2>Partidos de la jornada</h2><a class="more" href="#partidos">Ver todos →</a></div><div class="grid">${D.games.filter(VIG).sort((a,b)=>!!a.fin-!!b.fin||kick(a).dt-kick(b).dt).slice(0,6).map(gameCard).join('')}</div></div></section>
   <section class="sec g"><div class="wrap two" style="margin-top:0">
    <div id="s-rachas"><div class="shead"><h2>Rachas</h2></div><p class="sub">Juegos seguidos superando una marca redonda.</p><div class="lst">${streaks.map(s=>`<div><span class="l">${face(s.p)}<span><a href="#jugador-${esc(s.p.id)}">${esc(s.p.n)}</a><br><small>${s.p.p} · ${s.p.t} · ${esc(s.lbl)}</small></span></span><span class="num" style="color:var(--gold)">${s.k}<small> seguidos</small></span></div>`).join('')}</div></div>
@@ -1027,12 +1039,11 @@ function propCard(r,i){
   <div class="band"></div>
   <div class="ptop"><div class="id">${face(x.p,'fc lgf')}<div><a href="#jugador-${esc(x.p.id)}">${esc(x.p.n)}</a><small><b class="rkn">#${i+1}</b> ${x.p.p} · ${x.p.t} ${x.op.home?'vs':'@'} ${x.op.o} ${inj?`<span class="pill ${injCls(inj)}">${esc(estado(inj))}</span>`:''}</small></div></div>${ring(e.hr,`${e.hit} de ${e.n}`)}</div>
   <div class="bigl"><div class="bl"><span class="lbl">${MK[x.m].n}</span>${x.m==='td'?`<div class="lineed"><b class="side ${side}">${sideTxt}</b></div>`:`<div class="lineed"><span class="side ${side}">${sideTxt}</span><b>${fmtLine(line)}</b><span class="pm"><button data-a="-" aria-label="Bajar línea">−</button><button data-a="+" aria-label="Subir línea">+</button></span></div>`}</div>
-  <div class="bo"><small>${nvo?esc(srcOf(x.nv)):'Momio'}</small><b class="${edge>0?'good':''}">${nvo?nvo.toFixed(2):'—'}</b></div></div>
-  <div class="stats"><div><small>Promedio</small><b>${f1(e.avg)}</b></div><div><small>Proyección</small><b>${f1(e.proj)}</b></div><div><small>Prob.</small><b>${pct(e.prob)}</b></div><div class="rvl" title="Qué tan fácil es el rival para esta prop"><small>Rival</small><span class="gr g${e.gr}">${GRW[e.gr]}</span></div></div>
+  <div class="bo"><small>${nvo?esc(srcOf(x.nv)):'Momio'}</small><b>${nvo?nvo.toFixed(2):'—'}</b></div></div>
+  <div class="stats"><div><small>Promedio</small><b>${f1(e.avg)}</b></div><div><small>Proyección</small><b>${f1(e.proj)}</b></div><div class="rvl" title="Qué tan fácil es el rival para esta prop"><small>Rival</small><span class="gr g${e.gr}">${GRW[e.gr]}</span></div></div>
   ${bars10(x,line,side)}
   ${(()=>{const c=ctxProp(x,side).filter(t=>!t.startsWith('<b>Guion'));return c.length?`<details class="mas"><summary>Más info</summary><ul class="ctx sm">${c.slice(0,3).map(t=>`<li>${t}</li>`).join('')}</ul></details>`:''})()}
   <p class="why"><b>${x.op.o}</b> permite ${f1(e.dr.val)} a ${POSP[x.p.p]} por juego: ${e.dr.rank}º de 32 (liga ${f1(e.dr.lg)}).</p>
-  <div class="odds"><label>Ventaja</label>${imp!=null?`<span>casa ${pct(imp)}</span><span class="e ${edge>0?'hi':'lo'}">${edge>0?'+':''}${Math.round(edge*100)} pts</span>`:`<span>${x.nv?esc(srcOf(x.nv))+' da '+fmtLine(x.nv[0])+', no esta línea':'Novibet no tiene esta prop'}</span>`}</div>
   </article>`;
 }
 function wireProps(){
@@ -1051,7 +1062,7 @@ function viewProps(){
   const rows=list.map(x=>{const line=lineFor(x);return{x,line,side:S.side,e:evalProp(x,line,N,S.side)}});
   rows.forEach(r=>{const o=nvO(r.x,r.line,r.side);r.edge=o?r.e.prob-1/o:-9});
   const sorters={hr:(a,b)=>b.e.hr-a.e.hr||b.e.prob-a.e.prob,prob:(a,b)=>b.e.prob-a.e.prob,edge:(a,b)=>b.edge-a.edge||b.e.prob-a.e.prob,gr:(a,b)=>a.e.gr.localeCompare(b.e.gr)||b.e.hr-a.e.hr,avg:(a,b)=>b.e.avg-a.e.avg};
-  {const adj=rows.map(r=>[r.line,r.e,r.edge]);rows.forEach(r=>{const k=r.x.p.id+'|'+r.x.m;if(S.adj[k]!=null){r._l=r.line;r._e=r.e;r._d=r.edge;r.line=r.x.base;r.e=evalProp(r.x,r.x.base,N,S.side);const o=nvO(r.x,r.line,r.side);r.edge=o?r.e.prob-1/o:-9}});{const low=r=>r.x.vals.length<4?1:0;const f=sorters[S.sort]||sorters.edge;rows.sort((a,b)=>low(a)-low(b)||f(a,b))}rows.forEach(r=>{if(r._e){r.line=r._l;r.e=r._e;r.edge=r._d}})}
+  {const adj=rows.map(r=>[r.line,r.e,r.edge]);rows.forEach(r=>{const k=r.x.p.id+'|'+r.x.m;if(S.adj[k]!=null){r._l=r.line;r._e=r.e;r._d=r.edge;r.line=r.x.base;r.e=evalProp(r.x,r.x.base,N,S.side);const o=nvO(r.x,r.line,r.side);r.edge=o?r.e.prob-1/o:-9}});{const low=r=>r.x.vals.length<4?1:0;const f=sorters[S.sort]||sorters.hr;rows.sort((a,b)=>low(a)-low(b)||f(a,b))}rows.forEach(r=>{if(r._e){r.line=r._l;r.e=r._e;r.edge=r._d}})}
   const mk=MK[S.m];
   let thermo='';
   if(mk.grid){
@@ -1064,15 +1075,15 @@ function viewProps(){
   }
   const teams=[...new Set(PROPS.filter(x=>S.game==='all'||x.op.g.id===S.game).map(x=>x.p.t))].sort();
   const body=S.layout==='cards'?`<div class="grid">${rows.slice(0,60).map((r,i)=>propCard(r,i)).join('')}</div>`:
-   `<div class="scroll"><table><thead><tr><th>Jugador</th><th>Línea</th><th>% acierto</th><th>Prom.</th><th>Proy.</th><th>Modelo</th><th>Cruce</th><th>Ventaja</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${face(r.x.p,'fc xs')}<a href="#jugador-${esc(r.x.p.id)}">${esc(r.x.p.n)}</a> <span class="tag">${r.x.p.t} ${r.x.op.home?'vs':'@'} ${r.x.op.o}</span></td><td class="num">${S.m==='td'?(S.side==='o'?'Sí':'No'):fmtLine(r.line)}</td><td class="num ${r.e.hr>=.7?'hi':''}">${pct(r.e.hr)} <span class="tag">${r.e.hit}/${r.e.n}</span></td><td class="num">${f1(r.e.avg)}</td><td class="num">${f1(r.e.proj)}</td><td class="num">${pct(r.e.prob)}</td><td><span class="gr sm g${r.e.gr}">${GRW[r.e.gr]}</span></td><td class="num ${r.edge>0?'hi':''}">${r.edge>-9?(r.edge>0?'+':'')+Math.round(r.edge*100):'–'}</td></tr>`).join('')}</tbody></table></div>`;
+   `<div class="scroll"><table><thead><tr><th>Jugador</th><th>Línea</th><th>% acierto</th><th>Prom.</th><th>Proy.</th><th>Cruce</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${face(r.x.p,'fc xs')}<a href="#jugador-${esc(r.x.p.id)}">${esc(r.x.p.n)}</a> <span class="tag">${r.x.p.t} ${r.x.op.home?'vs':'@'} ${r.x.op.o}</span></td><td class="num">${S.m==='td'?(S.side==='o'?'Sí':'No'):fmtLine(r.line)}</td><td class="num ${r.e.hr>=.7?'hi':''}">${pct(r.e.hr)} <span class="tag">${r.e.hit}/${r.e.n}</span></td><td class="num">${f1(r.e.avg)}</td><td class="num">${f1(r.e.proj)}</td><td><span class="gr sm g${r.e.gr}">${GRW[r.e.gr]}</span></td></tr>`).join('')}</tbody></table></div>`;
   const nAct=(S.team!=='all')+(S.pos!=='all')+(!!S.q)+(String(S.N)!=='10')+(S.layout!=='cards')+(S.mode==='fixed');
   const mfOpen=S.mf??(innerWidth>760);
-  app.innerHTML=hero(`${weekRange()}`,'Player props',`Cuántas veces superó la línea, su proyección contra el rival y tu ventaja con el momio de Novibet.`,D.npAt?`<p class="upd">Momios de Novibet leídos ${esc(lt(D.npAt,1))}</p>`:'','%')+
-  `<section class="sec g pq"><div class="wrap">
+  app.innerHTML=hero(`${weekRange()}`,'Player props',`Primero las que analizamos a fondo; después, los números de cualquier jugador.`,D.npAt?`<p class="upd">Momios de Novibet leídos ${esc(lt(D.npAt,1))}</p>`:'','%')+propsSec(S.game)+
+  `<section class="sec g pq"><div class="wrap"><div class="shead"><h2>Consulta a cualquier jugador</h2></div><p class="sub">Aquí solo están los números de sus juegos y la línea de Novibet. No son picks.</p>
    <div class="hscroll" id="gch"><button class="chip ${S.game==='all'?'on':''}" data-g="all">Todos</button>${D.games.filter(g=>!g.fin).map(g=>`<button class="chip gm ${S.game===g.id?'on':''}" data-g="${esc(g.id)}">${logo(g.a,'lg xs')}${g.a} @ ${g.ht}${logo(g.ht,'lg xs')}</button>`).join('')}</div>
    <div class="hscroll" id="mch">${Object.entries(MK).map(([k,v])=>`<button class="chip ${S.m===k?'on':''}" data-m="${k}">${v.n}</button>`).join('')}</div>
    <div class="prow"><div class="seg" id="side"><button data-s="o" class="ov ${S.side==='o'?'on':''}">${S.m==='td'?'Sí anota':'Over'}</button><button data-s="u" class="un ${S.side==='u'?'on':''}">${S.m==='td'?'No anota':'Under'}</button></div>
-   <label class="f fs"><span>Ordenar por</span><select id="fsort">${[['edge','Ventaja vs Novibet'],['hr','% de acierto'],['prob','Prob. del modelo'],['gr','Cruce con el rival'],['avg','Promedio']].map(([k,n])=>`<option value="${k}" ${S.sort===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
+   <label class="f fs"><span>Ordenar por</span><select id="fsort">${[['hr','% de acierto'],['gr','Cruce con el rival'],['avg','Promedio']].map(([k,n])=>`<option value="${k}" ${S.sort===k?'selected':''}>${n}</option>`).join('')}</select></label></div>
    <details class="mf" id="mf" ${mfOpen?'open':''}><summary>Más filtros${nAct?` <span class="cnt">${nAct}</span>`:''}</summary>
    <div class="row2"><div class="seg" id="nn">${[5,10,15,'T'].map(n=>`<button data-n="${n}" class="${String(S.N)===String(n)?'on':''}">${n==='T'?'Temp.':'Últ. '+n}</button>`).join('')}</div>
    <div class="seg" id="lay"><button data-l="cards" class="${S.layout==='cards'?'on':''}">Tarjetas</button><button data-l="table" class="${S.layout==='table'?'on':''}">Tabla</button></div></div>
@@ -1081,7 +1092,7 @@ function viewProps(){
    <label class="f">Jugador<input class="t" id="fq" placeholder="Buscar…" value="${esc(S.q)}"></label></div>
    ${thermo}
    </details>
-   <details class="note hw"><summary>${rows.length} props · ¿cómo se leen?</summary><p>La línea es la de Novibet con su momio; si Novibet no tiene esa prop, sale la mediana de sus últimos 8 juegos. Con + y − pruebas otras líneas (ahí no hay momio). <b>Rival</b>: Muy favorable = está entre los 8 que más permiten a esa posición (en el Menos se invierte), Difícil = entre los 8 que menos. <b>Valor</b>: Fuerte, Alta, Media o Baja según el valor esperado (probabilidad final × momio − 1): Fuerte 8% o más, Alta 5%, Media 2%. La probabilidad final mezcla el modelo recalibrado (40%) con el momio de Novibet sin margen (60%). <b>Segura</b>: 70% o más de probabilidad, aparte del valor.${D.oaLoc?` Si Novibet no tiene la prop, va el momio de otra casa con su nombre (${esc(lt(D.oaLoc,1))}).`:''}</p></details>
+   <details class="note hw"><summary>${rows.length} props · ¿cómo se leen?</summary><p>La línea es la de Novibet con su momio; si Novibet no tiene esa prop, sale la mediana de sus últimos 8 juegos. Con + y − pruebas otras líneas (ahí no hay momio). <b>Rival</b>: Muy favorable = está entre los 8 que más permiten a esa posición (en el Menos se invierte), Difícil = entre los 8 que menos.${D.oaLoc?` Si Novibet no tiene la prop, va el momio de otra casa con su nombre (${esc(lt(D.oaLoc,1))}).`:''}</p></details>
    ${rows.length?body:'<div class="empty">No hay props con estos filtros.</div>'}
   </div></section>`;
   const on=(id,fn)=>{const el=$(id);if(el)el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b)}};
@@ -1252,7 +1263,7 @@ function gamePicks(id){
   return {g,sm,A,H,ms,ts,n,P,sp,tot,t,homeSp,awaySp,mk,sideB,totB,sideTeam,other,isOver,comboSim,combo,proj,pm,thesis,pside,pick2,propBet,picks,fun,post};
 }
 // dirección de las props del veredicto a mano: Más/Menos; el QB (yardas de pase/pases) pesa doble
-function vLean(an){let v=0;for(const x of (an&&an.veredicto)||[]){const t=String(x.pick||'');if(/pasar|total/i.test(t))continue;const m=t.match(/\b(Más|Menos) de\b/);if(!m)continue;v+=(m[1]==='Más'?1:-1)*(/pase|pases/i.test(t)?2:1)}return v>0?'o':v<0?'u':null}
+function vLean(an){let v=0;for(const x of (an&&an.veredicto)||[]){if(x.pasa)continue;const t=String(x.pick||'');if(/pasar|total/i.test(t))continue;const m=t.match(/\b(Más|Menos) de\b/);if(!m)continue;v+=(m[1]==='Más'?1:-1)*(/pase|pases/i.test(t)?2:1)}return v>0?'o':v<0?'u':null}
 // ¿una selección va con la postura del partido? (la usan predicciones.js → retos.py y el boleto prime)
 function cohSel(gid,m,lado){const G=gpC(gid);if(!G||!G.post)return true;const p=G.post;
   if(m==='ml'||m==='sp')return lado===p.lado;if(m==='td')return true;return (lado==='Más'||lado==='o'?'o':'u')===p.total}
