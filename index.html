@@ -513,7 +513,7 @@ details.hw{margin-top:12px}details.hw>summary{cursor:pointer;color:var(--ink);fo
 @media(max-width:760px){.pq .prow{gap:10px}.pq .prow .fs{flex:1 1 150px;min-width:0}.bigl{margin:8px 12px 0;padding:10px 12px}.bigl .lineed b{font-size:36px}.bigl .lineed .side{font-size:22px}.bigl .bo b{font-size:26px}.b10{margin:10px 12px 0}.b10 .bx span{font-size:8px}}
 </style>
 
-<script src="envivo.js?v=1796187826"></script><script src="retos.js?v=1797171486"></script><header class="top g"><div class="wrap">
+<script src="envivo.js?v=1796187826"></script><script src="retos.js?v=1797171486"></script><script src="navidad.js?v=1798073478"></script><header class="top g"><div class="wrap">
   <a class="brand" href="#inicio"><b>4th &amp; <span>Pick</span></b><i id="wkTag">Semana</i></a>
   <nav class="tabs" id="tabs"></nav>
 </div></header>
@@ -858,7 +858,7 @@ function viewInicio(){
   const top=topProps(6,'o',10,1);
   const streaks=findStreaks();
   const wk=sortBets(D.games.filter(g=>!g.fin&&kick(g).dt>Date.now()).flatMap(g=>{const G=gpC(g.id);return G&&G.picks?G.picks.filter(b=>!b.pid&&!b.pasa&&b.dflt&&conf(b.sim,1/b.dflt)!=='C').map(b=>Object.assign(b,{gid:g.id,gg:g})):[]})).slice(0,6);
-  app.innerHTML=hero(`${D.games.length} partidos · ${weekRange()}`,'Encuentra la ventaja antes de apostar',`Props, rachas, rivales y lesiones de cada partido de la semana. Estadísticas hasta la ${esc(D.updated.toLowerCase())}. Actualizado ${esc(lt(D.built,1))}${D.nvAt?` · momios Novibet ${esc(lt(D.nvAt))}`:''}. Horario: ${esc(TZL)}.`,searchBox+verBox()+`<div class="quick" id="qk">${(()=>{const nx=D.games.slice().sort((a,b)=>kick(a).dt-kick(b).dt).find(g=>kick(g).dt>Date.now())||D.games[0];return [
+  app.innerHTML=(window.NAV?NAV.home(IMG):'')+hero(`${D.games.length} partidos · ${weekRange()}`,'Encuentra la ventaja antes de apostar',`Props, rachas, rivales y lesiones de cada partido de la semana. Estadísticas hasta la ${esc(D.updated.toLowerCase())}. Actualizado ${esc(lt(D.built,1))}${D.nvAt?` · momios Novibet ${esc(lt(D.nvAt))}`:''}. Horario: ${esc(TZL)}.`,searchBox+verBox()+`<div class="quick" id="qk">${(()=>{const nx=D.games.slice().sort((a,b)=>kick(a).dt-kick(b).dt).find(g=>kick(g).dt>Date.now())||D.games[0];return [
  ['go','s-best','★ Mejores picks'],['hash','td','Anotadores de TD'],['hash','partido-'+nx.id,`Próximo: ${nx.a} @ ${nx.ht}`],['m','td|o','Anota TD'],['m','py|o','Yardas de pase'],['m','ry|o','Yardas por tierra'],['m','rec|o','Recepciones'],['m','ryd|u','Unders de recepción'],['go','s-rachas','Rachas'],['go','s-lideres','Líderes']]
  .map(([t,v,l])=>`<a href="#" data-t="${t}" data-v="${esc(v)}">${esc(l)}</a>`).join('')})()}</div>`,D.week,snapPanel())+
   `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs></svg>
@@ -1274,7 +1274,7 @@ function route(keep){
   const h=(location.hash||'#inicio').slice(1);const y=keep||h===lastHash?scrollY:0;lastHash=h;
   S.view=h;nav();
   const [v,...r]=h.split('-');const id=r.join('-');
-  if(v==='retos'&&window.RT)RT.view(app,D,IMG);else if(v==='envivo'&&window.EV)EV.view(app,D,IMG);else if(v==='props')viewProps();else if(v==='td')viewTD();else if(v==='partidos')viewPartidos();else if(v==='partido')viewPartido(id);else if(v==='jugador')viewJugador(id);else if(v==='rivales')viewRivales();else if(v==='lesiones')viewLesiones();else viewInicio();
+  if(v==='navidad'&&window.NAV)NAV.view(app,D,IMG);else if(v==='retos'&&window.RT)RT.view(app,D,IMG);else if(v==='envivo'&&window.EV)EV.view(app,D,IMG);else if(v==='props')viewProps();else if(v==='td')viewTD();else if(v==='partidos')viewPartidos();else if(v==='partido')viewPartido(id);else if(v==='jugador')viewJugador(id);else if(v==='rivales')viewRivales();else if(v==='lesiones')viewLesiones();else viewInicio();
   scrollTo(0,y);
 }
 addEventListener('hashchange',()=>route());
