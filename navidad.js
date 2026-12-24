@@ -56,7 +56,7 @@ function css(){if(document.getElementById('nv-css'))return;const s=document.crea
 .nv-bt2{background:var(--r);color:#fff;border:0;border-radius:999px;font:800 18px var(--cond);padding:13px 20px;cursor:pointer}.nv-bt2:disabled{background:var(--p2);color:var(--mut);cursor:default}
 .nv-pb{margin-top:14px;padding:13px 15px;border-radius:16px;background:var(--p2);font-size:15px;line-height:1.5}.nv-pb b{color:var(--o)}
 .nv-rt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
-.nv-rt h3{font-size:27px}.nv-rt .d{color:var(--mut);font-size:15px;margin:6px 0 12px}
+.nv-rt>.nv-box:last-child:nth-child(odd){grid-column:1/-1}.nv-rt h3{font-size:27px}.nv-rt .d{color:var(--mut);font-size:15px;margin:6px 0 12px}
 .nv-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.nv-k div{background:var(--p2);border-radius:14px;padding:10px;text-align:center}.nv-k b{display:block;font:800 25px var(--cond)}.nv-k small{color:var(--mut);font-size:12.5px}
 .nv-st{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:11px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.nv-st i{width:28px;height:28px;border-radius:9px;background:var(--k);display:grid;place-items:center;font:800 16px var(--cond);color:#fff}.nv-st b{font:800 19px var(--cond)}.nv-st small{display:block;color:var(--mut);font-size:13px}.nv-st .o{text-align:right;font:800 21px var(--cond)}.nv-st .o small{font:600 12.5px Manrope,system-ui,sans-serif}
 .nv-tg{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;color:#0a0e15;margin-top:3px}
@@ -70,12 +70,12 @@ function fillHome(){const el=document.getElementById('nv-home');if(!el)return;if
  el.innerHTML=`<a class="nv-ban" href="#navidad">${luces(18)}<div class="nv-bi"><div class="nv-bt"><h2>Navidad en 4 partidos</h2><span class="nv-cta">Abrir el especial</span></div>
  <p>Haz tu quiniela, reta a PICKBOT y conoce el reto navideño.</p><div class="nv-mini">${N.juegos.map(j=>{const f=fin(j);return `<div><span>${logo(j.a)}${logo(j.h)}</span>${f?`${f[0]}-${f[1]}`:esc(corto(j))}</div>`}).join('')}</div></div></a>`}
 const Q=()=>st.get('q',{});
-function quiniela(){const q=Q(),tot=st.get('tot','');let mia=0,bot=0,jug=0;const pb=Object.fromEntries(N.escalera.pasos.map(p=>[p.gid,p.lado]));
+function quiniela(){const q=Q(),tot=st.get('tot','');let mia=0,bot=0,jug=0;const pb=Object.fromEntries(N.juegos.map(j=>[j.gid,j.gana]));
  const filas=N.juegos.map(j=>{const cerrado=Date.now()>=T(j),w=gano(j),f=fin(j);if(f){jug++;if(w&&q[j.gid]===w)mia++;if(w&&pb[j.gid]===w)bot++}
   const b=t=>{const on=q[j.gid]===t;return `<button type="button" data-g="${esc(j.gid)}" data-t="${t}" aria-pressed="${on}" class="${on?(f&&w&&w!==t?'bad':'on'):''}" ${cerrado?'disabled':''}>${logo(t)}${NOM[t]}</button>`};
   return `<div class="nv-qr">${b(j.a)}<small>${f?`${f[0]}-${f[1]}`:cerrado?'En juego':esc(corto(j))}</small>${b(j.h)}</div>`}).join('');
  const n=N.juegos.filter(j=>q[j.gid]).length,ult=N.juegos[3];
- const res=jug?`Van ${jug} de 4 partidos: tú llevas <b>${mia}</b> y PICKBOT <b>${bot}</b>.`:n===4?`PICKBOT va con ${N.escalera.pasos.map(p=>`<b>${NOM[p.lado]}</b>`).join(', ')}. ${(()=>{const d=N.juegos.filter(j=>q[j.gid]!==pb[j.gid]).length;return d?`No están de acuerdo en ${d}.`:'Piensan igual: se define con el desempate.'})()}`:'Elige los 4 ganadores y te enseñamos los de PICKBOT.';
+ const res=jug?`Van ${jug} de 4 partidos: tú llevas <b>${mia}</b> y PICKBOT <b>${bot}</b>.`:n===4?`PICKBOT va con ${N.juegos.map(j=>`<b>${NOM[j.gana]}</b>`).join(', ')}. ${(()=>{const d=N.juegos.filter(j=>q[j.gid]!==pb[j.gid]).length;return d?`No están de acuerdo en ${d}.`:'Piensan igual: se define con el desempate.'})()}`:'Elige los 4 ganadores y te enseñamos los de PICKBOT.';
  return `<div class="nv-q">${filas}</div><div class="nv-qf"><label for="nv-tot">Desempate: puntos en total de ${NOM[ult.a]} contra ${NOM[ult.h]}</label><input id="nv-tot" type="number" inputmode="numeric" min="0" max="120" value="${esc(tot)}" ${Date.now()>=T(ult)?'disabled':''}></div>
  <div class="nv-pb" aria-live="polite">${res}</div><div class="nv-qf"><button type="button" class="nv-bt2" id="nv-sh" ${n<4?'disabled':''}>${n<4?`Te faltan ${4-n}`:'Copiar mi quiniela'}</button><span id="nv-ok" role="status"></span></div>`}
 function regalo(j){const ap=st.get('modo','ver')==='apostar',f=fin(j),l=live[j.gid];
@@ -87,10 +87,18 @@ const EST={vivo:['Vivo','#efbf4f'],completo:['¡Completado!','#3ddc84'],caido:['
 function boleto(x,tit,desc,rodar){const e=EST[x.estado];let c=1;return `<div class="nv-box"><div class="nv-bt"><h3>${tit}</h3><span class="nv-tg" style="background:${e[1]}">${e[0]}</span></div><p class="d">${desc}</p>
  <div class="nv-k"><div><b>${x.cuota.toFixed(2)}</b><small>cuota</small></div><div><b>${x.prob==null?'—':pct(x.prob)}</b><small>probabilidad</small></div><div><b>$${Math.round(100*x.cuota).toLocaleString('es-MX')}</b><small>con $100</small></div></div>
  ${x.pasos.map((p,i)=>{const j=N.juegos.find(y=>y.gid===p.gid);if(p.res!=='E')c*=p.momio;const r=RES[p.res],cor=Date.now()>=T(j);return `<div class="nv-st" style="--k:${i%2?'#2a8f58':'#c22f40'}"><i>${i+1}</i><div><b>${esc(p.pick)}</b><small>${esc(j.a)} @ ${esc(j.h)} · ${esc(corto(j))}</small>${r?`<span class="nv-tg" style="background:${r[1]}">${r[0]}</span>`:cor?'<span class="nv-tg" style="background:#5fd4ff">En juego</span>':p.fijo?'<span class="nv-tg" style="background:#3ddc84">Final</span>':'<span class="nv-tg" style="background:#8b97a8">Provisional</span>'}</div><div class="o">${(+p.momio).toFixed(2)}<small>${rodar?`$100 → $${Math.round(100*c)}`:pct(p.p)}</small></div></div>`}).join('')}</div>`}
-function retos(){return `<div class="nv-h"><h2>Reto navideño</h2></div><p class="nv-sub">Dos boletos con los cuatro partidos: uno para ir subiendo y otro para soñar.</p><div class="nv-rt">
- ${boleto(N.escalera,'Escalera navideña','Un pick por partido: tres ganadores y un anotador. Lo que ganas en uno pasa completo al siguiente; si uno falla, se cae.',1)}
- ${boleto(N.trineo,'El trineo','El mejor pick de cada análisis en un solo boleto. Paga mucho más y es mucho más difícil.',0)}</div>
+const BOL=[['escalera','Escalera navideña','Un pick por partido: tres ganadores y un anotador. Lo que ganas en uno pasa completo al siguiente; si uno falla, se cae.',1],
+ ['trineo','El trineo','El soñador mixto: el mejor pick de cada partido, sea total, anotador o prop.',0],
+ ['td','TD navideño','Un anotador por partido. En Houston contra Philadelphia no metimos a nadie: ninguno pasa de 34% de anotar.',0],
+ ['props','Props navideñas','Las tres props que pasaron el análisis. En Green Bay contra Chicago el viento no nos dejó ninguna.',0],
+ ['sonador','Soñador navideño','Todos los picks de los cuatro análisis en un solo boleto. Lleva varios del mismo partido, así que Novibet puede pagar distinto.',0]];
+function boletos(){return `<div class="nv-rt">${BOL.filter(b=>N[b[0]]).map(b=>boleto(N[b[0]],b[1],b[2],b[3])).join('')}</div>
  <p class="nv-fin">Momios de Novibet${N.nvAt?` leídos el ${esc(N.nvAt.slice(8,10)+"/"+N.nvAt.slice(5,7)+" a las "+N.nvAt.slice(11))} (hora de Tijuana)`:''}; pueden cambiar. Provisional quiere decir que se confirma el día del partido con los inactivos y el clima. La probabilidad supone que un resultado no afecta a otro. Lo más probable es que ninguno se complete: juega solo lo que gastarías en la cena. +18.</p>`}
+function retos(){return `<div class="nv-h"><h2>Retos navideños</h2></div><p class="nv-sub">Cinco boletos, solo con picks que salen del análisis de cada partido.</p>${boletos()}`}
+/* Sección Retos (23 dic, Diego: "quita este por ahora y pon los de navidad"): hasta retos_hasta, #retos e Inicio muestran estos; luego vuelven los de la semana */
+const conRetos=()=>N&&N.retos_hasta&&Date.now()<new Date(N.retos_hasta).getTime();
+function enRetos(img){IMG=img||IMG;css();return `<div class="xmas"><p class="nv-sub">Cinco boletos con los partidos del 24 y 25, solo con picks que salen del análisis. Los retos de la semana vuelven el sábado 26.</p>${boletos()}</div>`}
+const tarjetas=()=>BOL.filter(b=>N[b[0]]).map(b=>[b[1],N[b[0]]]);
 function pinta(){const m=document.getElementById('nv-main');if(!m)return;const ap=st.get('modo','ver')==='apostar';
  const qn=`<div class="nv-h"><h2>Tu quiniela contra PICKBOT</h2></div><p class="nv-sub">Sin dinero y sin saber de fútbol americano. Cada partido se cierra cuando arranca y tus respuestas se guardan en este teléfono.</p><div class="nv-box" id="nv-q">${quiniela()}</div>`;
  const js=`<div class="nv-h"><h2>Los cuatro regalos</h2></div><p class="nv-sub">${ap?'Un pick por partido, con el análisis completo a un toque.':'Qué se juega cada equipo y el duelo que decide el partido.'}</p><div class="nv-gs">${N.juegos.map(regalo).join('')}</div>`;
@@ -116,6 +124,7 @@ function vivo(){if(!activo()||!N.juegos.some(j=>Date.now()>T(j)&&!j.fin))return;
  Promise.all(['20261224','20261225'].map(d=>fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+d).then(r=>r.json()).catch(()=>({})))).then(L=>{let ch=0;for(const o of L)for(const e of o.events||[]){const c=e.competitions[0].competitors,h=c.find(x=>x.homeAway==='home'),a=c.find(x=>x.homeAway==='away'),j=N.juegos.find(y=>y.a===ab(a.team.abbreviation)&&y.h===ab(h.team.abbreviation)),s=e.status.type;
   if(!j||s.state==='pre')continue;const v={m:[+a.score,+h.score],on:s.state==='in',fin:!!s.completed};if(JSON.stringify(v)!==JSON.stringify(live[j.gid])){live[j.gid]=v;ch=1}}
   if(ch){fillHome();if(document.activeElement?.id!=='nv-tot')pinta()}}).catch(()=>{})}
-fetch('navidad.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{N=d;if(!N)return;fillHome();if(location.hash==='#navidad'&&arg)view(...arg);vivo();setInterval(vivo,60000)}).catch(()=>{});
-window.NAV={view,home};
+let listo=false;const aviso=()=>{listo=true;if(window.RT&&RT.re)RT.re()};
+fetch('navidad.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{N=d;aviso();if(!N)return;fillHome();if(location.hash==='#navidad'&&arg)view(...arg);vivo();setInterval(vivo,60000)}).catch(aviso);
+window.NAV={view,home,conRetos,enRetos,tarjetas,listo:()=>listo};
 })();
