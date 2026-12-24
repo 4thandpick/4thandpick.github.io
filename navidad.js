@@ -16,6 +16,7 @@ const activo=()=>N&&Date.now()<new Date(N.hasta).getTime();
 const pct=x=>Math.round(x*100)+'%';
 const luces=n=>`<div class="nv-luces" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="--c:${['#ff4d5e','#f5b83d','#3ddc84','#5fd4ff'][i%4]};--d:${(i%4)*.35}s"></i>`).join('')}</div>`;
 function css(){if(document.getElementById('nv-css'))return;const s=document.createElement('style');s.id='nv-css';s.textContent=`
+.xmas .nv-pk{background:var(--p2);border-color:var(--p2)}.xmas .nv-gb a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .xmas{--r:#e5384a;--v:#2fae68;--o:#f5b83d;color:var(--ink)}
 .nv-luces{display:flex;justify-content:space-between;height:16px;border-top:2px solid #2b3a50;padding:0 6px;overflow:hidden}
 .nv-luces i{width:8px;height:12px;border-radius:3px 3px 6px 6px;background:var(--c);box-shadow:0 0 10px var(--c);animation:nvl 1.4s var(--d) infinite alternate ease-in-out}
@@ -80,7 +81,7 @@ function quiniela(){const q=Q(),tot=st.get('tot','');let mia=0,bot=0,jug=0;const
 function regalo(j){const ap=st.get('modo','ver')==='apostar',f=fin(j),l=live[j.gid];
  return `<article class="nv-g" style="--a:${esc(j.color[0])};--h:${esc(j.color[1])}"><div class="nv-gt"><h3>${esc(j.apodo)}</h3><div class="nv-vs"><div>${logo(j.a,'nv-xl')}<strong>${NOM[j.a]}</strong></div><em>${f?`${f[0]} - ${f[1]}`:l&&l.on?`${l.m[0]} - ${l.m[1]}`:'en'}</em><div>${logo(j.h,'nv-xl')}<strong>${NOM[j.h]}</strong></div></div><time datetime="${esc(j.kick)}">${f?'Final':l&&l.on?'En juego':esc(cuando(j))}</time></div>
  <div class="nv-gb"><p><b>Qué está en juego</b>${esc(j.queda)}</p>${ap?(j.mejor?`<div class="nv-pk"><div><small>Mejor pick · confianza ${esc(j.mejor.conf)}</small><b>${esc(j.mejor.pick)}</b></div><span class="o">${(+j.mejor.momio).toFixed(2)}</span></div>`:'')
-  :`<p><b>A quién mirar</b>${esc(j.mira)}</p><p><b>Para presumir en la cena</b>${esc(j.cena)}</p><details><summary>¿Qué es “${esc(j.aprende[0].toLowerCase())}”?</summary><p>${esc(j.aprende[1])}</p></details>`}
+  :`<p><b>El duelo que lo decide</b>${esc(j.duelo)}</p><p><b>El dato</b>${esc(j.dato)}</p>`}
   <a href="#partido-${esc(j.gid)}">${ap?'Leer el análisis completo':'Ver más del partido'} →</a></div></article>`}
 const EST={vivo:['Vivo','#5fd4ff'],completo:['¡Completado!','#3ddc84'],caido:['Se cayó','#ff5a6a']},RES={G:['Ganado','#3ddc84'],P:['Perdido','#ff5a6a'],E:['Empate','#f5b83d']};
 function boleto(x,tit,desc,rodar){const e=EST[x.estado];let c=1;return `<div class="nv-box"><div class="nv-bt"><h3>${tit}</h3><span class="nv-tg" style="background:${e[1]}">${e[0]}</span></div><p class="d">${desc}</p>
@@ -92,7 +93,7 @@ function retos(){return `<div class="nv-h"><h2>Reto navideño</h2></div><p class
  <p class="nv-fin">Momios de Novibet${N.nvAt?` leídos el ${esc(N.nvAt.slice(8,10)+"/"+N.nvAt.slice(5,7)+" a las "+N.nvAt.slice(11))} (hora de Tijuana)`:''}; pueden cambiar. Provisional quiere decir que se confirma el día del partido con los inactivos y el clima. La probabilidad supone que un resultado no afecta a otro. Lo más probable es que ninguno se complete: juega solo lo que gastarías en la cena. +18.</p>`}
 function pinta(){const m=document.getElementById('nv-main');if(!m)return;const ap=st.get('modo','ver')==='apostar';
  const qn=`<div class="nv-h"><h2>Tu quiniela contra PICKBOT</h2></div><p class="nv-sub">Sin dinero y sin saber de fútbol americano. Cada partido se cierra cuando arranca y tus respuestas se guardan en este teléfono.</p><div class="nv-box" id="nv-q">${quiniela()}</div>`;
- const js=`<div class="nv-h"><h2>Los cuatro regalos</h2></div><p class="nv-sub">${ap?'Un pick por partido, con el análisis completo a un toque.':'Lo justo para sentarte a ver cada partido y tener algo que decir.'}</p><div class="nv-gs">${N.juegos.map(regalo).join('')}</div>`;
+ const js=`<div class="nv-h"><h2>Los cuatro regalos</h2></div><p class="nv-sub">${ap?'Un pick por partido, con el análisis completo a un toque.':'Qué se juega cada equipo y el duelo que decide el partido.'}</p><div class="nv-gs">${N.juegos.map(regalo).join('')}</div>`;
  m.innerHTML=`<div class="nv-sw" role="group" aria-label="Cómo lo quieres ver"><button type="button" data-m="ver" aria-pressed="${!ap}" class="${ap?'':'on'}">Solo quiero verlos</button><button type="button" data-m="apostar" aria-pressed="${ap}" class="${ap?'on':''}">También apuesto</button></div>${ap?retos()+js+qn:js+qn}`}
 function reloj(){const el=document.getElementById('nv-cd');if(!el){clearInterval(timer);timer=0;return}const j=prox();if(!j){el.innerHTML='<span>Se acabaron los partidos de Navidad. ¡Felices fiestas!</span>';return}
  let s=Math.floor((T(j)-Date.now())/1000);if(s<=0){el.innerHTML=`<span>En juego: ${NOM[j.a]} en casa de ${NOM[j.h]}</span>`;return}
