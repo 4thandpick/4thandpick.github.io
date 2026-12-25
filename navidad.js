@@ -121,8 +121,8 @@ function boleto(x,tit,desc,rodar){const e=EST[x.estado];let c=1;return `<article
 const mini=()=>`<div class="tk-ps">${BOL.filter(b=>N[b[0]]).map(b=>{const x=N[b[0]],e=EST[x.estado];return `<a class="tk" href="#retos">${franja(x,4)}<div class="tk-h"><div class="nv-bt"><h3>${b[1]}</h3>${x.estado==='vivo'?'':`<span class="nv-tg" style="background:${e[1]}">${e[0]}</span>`}</div>${paga(x)}</div></a>`}).join('')}</div>`;
 const BOL=[['escalera','Escalera navideña','Derecha tras derecha: lo que cobras en una lo metes completo a la siguiente. Si una falla, se cae.',1],
  ['trineo','El trineo','Uno por partido: una prop, un ganador, un anotador y otra prop.',0],
- ['td','TD navideño','Tres anotadores. En Houston contra Philadelphia no metimos a nadie: ninguno pasa de 34%.',0],
- ['props','Props navideñas','Las tres props que pasaron el análisis. En Chicago el viento no nos dejó ninguna.',0],
+ ['td','TD navideño','Tres anotadores. En Houston contra Philadelphia no metimos a nadie: ninguno pasa de 36%.',0],
+ ['props','Props navideñas','Una prop por partido. Al precio de hoy, solo la de Harvey nos gusta sola; las otras van para acompañar. En Chicago el viento no nos dejó ninguna.',0],
  ['sonador','Soñador navideño','Ocho picks desde 1.50 que cuentan la misma historia. Lleva varios del mismo partido, así que Novibet puede pagar distinto.',0]];
 function boletos(){return `<div class="nv-rt">${BOL.filter(b=>N[b[0]]).map(b=>boleto(N[b[0]],b[1],b[2],b[3])).join('')}</div>
  <p class="nv-fin">Momios de Novibet${N.nvAt?` leídos el ${esc(N.nvAt.slice(8,10)+"/"+N.nvAt.slice(5,7)+" a las "+N.nvAt.slice(11))} (hora de Tijuana)`:''}; pueden cambiar. Los picks se confirman el día de cada partido con los inactivos y el clima. La probabilidad supone que un resultado no afecta a otro. Lo más probable es que ninguno se complete: juega solo lo que gastarías en la cena. +18.</p>`}
