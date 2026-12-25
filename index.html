@@ -572,6 +572,12 @@ body{background:var(--bg)}
 .pst{margin:0;padding:11px 16px 15px;font-size:15px;line-height:1.42;color:var(--ink2)}.pst b{color:#fff}
 .psk{border-radius:0!important;margin:auto 0 0;padding:9px 16px;font-size:14px;line-height:1.3;color:#8fe0b4;border-top:1px solid var(--line)}
 @media(max-width:1000px){.psw{display:block}.psl,.psw>.n1 .psl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.psl,.psw>.n1 .psl,.psw>.n2 .psl{grid-template-columns:1fr;gap:12px}.psg{flex-wrap:wrap;gap:4px 10px}}
+/* OVER / UNDER evidentes (24 dic): color, flecha y palabra; lo pone ouMark() */
+.ou{display:inline-block;font:800 .86em/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;padding:.2em .4em .18em;margin-right:.12em;color:#04210f!important;background:#3ddc84;vertical-align:.06em}.ou.u{color:#2b0a02!important;background:#ff8a5c}
+.ou::before{content:"";display:inline-block;width:0;height:0;margin-right:.3em;vertical-align:.1em;border:.3em solid transparent;border-top:0;border-bottom:.48em solid currentColor}.ou.u::before{border-bottom:0;border-top:.48em solid currentColor}
+.pl .ou,.psh p .ou,.rsm .ou{font-size:17px}.ln small .ou,.n36 small .ou,.ar small .ou{font-size:14px;letter-spacing:0;margin:0}.vmh h3 .ou{font-size:.6em;vertical-align:.18em}#side .ou{font-size:17px}.psh{padding-top:7px;padding-bottom:0}.psh>div{padding-bottom:7px}
+@media(max-width:760px){.k-1l.p{padding-top:80px}}
+.lineed .side:has(.ou){background:none!important;padding:0}
 /* anotadores */
 .tq .pl{display:block;color:var(--ink);margin-bottom:3px}.tq{display:grid;gap:0;margin-top:14px}.tq .tdc{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.3fr) 92px;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);position:relative}.tq .fc{width:64px;height:64px;background:var(--tc)}.tq .fc img{width:100%;height:100%;object-fit:cover}
 .tq h4{margin:0;font:800 25px/1 var(--cond);text-transform:uppercase}.tq h4 a{text-decoration:none}.tq p{margin:6px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink2)}.tq .ve{text-align:right}.tq .ve b{display:block;font:800 30px/1 var(--cond)}.tq .ve span{display:inline-block;margin-top:5px;font:800 15px/1 var(--cond);padding:4px 7px;background:#33383f}.tq .ve .si{background:var(--fd);color:#111}.tq .ve .no{background:none;color:var(--mut);padding:4px 0}.tq .pq-add{grid-column:2;justify-self:start;margin:4px 0 0!important}
@@ -1620,6 +1626,15 @@ function route(keep){
   if(v==='navidad'&&window.NAV)NAV.view(app,D,IMG);else if(v==='retos'&&window.RT)RT.view(app,D,IMG);else if(v==='envivo'&&window.EV)EV.view(app,D,IMG);else if(v==='props')viewProps();else if(v==='td')viewTD();else if(v==='partidos')viewPartidos();else if(v==='partido'){viewPartido(id);barraPartidos(id)}else if(v==='jugador')viewJugador(id);else if(v==='rivales')viewRivales();else if(v==='lesiones')viewLesiones();else viewInicio();
   scrollTo(0,y);
 }
+/* OVER / UNDER (24 dic): los datos siguen diciendo "Más de 33.5" / "Menos de 33.5"; aquí solo se pinta la etiqueta
+   en nombres de picks (OUQ), nunca en los párrafos del análisis. Un pick nuevo en otra clase: agregarla a OUQ. */
+const OUQ='h2,h3,h4,.pl,.psh p,.k-p,.k-tabs b,.side,.sd,.tk-r b,.tk-r .s,.n36 small,.ln small,.ar small,.vf li,.rzh em,.rsm span,.rt-p,.rt-hc p b,.nv-pk b,.pq-leg .t,#side button';
+const OUR=/(^|[\s:(])(Más|Menos|más|menos) de(?=\s+\d|\s*$)|^\s*(Más|Menos|Over|Under)\s*$/;
+function ouText(n){let m;while(n&&(m=OUR.exec(n.data))){const w=m[2]||m[3],s=document.createElement('span'),u=/^(menos|under)$/i.test(w),i=m.index+(m[1]||'').length;s.className='ou'+(u?' u':'');s.textContent=u?'UNDER':'OVER';
+  const r=n.splitText(i);r.data=r.data.slice(m[0].length-(m[1]||'').length);r.parentNode.insertBefore(s,r);n=r}}
+function ouMark(x){const e=x.nodeType===3?x.parentElement:x;if(!e||e.nodeType!==1)return;const T=[...e.querySelectorAll(OUQ)],c=e.closest(OUQ);if(c)T.push(c);
+  for(const t of T){const w=document.createTreeWalker(t,4),L=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('.ou'))L.push(w.currentNode);L.forEach(ouText)}}
+new MutationObserver(M=>{for(const m of M)for(const n of m.addedNodes)if(n.isConnected&&!(n.classList&&n.classList.contains('ou')))ouMark(n)}).observe(document.body,{childList:true,subtree:true});
 addEventListener('hashchange',()=>route());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!b)return;e.stopImmediatePropagation();const c=b.closest('.pick');const t=c?[...c.querySelectorAll('.lab,.mkt2,.sd,.ln')].map(x=>x.textContent.trim()).join(' '):'';const f=document.getElementById('fbForm');f.tipo.value='Un pick';const m=document.getElementById('fbMsg');m.value='Sobre '+t+': ';document.getElementById('fb').scrollIntoView({behavior:'smooth'});setTimeout(()=>m.focus(),400)},true);
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='fbForm')return;e.preventDefault();document.getElementById('fbPag').value=location.hash||'#inicio';fetch(location.hostname.endsWith('netlify.app')?'/':'https://4th-and-pick.netlify.app/',{method:'POST',mode:location.hostname.endsWith('netlify.app')?'same-origin':'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(r.type!=='opaque'&&!r.ok)throw 0;f.reset();document.getElementById('fbOk').hidden=false}).catch(()=>{const o=document.getElementById('fbOk');o.hidden=false;o.style.color='#ff5a6a';o.textContent='No se pudo enviar, intenta de nuevo.'})});
