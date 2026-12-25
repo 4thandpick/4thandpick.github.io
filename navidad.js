@@ -122,10 +122,10 @@ const mini=()=>`<div class="tk-ps">${BOL.filter(b=>N[b[0]]).map(b=>{const x=N[b[
 const BOL=[['escalera','Escalera navideña','Derecha tras derecha: lo que cobras en una lo metes completo a la siguiente. Si una falla, se cae.',1],
  ['trineo','El trineo','Uno por partido: una prop, un ganador, un anotador y otra prop.',0],
  ['td','TD navideño','Tres anotadores. En Houston contra Philadelphia no metimos a nadie: ninguno pasa de 36%.',0],
- ['props','Props navideñas','Una prop por partido. Al precio de hoy, solo la de Harvey nos gusta sola; las otras van para acompañar. En Chicago el viento no nos dejó ninguna.',0],
+ ['props','Props navideñas','Las tres props que pasaron el análisis del miércoles. En Chicago el viento no nos dejó ninguna.',0],
  ['sonador','Soñador navideño','Ocho picks desde 1.50 que cuentan la misma historia. Lleva varios del mismo partido, así que Novibet puede pagar distinto.',0]];
 function boletos(){return `<div class="nv-rt">${BOL.filter(b=>N[b[0]]).map(b=>boleto(N[b[0]],b[1],b[2],b[3])).join('')}</div>
- <p class="nv-fin">Momios de Novibet${N.nvAt?` leídos el ${esc(N.nvAt.slice(8,10)+"/"+N.nvAt.slice(5,7)+" a las "+N.nvAt.slice(11))} (hora de Tijuana)`:''}; pueden cambiar. Los picks se confirman el día de cada partido con los inactivos y el clima. La probabilidad supone que un resultado no afecta a otro. Lo más probable es que ninguno se complete: juega solo lo que gastarías en la cena. +18.</p>`}
+ <p class="nv-fin">Momios de Novibet${N.nvAt?` leídos el ${esc(N.nvAt.slice(8,10)+"/"+N.nvAt.slice(5,7)+" a las "+N.nvAt.slice(11))} (hora de Tijuana)`:''}; pueden cambiar. En los parlays, cuando una selección queda en Final se cierra todo el boleto: ya no cambian selecciones, líneas ni momios, aunque el análisis cambie después. En la escalera cada paso se confirma el día de su partido. La probabilidad supone que un resultado no afecta a otro. Lo más probable es que ninguno se complete: juega solo lo que gastarías en la cena. +18.</p>`}
 function retos(){return `<div class="nv-h"><h2>Retos navideños</h2></div><p class="nv-sub">Cinco boletos, solo con picks que salen del análisis de cada partido.</p>${boletos()}`}
 /* Sección Retos (23 dic, Diego: "quita este por ahora y pon los de navidad"): hasta retos_hasta, #retos e Inicio muestran estos; luego vuelven los de la semana */
 const conRetos=()=>N&&N.retos_hasta&&Date.now()<new Date(N.retos_hasta).getTime();
