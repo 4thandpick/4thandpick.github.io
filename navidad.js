@@ -42,6 +42,7 @@ function css(){if(document.getElementById('nv-css'))return;const s=document.crea
 .nv-g{background:var(--p1);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
 .nv-gt{position:relative;padding:18px;background:linear-gradient(100deg,color-mix(in srgb,var(--a) 62%,#0a0e15) 0 49%,color-mix(in srgb,var(--h) 62%,#0a0e15) 51%)}
 .nv-gt h3{font-size:27px;text-align:center;text-shadow:0 1px 6px #0008}.nv-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin-top:12px}.nv-vs strong{display:block;font:800 21px var(--cond)}.nv-vs em{font:800 22px var(--cond);font-style:normal}
+.nv-tv{text-align:center;margin-top:9px}
 .nv-gt time{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:700}.nv-gt time::first-letter{text-transform:uppercase}
 .nv-gb{padding:16px 18px 18px;display:grid;gap:12px;flex:1;align-content:start}.nv-gb p{margin:0;font-size:15.5px;line-height:1.45}.nv-gb p b{display:block;font:800 17px var(--cond);color:var(--o)}
 .nv-gb details{background:var(--p2);border-radius:14px;padding:11px 14px;font-size:15px}.nv-gb summary{cursor:pointer;font-weight:700}.nv-gb details p{margin-top:6px}
@@ -100,7 +101,7 @@ function quiniela(){const q=Q(),tot=st.get('tot','');let mia=0,bot=0,jug=0;const
  return `<div class="nv-q">${filas}</div><div class="nv-qf"><label for="nv-tot">Desempate: puntos en total de ${NOM[ult.a]} contra ${NOM[ult.h]}</label><input id="nv-tot" type="number" inputmode="numeric" min="0" max="120" value="${esc(tot)}" ${Date.now()>=T(ult)?'disabled':''}></div>
  <div class="nv-pb" aria-live="polite">${res}</div><div class="nv-qf"><button type="button" class="nv-bt2" id="nv-sh" ${n<4?'disabled':''}>${n<4?`Te faltan ${4-n}`:'Copiar mi quiniela'}</button><span id="nv-ok" role="status"></span></div>`}
 function regalo(j){const ap=st.get('modo','ver')==='apostar',f=fin(j),l=live[j.gid];
- return `<article class="nv-g" style="--a:${esc(j.color[0])};--h:${esc(j.color[1])}"><div class="nv-gt"><h3>${esc(j.apodo)}</h3><div class="nv-vs"><div>${logo(j.a,'nv-xl')}<strong>${NOM[j.a]}</strong></div><em>${f?`${f[0]} - ${f[1]}`:l&&l.on?`${l.m[0]} - ${l.m[1]}`:'en'}</em><div>${logo(j.h,'nv-xl')}<strong>${NOM[j.h]}</strong></div></div><time datetime="${esc(j.kick)}">${f?'Final':l&&l.on?'En juego':esc(cuando(j))}</time></div>
+ return `<article class="nv-g" style="--a:${esc(j.color[0])};--h:${esc(j.color[1])}"><div class="nv-gt"><h3>${esc(j.apodo)}</h3><div class="nv-vs"><div>${logo(j.a,'nv-xl')}<strong>${NOM[j.a]}</strong></div><em>${f?`${f[0]} - ${f[1]}`:l&&l.on?`${l.m[0]} - ${l.m[1]}`:'en'}</em><div>${logo(j.h,'nv-xl')}<strong>${NOM[j.h]}</strong></div></div><time datetime="${esc(j.kick)}">${f?'Final':l&&l.on?'En juego':esc(cuando(j))}</time>${!f&&window.TVMX&&TVMX(j.gid)?`<div class="nv-tv">${TVMX(j.gid)}</div>`:''}</div>
  <div class="nv-gb"><p><b>Qué está en juego</b>${esc(j.queda)}</p>${ap?(j.mejor?`<div class="nv-pk"><div><small>Mejor pick · confianza ${esc(j.mejor.conf)}</small><b>${esc(j.mejor.pick)}</b></div><span class="o">${(+j.mejor.momio).toFixed(2)}</span></div>`:'')
   :`<p><b>El duelo que lo decide</b>${esc(j.duelo)}</p><p><b>El dato</b>${esc(j.dato)}</p>`}
   <a href="#partido-${esc(j.gid)}">${ap?'Leer el análisis completo':'Ver más del partido'} →</a></div></article>`}
