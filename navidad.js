@@ -106,7 +106,7 @@ function regalo(j){const ap=st.get('modo','ver')==='apostar',f=fin(j),l=live[j.g
   :`<p><b>El duelo que lo decide</b>${esc(j.duelo)}</p><p><b>El dato</b>${esc(j.dato)}</p>`}
   <a href="#partido-${esc(j.gid)}">${ap?'Leer el análisis completo':'Ver más del partido'} →</a></div></article>`}
 const EST={vivo:['Vivo','#efbf4f'],completo:['¡Completado!','#3ddc84'],caido:['Se cayó','#ff5a6a']},RES={G:['Ganado','#3ddc84'],P:['Perdido','#ff5a6a'],E:['Empate','#f5b83d']};
-/* BOLETO con fotos (23 dic, Diego: "que se vea bonito, ponle las imágenes de los jugadores o mínimo del equipo"): franja con cada selección,
+/* BOLETO con fotos (23 dic, "que se vea bonito, ponle las imágenes de los jugadores o mínimo del equipo"): franja con cada selección,
    ganancia grande, corte de boleto y una fila por pick. Jugador = foto; ganador = escudo; total = los dos escudos. */
 const juego=p=>N.juegos.find(y=>y.gid===p.gid),col=(p,j)=>j.color[p.t===j.a?0:1];
 const fondo=(p,j)=>p.t?`--k:${esc(col(p,j))}`:`background:linear-gradient(112deg,${esc(j.color[0])} 49.5%,${esc(j.color[1])} 50.5%)`;
@@ -128,7 +128,7 @@ const BOL=[['escalera','Escalera navideña','Derecha tras derecha: lo que cobras
 function boletos(){return `<div class="nv-rt">${BOL.filter(b=>N[b[0]]).map(b=>boleto(N[b[0]],b[1],b[2],b[3])).join('')}</div>
  <p class="nv-fin">Momios de Novibet${N.nvAt?` leídos el ${esc(N.nvAt.slice(8,10)+"/"+N.nvAt.slice(5,7)+" a las "+N.nvAt.slice(11))} (hora de Tijuana)`:''}; pueden cambiar. En los parlays, cuando una selección queda en Final se cierra todo el boleto: ya no cambian selecciones, líneas ni momios, aunque el análisis cambie después. En la escalera cada paso se confirma el día de su partido. La probabilidad supone que un resultado no afecta a otro. Lo más probable es que ninguno se complete: juega solo lo que gastarías en la cena. +18.</p>`}
 function retos(){return `<div class="nv-h"><h2>Retos navideños</h2></div><p class="nv-sub">Cinco boletos, solo con picks que salen del análisis de cada partido.</p>${boletos()}`}
-/* Sección Retos (23 dic, Diego: "quita este por ahora y pon los de navidad"): hasta retos_hasta, #retos e Inicio muestran estos; luego vuelven los de la semana */
+/* Sección Retos (23 dic, "quita este por ahora y pon los de navidad"): hasta retos_hasta, #retos e Inicio muestran estos; luego vuelven los de la semana */
 const conRetos=()=>N&&N.retos_hasta&&Date.now()<new Date(N.retos_hasta).getTime();
 function enRetos(img){IMG=img||IMG;css();return `<div class="xmas"><p class="nv-sub">Cinco boletos con los partidos del 24 y 25, solo con picks que salen del análisis. Los retos de la semana vuelven el sábado 26.</p>${boletos()}</div>`}
 const tarjetas=img=>{if(img&&img.t&&Object.keys(img.t).length)IMG=img;css();return `<div class="xmas">${mini()}</div>`};
