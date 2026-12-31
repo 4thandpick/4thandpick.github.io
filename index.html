@@ -1677,7 +1677,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-op],
 window.__4P={get D(){return D},get PROPS(){return PROPS},gamePicks,evalProp,tdList,nvO,MK};
 nav();
 app.innerHTML='<section class="sec g"><div class="wrap"><p class="sub">Cargando datos…</p></div></section>';
-fetch('datos_nfl.json?v='+Date.now()).then(r=>r.json()).then(d=>{D=d;if(window.EV)EV.init(d);$('wkTag').textContent='Semana '+d.week;PROPS=buildProps();route();fetch('imagenes.json').then(r=>r.json()).then(im=>{IMG=im;route(true)}).catch(()=>{})}).catch(()=>{app.innerHTML='<section class="sec g"><div class="wrap"><div class="empty">No se pudieron cargar los datos (datos_nfl.json).</div></div></section>'});
+fetch('datos_nfl.json?v='+Date.now()).then(r=>r.json()).then(d=>{D=d;if(window.EV)EV.init(d);d.games.sort((a,b)=>kick(a).dt-kick(b).dt||(a.id<b.id?-1:1));$('wkTag').textContent='Semana '+d.week;PROPS=buildProps();route();fetch('imagenes.json').then(r=>r.json()).then(im=>{IMG=im;route(true)}).catch(()=>{})}).catch(()=>{app.innerHTML='<section class="sec g"><div class="wrap"><div class="empty">No se pudieron cargar los datos (datos_nfl.json).</div></div></section>'});
 }
 </script>
 <script src="parlay.js?v=f1d5c107"></script>
