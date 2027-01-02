@@ -156,7 +156,7 @@ function card(o){const {id,prob,p0,odds,dead}=o;if(!prev[id])prev[id]={};const l
  const pide=odds?1/odds:null,lr=LO[loKey(id)],lv=toDec(lr),ev=lv?(prob*lv-1)*100:null,ok=!dead&&ev!=null&&ev>5;
  return `<article class="pick evpick${ok?' evok':''}${dead?' evdead':''}" style="--tc:${esc(o.tc||'#2f7bff')}">
  <div class="bet"><div>${o.pid?`<a class="bf2" href="#jugador-${esc(o.pid)}">${face(o.pid,o.pname,o.pt)}</a><div class="lab">${logo(o.pt,'lg xs evlx')}<a class="pl2" href="#jugador-${esc(o.pid)}">${esc(o.pname)} ›</a></div>`:o.logos?`<div class="bf2 evtl">${o.logos.map(t=>logo(t,'lg')).join('')}</div>`:''}<div class="mkt2">${esc(o.mkt)}</div><div class="sd">${esc(o.side)}</div><div class="ln">${esc(o.line)}</div></div>
- <label class="nv"><span>NOVIBET</span><b class="nvv">${odds?odds.toFixed(2):'—'}</b><small>momio antes del juego</small></label></div>
+ <label class="nv"><span>${esc((o.src||'Novibet').toUpperCase())}</span><b class="nvv">${odds?odds.toFixed(2):'—'}</b><small>momio antes del juego</small></label></div>
  <div class="kpis"><div><small>En vivo</small><b class="${pide!=null&&prob>pide?'hi':''}">${pct(prob)}</b><small class="evch ${d>.004?'evup':d<-.004?'evdn':''}">${Math.abs(d)>.004?(d>0?'▲ ':'▼ ')+Math.round(Math.abs(d)*100)+' pts':'&nbsp;'}</small></div><div><small>Pide</small><b>${pide!=null?pct(pide):'—'}</b></div><div><small>Antes</small><b>${pct(p0??prob)}</b></div></div>
  <div class="evlv"><label>Momio en vivo <input type="text" inputmode="decimal" placeholder="${prob>.02&&prob<.995?(1/prob).toFixed(2):'—'}" data-lo="${esc(id)}" value="${lv?esc(lr):''}"></label><span>${ev!=null?`<b class="${ev>5?'evup':ev<-5?'evdn':''}">VE ${ev>0?'+':''}${Math.round(ev)}%</b>`:`justo <b>${prob<.02?'–':prob>.995?'cobrado':(1/prob).toFixed(2)}</b>`}</span></div>
  <p class="evs">${o.sub}</p></article>`}
@@ -165,7 +165,7 @@ function picksHTML(){const P=model(),P0=model(true),g=G?.g,A=G?.a,H=G?.h,post=G?
  if(g&&g.sp!=null){const sp=g.sp,tot=g.tot;
   const homeL=sp>0?'−'+fl(sp):'+'+fl(-sp),awayL=sp>0?'+'+fl(sp):'−'+fl(-sp);
   const mg=`Margen proyectado: ${P.m>=0?H:A} por ${Math.abs(P.m).toFixed(1)}`,tt=`Llevan ${G.sa+G.sh} puntos, proyectado ${P.t.toFixed(1)}`;
-  const C=(id,mkt,side,line,pr,p0,od,tc,sub)=>({id,mkt,side,line,prob:pr,p0,odds:dec(od),tc,sub,dead:post,logos:side===A?[A]:side===H?[H]:[A,H]});
+  const C=(id,mkt,side,line,pr,p0,od,tc,sub)=>({id,mkt,side,line,prob:pr,p0,odds:dec(od),src:g.nv?'Novibet':g.oa||'Consenso',tc,sub,dead:post,logos:side===A?[A]:side===H?[H]:[A,H]});
   const L=[C('spA','Hándicap',A,awayL,1-pOver(P.m,P.sdM,sp),1-pOver(P0.m,P0.sdM,sp),g.so?.[0],col(A),mg),
    C('spH','Hándicap',H,homeL,pOver(P.m,P.sdM,sp),pOver(P0.m,P0.sdM,sp),g.so?.[1],col(H),mg),
    C('mlA','Ganador',A,'Gana',1-pOver(P.m,P.sdM,0),1-pOver(P0.m,P0.sdM,0),g.ml?.[0],col(A),mg),
@@ -178,9 +178,9 @@ function picksHTML(){const P=model(),P0=model(true),g=G?.g,A=G?.a,H=G?.h,post=G?
    const pO=oU?(1/oO)/((1/oO)+(1/oU)):.5;const sdF=k==='py'?.3*L:isY?.55*L:Math.sqrt(Math.max(L,1))*1.15;const pre=Math.max(.5,L+iphi(pO)*sdF);
    const cur=s?s[sk]||0:0,KP=5400,fin=cur+(pre/3600*KP+cur)/(KP+P.e)*P.left,sd=sdF*P.sq,pr=cur>L?1:pOver(fin,sd,L);
    const p0=pOver(pre,sdF,L),done=cur>L,ev=(pr*oO-1)*100;
-   props.push({pr,done,ev,c:{id:'p'+p.id+k,pid:p.id,pname:p.n,mkt:lab,side:'Más de',line:fl(L),prob:pr,p0,odds:oO,tc:col(p.t),pt:p.t,sub:`${done?'✓ Ya superó la línea · ':''}Lleva <b>${cur}</b>, proyectado ${fin.toFixed(isY?0:1)}`,dead:post||done}})});
+   props.push({pr,done,ev,c:{id:'p'+p.id+k,pid:p.id,pname:p.n,mkt:lab,side:'Más de',line:fl(L),prob:pr,p0,odds:oO,src:v[3],tc:col(p.t),pt:p.t,sub:`${done?'✓ Ya superó la línea · ':''}Lleva <b>${cur}</b>, proyectado ${fin.toFixed(isY?0:1)}`,dead:post||done}})});
   const td=nv.td;if(td&&td[1]){const p0=Math.min(.95,(1/td[1])*.93),sc=s?s.td:0,pr=sc>0?1:1-Math.pow(1-p0,P.f);
-   tds.push({pr,c:{id:'t'+p.id,pid:p.id,pname:p.n,mkt:'Touchdown',side:'En cualquier momento',line:'Anota',prob:pr,p0,odds:td[1],tc:col(p.t),pt:p.t,sub:sc>0?`Ya anotó ${sc}`:`Queda ${pct(P.f)} del juego`,dead:post||sc>0}})}});
+   tds.push({pr,c:{id:'t'+p.id,pid:p.id,pname:p.n,mkt:'Touchdown',side:'En cualquier momento',line:'Anota',prob:pr,p0,odds:td[1],src:td[3],tc:col(p.t),pt:p.t,sub:sc>0?`Ya anotó ${sc}`:`Queda ${pct(P.f)} del juego`,dead:post||sc>0}})}});
  tds.sort((x,y)=>y.pr-x.pr);
  const act=props.filter(x=>!x.done&&x.pr>.04&&x.pr<.96).sort((x,y)=>y.pr-x.pr),done=props.filter(x=>x.done),rest=props.filter(x=>!x.done&&!(x.pr>.04&&x.pr<.96));
  const grid=a=>`<div class="pk">${a.map(x=>card(x.c)).join('')}</div>`;
@@ -188,7 +188,7 @@ function picksHTML(){const P=model(),P0=model(true),g=G?.g,A=G?.a,H=G?.h,post=G?
   const more=[...act.slice(8),...rest];if(more.length)out+=`<details class="evmore"><summary>Ver ${more.length} props más</summary>${grid(more)}</details>`;
   if(done.length)out+=`<details class="evmore"><summary>Ya cobradas (${done.length})</summary>${grid(done)}</details>`}
  const tA=tds.filter(x=>x.pr<.999),tY=tds.filter(x=>x.pr>=.999);
- if(tds.length){out+=`<div class="sh2"><h3>Anotar touchdown</h3><span>Momio de Novibet antes del juego</span></div>`+(tA.length?grid(tA.slice(0,6)):'<div class="evempty">No quedan anotadores pendientes.</div>');
+ if(tds.length){out+=`<div class="sh2"><h3>Anotar touchdown</h3><span>Momio antes del juego</span></div>`+(tA.length?grid(tA.slice(0,6)):'<div class="evempty">No quedan anotadores pendientes.</div>');
   if(tA.length>6)out+=`<details class="evmore"><summary>Ver ${tA.length-6} más</summary>${grid(tA.slice(6))}</details>`;
   if(tY.length)out+=`<details class="evmore"><summary>Ya anotaron (${tY.length})</summary>${grid(tY)}</details>`}
  if(!g)out+=`<p class="evnote">Este partido no está en las líneas de la semana, así que solo se ve el juego.</p>`;

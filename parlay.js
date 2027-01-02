@@ -185,7 +185,7 @@ function paint(){if(!D())return;fab();marks();let bg=document.getElementById('pq
  }
  const gl=(D().games||[]).filter(g=>kick(g)>new Date()&&D().sims&&D().sims[g.id]).sort((a,b)=>kick(a)-kick(b));if(!gl.some(g=>g.id===st.gsel))st.gsel=gl[0]?gl[0].id:'';
  const gs=gOf(st.gsel);let mk='';if(gs){const sm=D().sims[gs.id];for(const k of ['mlA','mlH','spA','spH','ov','un']){const L=gameLeg(gs.id,k);const f=gHitPage(L);let c=0;for(let i=0;i<sm.ms.length;i++)c+=+f(sm.ms[i],sm.ts[i]);const on=st.legs.some(x=>x.t==='g'&&x.gid===gs.id&&x.mk===k);mk+=`<button type="button" class="${on?'on':''}" data-gm="${k}">${esc(gLabelPage(L,gs))}<span>${L.o?L.o.toFixed(2):'—'} · ${pct(c/sm.ms.length)}</span></button>`}}
- el.innerHTML=`<header><div><h2>Constructor de parlays</h2><small>Momios de Novibet · probabilidad con el simulador (partidos del mismo juego van juntos)</small></div><button class="x" data-close aria-label="Cerrar">×</button></header><div class="bd">
+ el.innerHTML=`<header><div><h2>Constructor de parlays</h2><small>Cada momio lleva el nombre de su casa · probabilidad con el simulador (partidos del mismo juego van juntos)</small></div><button class="x" data-close aria-label="Cerrar">×</button></header><div class="bd">
  <h3>Selecciones del boleto${legs.length?' · '+legs.length:''}</h3>${legs.length?lh:`<div class="pq-empty">Toca <b>+ Parlay</b> en cualquier pick, prop o anotador de TD, o agrega líneas principales aquí abajo. También puedes pedir un boleto automático.</div>`}
  ${sum}
  ${corrHTML(R,legs)}
